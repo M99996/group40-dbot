@@ -15,6 +15,24 @@ from openai import OpenAI
 import openai
 from multiagents.utils.interact import add_display_message
 from multiagents.utils.utils import get_cur_task
+from pathlib import Path
+from .request_params import chat_request_parameters
+
+
+def _record_completion(response, messages, role, task, elapsed, request_parameters):
+    log_path = os.environ.get("DBOT_API_LOG")
+    if not log_path:
+        return
+    path = Path(log_path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    record = {"model": response.model, "role": role, "task": task,
+              "request_parameters": request_parameters,
+              "elapsed_seconds": elapsed, "messages": messages,
+              "response": response.choices[0].message.content,
+              "usage": response.usage.model_dump() if response.usage else None,
+              "finish_reason": response.choices[0].finish_reason}
+    with path.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
 def remove_charts(text):
@@ -152,10 +170,14 @@ class OpenAIChat(BaseChatModel):
         for i in range(self.TRY_TIME):
             
             try:
+                request_started = time.monotonic()
+                request_parameters = chat_request_parameters(self.args.dict())
                 response = self.client.chat.completions.create(
                     messages=messages,
-                    **self.args.dict()
+                    **request_parameters
                 )   
+                _record_completion(response, messages, role, task, time.monotonic() - request_started,
+                                   request_parameters)
                 try:
                     output = response.choices[0].message.content
 
@@ -172,8 +194,14 @@ class OpenAIChat(BaseChatModel):
                     output = remove_charts(output)
 
                 break
-            except:
-                print(f"Generate_response Exception. Try again.")
+            except (openai.AuthenticationError, openai.PermissionDeniedError,
+                    openai.NotFoundError, openai.BadRequestError):
+                # Configuration errors cannot be repaired by retrying the same request.
+                raise
+            except Exception:
+                if i + 1 >= self.TRY_TIME:
+                    raise
+                print("The completion request failed; retrying within the configured limit.")
 
                 # if i !=0 and i%10 == 0:
                 #     # randomly read a line from openai_keys.txt file (key pool)

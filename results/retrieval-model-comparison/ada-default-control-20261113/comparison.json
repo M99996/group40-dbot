@@ -1,0 +1,91 @@
+{
+  "ok": true,
+  "run_id": "ada-default-control-20261113",
+  "comparison": [
+    {
+      "expert": "CpuExpert",
+      "query": "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']",
+      "threshold": 0.4,
+      "mpnet_nearest_distance": 0.7773357017983957,
+      "ada_nearest_distance": 0.3190341283287784,
+      "mpnet_hits": [],
+      "ada_hits": [
+        {
+          "cause_name": "high_cpu_usage",
+          "distance": 0.3190341283287784
+        },
+        {
+          "cause_name": "high_cpu",
+          "distance": 0.3584938852592667
+        }
+      ]
+    },
+    {
+      "expert": "CpuExpert",
+      "query": "workload",
+      "threshold": 0.4,
+      "mpnet_nearest_distance": 1.0827460850829422,
+      "ada_nearest_distance": 0.4033420865949867,
+      "mpnet_hits": [],
+      "ada_hits": []
+    },
+    {
+      "expert": "QueryExpert",
+      "query": "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']",
+      "threshold": 0.4,
+      "mpnet_nearest_distance": 0.7773357017983957,
+      "ada_nearest_distance": 0.3135882377055918,
+      "mpnet_hits": [],
+      "ada_hits": [
+        {
+          "cause_name": "poor_query_plan",
+          "distance": 0.3135882377055918
+        },
+        {
+          "cause_name": "poor_index_filtering",
+          "distance": 0.3320633885168559
+        }
+      ]
+    },
+    {
+      "expert": "QueryExpert",
+      "query": "workload",
+      "threshold": 0.4,
+      "mpnet_nearest_distance": 1.0827460850829422,
+      "ada_nearest_distance": 0.4033072791097584,
+      "mpnet_hits": [],
+      "ada_hits": []
+    }
+  ],
+  "same_corpus_and_queries": true,
+  "guarded_files_unchanged": true,
+  "guarded_file_sha256": {
+    ".runtime/DB-GPT/configs/model_config.py": "85e8d5d12da67d3454fee8afff0322ed1f371f80c92eda48c7f44a54972b0f7e",
+    ".runtime/DB-GPT/configs/kb_config.py": "2922e535a439d04eaae407eded5196b968021f2761c828b1db00fc8450c2b39d",
+    ".runtime/DB-GPT/configs/diagnose_config.py": "828d7b88b824daec85dbfacf49461345fe85f1d077480a9f20dea2383c3bcf1f",
+    ".runtime/DB-GPT/multiagents/tools/metric_monitor/anomaly_analysis.py": "2a44af742cd5bcaf33a41e4e5773b3e1edd2120c4275ef75230e1ce7159d8fe1",
+    ".runtime/DB-GPT/server/knowledge_base/kb_doc_api.py": "9519c40ecca545ffbb31bd8201dc3d0e8f573e103fc87ff8e5873610742e26c1",
+    ".runtime/DB-GPT/server/knowledge_base/utils.py": "444769b83f595333ae0c036ca8a6ea67c38f1e215193f43571cb57d081aa720b",
+    ".runtime/DB-GPT/server/knowledge_base/kb_service/base.py": "0cfbc06b7647b5cd6984c47c1f3b878776fc83a05f3bfe8e6a3939d425d82772",
+    ".runtime/DB-GPT/server/knowledge_base/kb_service/chroma_kb_service.py": "48836d91671f59e431f070cb77238650324c1f217711f2f25588cad39226c8bd",
+    "third_party/DB-GPT/multiagents/tools/metric_monitor/anomaly_analysis.py": "2a44af742cd5bcaf33a41e4e5773b3e1edd2120c4275ef75230e1ce7159d8fe1",
+    "third_party/DB-GPT/server/knowledge_base/kb_doc_api.py": "9519c40ecca545ffbb31bd8201dc3d0e8f573e103fc87ff8e5873610742e26c1",
+    "third_party/DB-GPT/server/knowledge_base/utils.py": "444769b83f595333ae0c036ca8a6ea67c38f1e215193f43571cb57d081aa720b",
+    "third_party/DB-GPT/server/knowledge_base/kb_service/base.py": "0cfbc06b7647b5cd6984c47c1f3b878776fc83a05f3bfe8e6a3939d425d82772",
+    "third_party/DB-GPT/server/knowledge_base/kb_service/chroma_kb_service.py": "48836d91671f59e431f070cb77238650324c1f217711f2f25588cad39226c8bd"
+  },
+  "source_mpnet_index_unchanged": true,
+  "embedding_api_requests": 8,
+  "embedding_api_tokens": 3786,
+  "chat_completion_calls": 0,
+  "preflight": {
+    "ok": true,
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "dimension": 1536,
+    "usage": {
+      "prompt_tokens": 2,
+      "total_tokens": 2
+    }
+  }
+}

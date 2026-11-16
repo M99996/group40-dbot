@@ -1,0 +1,41 @@
+name: group40-dbot
+services:
+  runner:
+    image: group40-dbot:reproduction
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    working_dir: /workspace
+    volumes:
+      - ..:/workspace
+      - model-cache:/models
+    environment:
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+      OPENAI_BASE_URL: ${OPENAI_BASE_URL:-https://api.openai.com/v1}
+      DBOT_MODEL: ${DBOT_MODEL:-gpt-6-luna}
+      DBOT_REASONING_EFFORT: ${DBOT_REASONING_EFFORT:-none}
+      DBOT_EMBEDDING_MODEL: ${DBOT_EMBEDDING_MODEL:-text-embedding-ada-002}
+      POSTGRES_HOST: postgres
+      POSTGRES_PORT: "5432"
+      POSTGRES_USER: dbot
+      POSTGRES_PASSWORD: dbot-local-only
+      POSTGRES_DB: dbot
+    command: ["python", "experiments/preflight.py"]
+  postgres:
+    image: postgres:12.5@sha256:d233caaf92c6114ccc1f903c578308e710a73a5fd36c15fe0999c24a17e32ed1
+    ports:
+      - "127.0.0.1:15432:5432"
+    environment:
+      POSTGRES_USER: dbot
+      POSTGRES_PASSWORD: dbot-local-only
+      POSTGRES_DB: dbot
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dbot -d dbot"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+volumes:
+  model-cache:
+  postgres-data:

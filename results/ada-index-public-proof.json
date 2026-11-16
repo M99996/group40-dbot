@@ -1,0 +1,56 @@
+[
+  {
+    "expert": "ConfigurationExpert",
+    "chunks": 66,
+    "public_metrics_sha256": "a8d5db2cd03bf17de8cbf4ae9fccca57e45cc61f141c063047bea9634a53ca10",
+    "public_source_equal": true
+  },
+  {
+    "expert": "CpuExpert",
+    "chunks": 63,
+    "public_metrics_sha256": "4e8bd77b3265a120b25806f5b769d496bf3e9cbf70b6739657bad7274013e390",
+    "public_source_equal": true
+  },
+  {
+    "expert": "DiskExpert",
+    "chunks": 70,
+    "public_metrics_sha256": "a6383ddc1a4ea504e4fdfa6eea51b3c119bbe3d47bb27eb6c3b4fe15faf5e1a6",
+    "public_source_equal": true
+  },
+  {
+    "expert": "IndexExpert",
+    "chunks": 62,
+    "public_metrics_sha256": "c1bc10b17bd158133d460bc9e3bd98cefb53f9a13bf52fe7ad02daf2b34a7b9f",
+    "public_source_equal": true
+  },
+  {
+    "expert": "IoExpert",
+    "chunks": 60,
+    "public_metrics_sha256": "2991bd134fdc631a374d2af3fbee5ba21ee37a9108fea8a6807698b8b15ece22",
+    "public_source_equal": true
+  },
+  {
+    "expert": "MemoryExpert",
+    "chunks": 73,
+    "public_metrics_sha256": "710bc078524c6222cf3dfceb5c5ae90b47d47a3a558fdf156932757879b8be16",
+    "public_source_equal": true
+  },
+  {
+    "expert": "QueryExpert",
+    "chunks": 72,
+    "public_metrics_sha256": "48bc36d8498bfd91c00894a8bdcb92f2a360583e5e8dccde93249026c00821a7",
+    "public_source_equal": true
+  },
+  {
+    "expert": "RecoveryExpert",
+    "chunks": 10,
+    "public_metrics_sha256": "77d24979afa430a5c41cb8c964241765295dca5c6b4954f823ce16c042a32804",
+    "public_source_equal": true
+  },
+  {
+    "expert": "WorkloadExpert",
+    "chunks": 139,
+    "public_metrics_sha256": "e49ed493f96aa8b7f225cac8bc08026d854a5c38850e975788611968321649bb",
+    "public_source_equal": true
+  }
+]

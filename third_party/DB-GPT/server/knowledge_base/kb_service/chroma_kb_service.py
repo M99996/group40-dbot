@@ -114,7 +114,9 @@ class ChromaKBService(KBService):
 
     def do_clear_vs(self):
         print("==============do_clear_vs=================")
-        pass
+        # Rebuilding must replace old vectors instead of adding duplicate chunks.
+        self.chroma.delete_collection()
+        self._load_chroma()
 
 
 if __name__ == '__main__':

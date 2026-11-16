@@ -1,0 +1,133 @@
+recreating all vector stores
+2026-11-05 19:18:06,649 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:06,711 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase ConfigurationExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase ConfigurationExpert created
+2026-11-05 19:18:06,756 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/ConfigurationExpert/content/configuration.json
+文档切分示例：page_content="['shared_buffers', 'work_mem', 'thread_pool']" metadata={'cause_name': 'database_configuration', 'desc': 'Database configuration can affect performance. Common configuration issues include shared buffers being too small, insufficient work mem for sorting operations, and thread pool worker parameters being set too small.', 'steps': 'Check the database configuration and compare it to the recommended default settings. If any of the mentioned configuration parameters are significantly different from the default values, consider adjusting them based on the specific business requirements. Refer to the chapter on key parameter tuning for more details.', 'metrics': '["shared_buffers", "work_mem", "thread_pool"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/ConfigurationExpert/content/configuration.json', 'seq_num': 1}
+正在将 ConfigurationExpert//workspace/.runtime/DB-GPT/knowledge_base/ConfigurationExpert/content/configuration.json 添加到向量库，共包含66条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:66
+****************************************************************************************************
+2026-11-05 19:18:10,275 - SentenceTransformer.py[line:113] - INFO: Load pretrained SentenceTransformer: sentence-transformers/all-mpnet-base-v2
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:1142: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+/usr/local/lib/python3.10/site-packages/huggingface_hub/file_download.py:1142: FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Batches:   0%|          | 0/3 [00:00<?, ?it/s]Batches:  33%|███▎      | 1/3 [00:00<00:01,  1.01it/s]Batches:  67%|██████▋   | 2/3 [00:01<00:00,  1.44it/s]Batches: 100%|██████████| 3/3 [00:01<00:00,  1.98it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+2026-11-05 19:18:34,918 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:34,972 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase CpuExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase CpuExpert created
+2026-11-05 19:18:35,017 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/CpuExpert/content/cpu.json
+文档切分示例：page_content='- user_cpu_usage\n- system_cpu_contention' metadata={'cause_name': 'cpu_resource_contention', 'desc': 'This function checks whether there is contention for CPU resources by other processes outside the database. If the maximum CPU usage of these processes exceeds the threshold specified in the variable "cpu_usage_threshold", the function sets the "system_cpu_contention" key in the "detail" dictionary to indicate the current user CPU usage. If this key is set, the function suggests handling exception processes in the system as a solution. If the "system_cpu_contention" key is not set, this issue is not a root cause.', 'metrics': '["user_cpu_usage", "system_cpu_contention"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/CpuExpert/content/cpu.json', 'seq_num': 1}
+正在将 CpuExpert//workspace/.runtime/DB-GPT/knowledge_base/CpuExpert/content/cpu.json 添加到向量库，共包含63条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:63
+****************************************************************************************************
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:00<00:00,  1.02it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.30it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.25it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+2026-11-05 19:18:36,883 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:36,934 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase DiskExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase DiskExpert created
+2026-11-05 19:18:36,979 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/DiskExpert/content/disk.json
+文档切分示例：page_content='- IO utilization (IO-Utils)' metadata={'cause_name': 'io_resource_contention', 'desc': 'This piece of code checks for IO resource contention in the system. It does so by iterating through the IO utils of each device and checking if the maximum IO utils exceed the disk_ioutils_threshold. If there is contention, the function provides details on the device and the IO utils that exceed the threshold. It also suggests two possible causes of contention: competing processes outside the database and long transactions within the database. If there is contention, it is considered a root cause of the issue. If there is no contention, it is not a root cause.', 'metrics': '["IO utilization (IO-Utils)"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/DiskExpert/content/disk.json', 'seq_num': 1}
+正在将 DiskExpert//workspace/.runtime/DB-GPT/knowledge_base/DiskExpert/content/disk.json 添加到向量库，共包含70条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:70
+****************************************************************************************************
+Batches:   0%|          | 0/3 [00:00<?, ?it/s]Batches:  33%|███▎      | 1/3 [00:00<00:01,  1.04it/s]Batches:  67%|██████▋   | 2/3 [00:01<00:00,  1.18it/s]Batches: 100%|██████████| 3/3 [00:01<00:00,  1.67it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+2026-11-05 19:18:39,100 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:39,156 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase IndexExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase IndexExpert created
+2026-11-05 19:18:39,212 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/IndexExpert/content/index.json
+文档切分示例：page_content='- Large table\n- Unused index info\n- Redundant index info\n- Select type' metadata={'cause_name': 'unused_and_redundant_index', 'desc': 'This function checks for the presence of unused or redundant indexes in a table that is related to a query. Unused indexes are those that have not been used for a long time, while redundant indexes are those that are not needed for the query. If the table is not large or there are no unused or redundant indexes, or if the query involves a select operation, then the function is not a root cause. Otherwise, the function identifies the unused and redundant indexes and provides suggestions to clean them up. The threshold for identifying unused indexes is not specified in the code.', 'metrics': '["Large table", "Unused index info", "Redundant index info", "Select type"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/IndexExpert/content/index.json', 'seq_num': 1}
+正在将 IndexExpert//workspace/.runtime/DB-GPT/knowledge_base/IndexExpert/content/index.json 添加到向量库，共包含62条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:62
+****************************************************************************************************
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.12s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.33it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.24it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+2026-11-05 19:18:41,140 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:41,193 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase IoExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase IoExpert created
+2026-11-05 19:18:41,254 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/IoExpert/content/write.json
+文档切分示例：page_content='- n_tuples_updated\n- updated_tuples_threshold\n- live_tuples\n- rows' metadata={'cause_name': 'update_large_data', 'desc': 'This function checks whether a table has a large number of tuples updated. If the number of updated tuples is greater than or equal to the specified threshold, it is considered a root cause. The function then provides details on the number of updated tuples and suggests making adjustments to the business. If the number of updated tuples is not above the threshold or if there is no plan parse information available, it is not a root cause.', 'metrics': '["n_tuples_updated", "updated_tuples_threshold", "live_tuples", "rows"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/IoExpert/content/write.json', 'seq_num': 1}
+正在将 IoExpert//workspace/.runtime/DB-GPT/knowledge_base/IoExpert/content/write.json 添加到向量库，共包含60条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:60
+****************************************************************************************************
+Batches:   0%|          | 0/2 [00:00<?, ?it/s]Batches:  50%|█████     | 1/2 [00:01<00:01,  1.12s/it]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.31it/s]Batches: 100%|██████████| 2/2 [00:01<00:00,  1.23it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+2026-11-05 19:18:43,182 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:43,235 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase MemoryExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase MemoryExpert created
+2026-11-05 19:18:43,326 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/MemoryExpert/content/memory.json
+文档切分示例：page_content="['memory_usage', 'temporary_memory']" metadata={'cause_name': 'memory_accumulation', 'desc': 'If temporary memory is not released in a timely manner during the execution of SQL statements, it can lead to memory accumulation.', 'steps': 'Check if temporary memory is not released in a timely manner during the execution of SQL statements. This can be observed by monitoring the memory usage and checking if it continues to increase during SQL statement execution.', 'metrics': '["memory_usage", "temporary_memory"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/MemoryExpert/content/memory.json', 'seq_num': 1}
+正在将 MemoryExpert//workspace/.runtime/DB-GPT/knowledge_base/MemoryExpert/content/memory.json 添加到向量库，共包含73条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:73
+****************************************************************************************************
+Batches:   0%|          | 0/3 [00:00<?, ?it/s]Batches:  33%|███▎      | 1/3 [00:01<00:02,  1.13s/it]Batches:  67%|██████▋   | 2/3 [00:01<00:00,  1.18it/s]Batches: 100%|██████████| 3/3 [00:01<00:00,  1.62it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+2026-11-05 19:18:45,494 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:45,546 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase QueryExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase QueryExpert created
+2026-11-05 19:18:45,611 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/QueryExpert/content/query.json
+文档切分示例：page_content="['enable_bitmapscan', 'enable_hashagg', 'enable_hashjoin', 'enable_index_nestloop', 'enable_material', 'enable_mergejoin', 'enable_nestloop', 'enable_seqscan', 'enable_sort']" metadata={'cause_name': 'operator_penalty_parameters', 'desc': 'The operator penalty parameters control the cost of certain operators in the query plan. By disabling these parameters, the optimizer will try to avoid selecting these operators in the execution plan.', 'steps': "For each parameter, if it is set to 'OFF' or 'False', it means the corresponding operator is penalized. Disabling these parameters does not completely prevent the operators from being used in the plan, but the optimizer will try to avoid selecting them. If there are performance issues related to these operators, you can try enabling or disabling these parameters to see if it improves the query plan.", 'metrics': '["enable_bitmapscan", "enable_hashagg", "enable_hashjoin", "enable_index_nestloop", "enable_material", "enable_mergejoin", "enable_nestloop", "enable_seqscan", "enable_sort"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/QueryExpert/content/query.json', 'seq_num': 1}
+正在将 QueryExpert//workspace/.runtime/DB-GPT/knowledge_base/QueryExpert/content/query.json 添加到向量库，共包含72条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:72
+****************************************************************************************************
+Batches:   0%|          | 0/3 [00:00<?, ?it/s]Batches:  33%|███▎      | 1/3 [00:01<00:02,  1.32s/it]Batches:  67%|██████▋   | 2/3 [00:01<00:00,  1.07it/s]Batches: 100%|██████████| 3/3 [00:02<00:00,  1.79it/s]Batches: 100%|██████████| 3/3 [00:02<00:00,  1.43it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+2026-11-05 19:18:48,005 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:48,053 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase RecoveryExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase RecoveryExpert created
+2026-11-05 19:18:48,118 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/RecoveryExpert/content/recovery.json
+文档切分示例：page_content='- package_drop_rate_threshold\n- network_bandwidth_usage_threshold' metadata={'cause_name': 'abnormal_network_status', 'desc': 'This piece of code checks for abnormal network status by analyzing packet loss rate and bandwidth usage. It first checks the receive and transmit drop rates for each device and appends any abnormal rates to a list of details. It then checks the bandwidth usage for each device and appends any abnormal rates to the same list of details. If any abnormal rates are found, the function sets the detail and suggestion attributes accordingly and returns True, indicating that abnormal network status is a root cause. If no abnormal rates are found, the function returns False, indicating that abnormal network status is not a root cause. The thresholds for abnormal packet loss rate and network bandwidth usage are obtained from the monitoring module.', 'metrics': '["package_drop_rate_threshold", "network_bandwidth_usage_threshold"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/RecoveryExpert/content/recovery.json', 'seq_num': 1}
+正在将 RecoveryExpert//workspace/.runtime/DB-GPT/knowledge_base/RecoveryExpert/content/recovery.json 添加到向量库，共包含10条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:10
+****************************************************************************************************
+Batches:   0%|          | 0/1 [00:00<?, ?it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.91it/s]Batches: 100%|██████████| 1/1 [00:00<00:00,  6.88it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+2026-11-05 19:18:48,475 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+2026-11-05 19:18:48,530 - posthog.py[line:59] - ERROR: Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+========知识库入库=======KnowledgeBase WorkloadExpert created
+==============do_clear_vs=================
+========知识库入库=======KnowledgeBase WorkloadExpert created
+2026-11-05 19:18:48,602 - utils.py[line:307] - INFO: JSONLoader used for /workspace/.runtime/DB-GPT/knowledge_base/WorkloadExpert/content/workload.json
+文档切分示例：page_content='- process_used_memory\n- max_process_memory\n- dynamic_used_memory\n- max_dynamic_memory\n- other_used_memory\n- tps\n- max_connections\n- db_cpu_usage\n- db_mem_usage\n- disk_usage\n- connection' metadata={'cause_name': 'workload_contention', 'desc': 'This code is designed to diagnose workload contention issues in a database system. The function checks for several potential causes of contention, including abnormal CPU and memory resource usage, insufficient space in the database data directory, and excessive connections or thread pool usage. If any of these issues are detected, the function provides a detailed report of the problem and suggests potential solutions. If no issues are found, the function returns "not a root cause".', 'metrics': '["process_used_memory", "max_process_memory", "dynamic_used_memory", "max_dynamic_memory", "other_used_memory", "tps", "max_connections", "db_cpu_usage", "db_mem_usage", "disk_usage", "connection", "thread_pool_rate"]', 'source': '/workspace/.runtime/DB-GPT/knowledge_base/WorkloadExpert/content/workload.json', 'seq_num': 1}
+正在将 WorkloadExpert//workspace/.runtime/DB-GPT/knowledge_base/WorkloadExpert/content/workload.json 添加到向量库，共包含139条文档
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:139
+****************************************************************************************************
+Batches:   0%|          | 0/5 [00:00<?, ?it/s]Batches:  20%|██        | 1/5 [00:01<00:04,  1.03s/it]Batches:  40%|████      | 2/5 [00:01<00:02,  1.05it/s]Batches:  60%|██████    | 3/5 [00:02<00:01,  1.36it/s]Batches:  80%|████████  | 4/5 [00:02<00:00,  1.84it/s]Batches: 100%|██████████| 5/5 [00:02<00:00,  1.82it/s]
+写入数据成功.
+****************************************************************************************************
+==============save_vector_store=================
+总计用时： 0:00:46.088816

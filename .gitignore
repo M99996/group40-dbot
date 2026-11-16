@@ -2,3 +2,14 @@
 .venv/
 __pycache__/
 *.pyc
+.runtime/
+.pytest_cache/
+/Plan/
+results/private/
+third_party/DB-GPT/configs/basic_config.py
+third_party/DB-GPT/configs/model_config.py
+third_party/DB-GPT/configs/kb_config.py
+third_party/DB-GPT/configs/server_config.py
+third_party/DB-GPT/configs/prompt_config.py
+third_party/DB-GPT/configs/diagnose_config.py
+third_party/DB-GPT/workload_info.json

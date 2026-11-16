@@ -1,0 +1,55 @@
+{
+  "ok": true,
+  "run_id": "20261113T073708312842Z",
+  "case_id": "testing_cases_2",
+  "input_bytes_identical_to_upstream": true,
+  "input_sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
+  "label_response": "['highly deletes', 'CPU CONTENTION']",
+  "sample_labels": [
+    "highly deletes"
+  ],
+  "root_cause": "Diagnosis Report:Root-Cause Analysis<br><br>Most plausible workload contributor: Repeated `DELETE` activity<br><br>The diagnosis data records 176 executions of:<br><br>```sql<br>DELETE FROM table1<br>WHERE id < 2534245;<br>```<br><br>If the predicate matches many rows, repeated executions could generate substantial database work and contribute to system pressure. However, the available evidence does not show the number of rows affected, execution duration, whether the statements overlapped, or their resource consumption. The `DELETE` is therefore a plausible contributor, not a confirmed cause. [1][2]<br><br>Evidence of system pressure<br><br>The data shows a peak of 194 running processes, a load average of 131.02, and up to 4 blocked processes. These indicators are consistent with substantial system pressure and contention, but do not identify which workload caused it. The blocked processes also do not, by themselves, establish that the `DELETE` caused blocking. [6]<br><br>CPU attribution is unverified<br><br>The alert reports 99% CPU usage, but CPU time-series data is missing. The reported peak cannot be independently confirmed, and the available process and load metrics do not establish that CPU saturation was the sole bottleneck or attribute CPU use to the database. [1][4]<br><br>No confirmed query-plan or indexing defect<br><br>No execution plans, query runtimes, row counts, or index details are available. The evidence therefore does not establish that the `DELETE` used an inefficient plan or that `table1` lacked an appropriate index. [3][5]<br><br>Overall assessment<br><br>The strongest supported conclusion is that substantial system pressure coincided with repeated executions of a potentially broad `DELETE`. That workload is the most plausible database contributor, but its impact—and the reported CPU peak—cannot be confirmed from the available evidence. [1][2][6]",
+  "knowledge_citation_count": 6,
+  "retrieval_hit_counts": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "retrieved_unique_causes": [
+    "CPU_workload_analysis_and_diagnostics",
+    "high_cpu_usage",
+    "high_cpu_user_sql",
+    "poor_query_plan",
+    "timed_task_conflict",
+    "workload_contention"
+  ],
+  "actual_request_temperatures": {
+    "ChiefDBA": [
+      0.7
+    ],
+    "role assigner": [
+      0.0
+    ],
+    "CpuExpert": [
+      0.7
+    ],
+    "QueryExpert": [
+      0.7
+    ],
+    "auxiliary": [
+      0.7
+    ]
+  },
+  "api_calls": 42,
+  "total_tokens": 71141,
+  "native_diagnosis_seconds": 160.34934949874878,
+  "embedding_api_calls": 8,
+  "embedding_api_tokens": 92,
+  "report_path": "results/private/20261113T073708312842Z/diagnosis.md",
+  "strict_sample_label_match": false
+}

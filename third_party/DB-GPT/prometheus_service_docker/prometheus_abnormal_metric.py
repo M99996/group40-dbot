@@ -7,52 +7,75 @@ from datetime import datetime
 import numpy as np
 import requests
 
-from configs import DIAGNOSTIC_RESULTS_PATH
 from prometheus_service_docker.yaml_utils import read_prometheus_metrics_yaml
 
 PROMETHEUS_CONFIG = {
-    "api_url": "http://8.131.129.55:9090/",
-    "postgresql_exporter_instance": "112.27.58.65:9187",
-    "node_exporter_instance": "171.27.58.65:9100"
+    "api_url": os.environ.get("DBOT_PROMETHEUS_URL", "http://127.0.0.1:9090/"),
+    "postgresql_exporter_instance": os.environ.get("DBOT_POSTGRES_EXPORTER_INSTANCE", "localhost:9187"),
+    "node_exporter_instance": os.environ.get("DBOT_NODE_EXPORTER_INSTANCE", "localhost:9100")
 }
 
 prometheus_metrics = read_prometheus_metrics_yaml(
-    config_path='./prometheus_service_docker/prometheus_metrics.yaml',
+    config_path=os.path.join(os.path.dirname(__file__), "prometheus_metrics.yaml"),
     node_exporter_instance=PROMETHEUS_CONFIG.get('node_exporter_instance'),
     postgresql_exporter_instance=PROMETHEUS_CONFIG.get(
         'postgresql_exporter_instance'))
 
 TOP_N_METRICS = 5
+REQUIRED_METRICS = {"cpu_usage": "percent"}
+
+
+def query_metric_series(query, start_time, end_time, step=3, unit="unknown"):
+    series = {"status": "missing_data", "source": "prometheus", "query": query,
+              "unit": unit, "values": [], "timestamps": [], "sample_count": 0,
+              "start_time": start_time, "end_time": end_time, "step_seconds": step}
+    try:
+        response = prometheus("api/v1/query_range", {
+            "query": query, "start": start_time, "end": end_time, "step": step})
+        if response.get("status") != "success":
+            raise ValueError("Prometheus returned an unsuccessful query response.")
+        results = response.get("data", {}).get("result", [])
+        if not results:
+            series["reason"] = "Prometheus returned no time series for the requested interval."
+            return series
+        if len(results) != 1:
+            series.update(status="ambiguous_series",
+                          reason="The query returned multiple series; select a unique target or aggregate explicitly.")
+            return series
+        samples = results[0].get("values", [])
+        if not samples:
+            series["reason"] = "Prometheus returned an empty time series."
+            return series
+        timestamps = [float(timestamp) for timestamp, _ in samples]
+        values = [float(value) for _, value in samples]
+        if not np.all(np.isfinite(values)) or not np.all(np.isfinite(timestamps)):
+            series.update(status="invalid_data", reason="Prometheus returned non-finite samples.")
+            return series
+        series.update(status="available", timestamps=timestamps, values=values,
+                      sample_count=len(values), labels=results[0].get("metric", {}))
+    except (requests.RequestException, ValueError, TypeError, KeyError) as error:
+        series.update(status="collection_error",
+                      reason="Prometheus collection failed: " + type(error).__name__)
+    return series
+
+
+def collect_required_metric_series(start_time, end_time):
+    return {name: query_metric_series(prometheus_metrics[name], start_time, end_time, unit=unit)
+            for name, unit in REQUIRED_METRICS.items()}
+
+
+def collect_metric_snapshot(start_time, end_time, groups=("cpu", "io", "memory", "network")):
+    required = collect_required_metric_series(start_time, end_time)
+    return {"metric_series": required,
+            "exceptions": obtain_exceptions_in_times(start_time, end_time, groups, required)}
 
 
 def obtain_values_of_metrics(start_time, end_time, metrics):
-    if end_time - start_time > 11000 * 3:
-        warnings.warn(
-            "The time range ({}, {}) is too large, please reduce the time range".format(
-                start_time, end_time))
-
     required_values = {}
-
     for metric in metrics:
-        metric_values = prometheus('api/v1/query_range',
-                                   {'query': metric,
-                                    'start': start_time,
-                                    'end': end_time,
-                                    'step': '3'})
-        if "data" in metric_values and metric_values["data"]["result"] != []:
-            metric_values = metric_values["data"]["result"][0]["values"]
-
-            # compute the average value of the metric
-            # max_value = np.max(np.array([float(value)
-            #                 for _, value in metric_values]))
-            values = [float(value)
-                      for _, value in metric_values]
-
-            required_values[metric.split('{')[0]] = values
-        else:
-            # raise Exception("No metric values found for the given time range")
-            print(f"No metric values found for {start_time}-{end_time} of {metric}")
-
+        series = query_metric_series(metric, start_time, end_time)
+        if series['status'] == 'available':
+            required_values[metric.split('{')[0]] = series['values']
     return required_values
 
 
@@ -76,17 +99,18 @@ def processed_values(data):
             2) for i in range(
             0,
             len(data),
-            len(data) //
-            10)]
+            max(1, len(data) // 10))]
 
     # describe the above five values in a string
     return f"the max value is {max_value}, the min value is {min_value}, the mean value is {mean_value}, the deviation value is {deviation_value}, and the evenly_sampled_values are {evenly_sampled_values}."
 
 
 def prometheus(url, params):
-    res = requests.get(url=PROMETHEUS_CONFIG.get('api_url') + url, params=params)
-
-    return res.json()
+    response = requests.get(
+        url=PROMETHEUS_CONFIG['api_url'].rstrip('/') + '/' + url.lstrip('/'),
+        params=params, timeout=15)
+    response.raise_for_status()
+    return response.json()
 
 
 def detect_anomalies(data, significance_level=0.2):
@@ -142,12 +166,16 @@ def detect_anomalies(data, significance_level=0.2):
     return ks_statistic, anomalies
 
 
-def obtain_exceptions_in_times(start_time: int, end_time: int):
-    exceptions_map = {}
-    for i, value in enumerate(['cpu', 'io', 'memory', 'network']):
-        exceptions = obtain_exceptions_in_times_with_metric_name(
-            start_time, end_time, value)
-        exceptions_map[value] = exceptions
+def obtain_exceptions_in_times(start_time, end_time,
+                               groups=('cpu', 'io', 'memory', 'network'), required_series=None):
+    exceptions_map = {group: obtain_exceptions_in_times_with_metric_name(start_time, end_time, group)
+                      for group in groups}
+    required_series = (collect_required_metric_series(start_time, end_time)
+                       if required_series is None else required_series)
+    for name, series in required_series.items():
+        if series['status'] == 'available':
+            # Required observations are independent of anomaly ranking.
+            exceptions_map.setdefault('cpu', {})[name] = series['values']
     return exceptions_map
 
 
@@ -187,6 +215,7 @@ def obtain_exceptions_in_times_with_metric_name(
 
                     top5_abnormal_metrics.pop(min_abnormal_value_key)
                     top5_abnormal_metrics_map.pop(min_abnormal_value_key)
+                    top5_abnormal_metrics_map[metric_name] = anomaly_value
 
     exceptions = {}
 
@@ -204,21 +233,24 @@ def fetch_prometheus_metrics(args):
     :return:
     """
 
+    from configs import DIAGNOSTIC_RESULTS_PATH
+
     alerts = args.get("alerts", [])
 
     for alert in alerts:
         # 获取alert的startsAt属性，并将其转换为UTC时间格式
         alert_time = alert.get("startsAt")
-        alert_time = alert_time[:-4] + 'Z'
-
-        start_time = datetime.strptime(alert_time, "%Y-%m-%dT%H:%M:%S.%fZ").timestamp() - 60 * 5
-        end_time = datetime.strptime(alert_time, "%Y-%m-%dT%H:%M:%S.%fZ").timestamp() + 60
+        alert_datetime = datetime.fromisoformat(alert_time.replace("Z", "+00:00"))
+        if alert_datetime.tzinfo is None:
+            raise ValueError("Alert timestamps must include a timezone.")
+        start_time = alert_datetime.timestamp() - 60 * 5
+        end_time = alert_datetime.timestamp() + 60
 
         # 调用obtain_exceptions_in_times函数获取在指定时间范围内的异常，并返回结果
-        exceptions = obtain_exceptions_in_times(start_time, end_time)
+        snapshot = collect_metric_snapshot(start_time, end_time)
 
         # 将获取到的异常结果赋值给alert字典中的exceptions键
-        alert["exceptions"] = exceptions
+        alert.update(snapshot)
 
     args.update({"alerts": alerts})
 

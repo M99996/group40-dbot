@@ -24,7 +24,10 @@ def metric_analysis_results(agent_name, kb_name, alert_metric, diag_id, enable_p
     alert_metric_list.append(alert_metric)
 
     # system metric names
-    metrics_list = prometheus_metrics[f"{metric_prefix}_metrics"]
+    metrics_list = list(prometheus_metrics[f"{metric_prefix}_metrics"])
+    if metric_prefix == "cpu":
+        # Required utilization series are stored separately from selected exceptions.
+        metrics_list.append("cpu_usage")
 
     # if enable_prometheus == True:
     #     detailed_alert_metric = obtain_values_of_metrics(-1,

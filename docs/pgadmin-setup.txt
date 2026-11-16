@@ -1,0 +1,97 @@
+D-Bot Experiment Database - pgAdmin Setup
+
+This guide connects desktop pgAdmin 4 to the project's PostgreSQL 12.5 database.
+Each person runs a separate experiment database on their own computer.
+The steps below use Windows PowerShell.
+
+1. Get the software and project
+
+Install Docker Desktop and pgAdmin 4 on your computer.
+Follow the Docker Desktop installer instructions to enable WSL 2 on Windows.
+Start Docker Desktop and wait until its engine is running.
+
+Download the project from GitHub and extract the ZIP, or clone it with Git.
+Open the project folder that contains README.md and the experiments folder.
+Open PowerShell in that folder. Run all commands below from that folder.
+
+2. Start the experiment database
+
+Run this command in PowerShell.
+
+    docker compose -f experiments/compose.yaml up -d --wait postgres
+
+Docker may download the PostgreSQL image the first time. Wait for the command
+to finish, then check the service.
+
+    docker compose -f experiments/compose.yaml ps postgres
+
+The STATUS column should show that the database is running and healthy.
+The PORTS column should include 127.0.0.1:15432->5432/tcp.
+
+The project already includes the port mapping and database account settings.
+Port 15432 on your computer forwards connections to port 5432 in the container.
+The published address is bound to your computer's loopback interface.
+
+3. Add the connection in pgAdmin
+
+Open pgAdmin 4 on the same computer as Docker Desktop.
+In the left panel, right-click Servers, then choose Register > Server.
+
+In the General tab, enter a display name.
+
+    Name                    D-Bot Experiment
+
+In the Connection tab, enter these values.
+
+    Host name/address       127.0.0.1
+    Port                    15432
+    Maintenance database    dbot
+    Username                dbot
+    Password                dbot-local-only
+
+These are the local experiment account details supplied by this project.
+Click Save to connect.
+
+4. Check the connection
+
+Expand the server in pgAdmin and follow this path.
+
+    D-Bot Experiment > Databases > dbot
+
+Right-click the dbot database and open Query Tool. Run this SQL statement.
+
+    SELECT version(), current_database(), current_user;
+
+The result should show PostgreSQL 12.5, database dbot, and user dbot.
+
+To browse application tables, expand this path under the dbot database.
+
+    Schemas > public > Tables
+
+Application tables appear here after you create or import them. The project's
+recorded diagnosis cases are JSON files in third_party/DB-GPT/test_cases/.
+
+5. Stop the database when you finish
+
+Run this command in the project folder.
+
+    docker compose -f experiments/compose.yaml stop postgres
+
+Docker keeps the database files in the project's postgres-data volume.
+To use the database again, start Docker Desktop and repeat the command in step 2.
+
+If you have trouble connecting
+
+- Connection refused or timed out
+  Start Docker Desktop, run the startup command again, and check that the
+  database is healthy before connecting in pgAdmin.
+
+- Port 15432 is already in use
+  In experiments/compose.yaml, change the postgres port mapping to
+  "127.0.0.1:15433:5432". Repeat step 2 and use port 15433 in pgAdmin.
+
+- Password authentication failed
+  Enter the database username and password from step 3. If you initialized this
+  project's database with different credentials before, use those original
+  credentials. Initial account settings apply when the data volume is first
+  initialized.

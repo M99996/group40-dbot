@@ -1,0 +1,170 @@
+{
+  "same_sanitized_input": true,
+  "same_chat_model_and_reasoning": true,
+  "threshold": 0.4,
+  "retrieval_logic_changed": false,
+  "baseline": {
+    "run_id": "20261105T201559128404Z",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "none",
+    "experts": [
+      "CpuExpert",
+      "QueryExpert"
+    ],
+    "label_response": "['highly deletes']",
+    "retrieval_hit_counts": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "retrieval_results_total": 0,
+    "retrieval_calls": [],
+    "knowledge_citation_count": 0,
+    "root_cause": "Root-cause analysis<br><br>During the incident, the host showed substantial workload pressure: `node_procs_running` reached 194 (mean 83.48), `node_load1` reached 131.02 (mean 41.84), and `node_procs_blocked` reached 4 (mean 0.92). These metrics indicate elevated load and some resource contention, but do not identify the processes or resources responsible.<br><br>The strongest identified workload-related contributor was repeated execution of:<br><br>```sql<br>DELETE FROM table1<br>WHERE id < 2534245;<br>```<br><br>The statement ran 176 times during the incident window. Repeated range deletes can require significant database work, but the available evidence does not show how many rows each execution affected, whether executions overlapped, or whether the database used an index or scanned the table. The query is therefore a plausible contributor, not a confirmed sole cause.<br><br>The CPU check was inconclusive, so the evidence does not establish CPU saturation. Likewise, the blocked-process metric does not reveal whether waits were caused by storage I/O, locks, or another resource. Overall, the evidence supports a period of substantial system pressure associated with repeated DELETE activity, but does not establish the precise contention mechanism or a definitive root cause.",
+    "api_calls": 36,
+    "total_tokens": 39101,
+    "native_diagnosis_seconds": 106.75642323493958,
+    "report_path": "results\\private\\20261105T201559128404Z\\diagnosis.md",
+    "strict_sample_label_match": true
+  },
+  "ada": {
+    "run_id": "20261113T065744957684Z",
+    "model": "gpt-6-luna",
+    "reasoning_effort": "none",
+    "experts": [
+      "CpuExpert",
+      "QueryExpert"
+    ],
+    "label_response": "['highly deletes', 'CPU CONTENTION']",
+    "retrieval_hit_counts": [
+      2,
+      0,
+      2,
+      0,
+      2,
+      0,
+      2,
+      0
+    ],
+    "retrieval_results_total": 8,
+    "retrieval_calls": [
+      {
+        "query": "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']",
+        "expert": "CpuExpert",
+        "top_k": 2,
+        "threshold": 0.4,
+        "seconds": 0.884,
+        "results": [
+          {
+            "cause_name": "high_cpu_usage",
+            "distance": 0.31903412915532475
+          },
+          {
+            "cause_name": "high_cpu",
+            "distance": 0.35849388504237606
+          }
+        ]
+      },
+      {
+        "query": "workload",
+        "expert": "CpuExpert",
+        "top_k": 2,
+        "threshold": 0.4,
+        "seconds": 0.048,
+        "results": []
+      },
+      {
+        "query": "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']",
+        "expert": "CpuExpert",
+        "top_k": 2,
+        "threshold": 0.4,
+        "seconds": 0.055,
+        "results": [
+          {
+            "cause_name": "high_cpu_usage",
+            "distance": 0.31903412915532475
+          },
+          {
+            "cause_name": "high_cpu",
+            "distance": 0.35849388504237606
+          }
+        ]
+      },
+      {
+        "query": "workload",
+        "expert": "CpuExpert",
+        "top_k": 2,
+        "threshold": 0.4,
+        "seconds": 0.048,
+        "results": []
+      },
+      {
+        "query": "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']",
+        "expert": "QueryExpert",
+        "top_k": 2,
+        "threshold": 0.4,
+        "seconds": 0.285,
+        "results": [
+          {
+            "cause_name": "poor_query_plan",
+            "distance": 0.3135882380532939
+          },
+          {
+            "cause_name": "poor_index_filtering",
+            "distance": 0.3320633892395091
+          }
+        ]
+      },
+      {
+        "query": "workload",
+        "expert": "QueryExpert",
+        "top_k": 2,
+        "threshold": 0.4,
+        "seconds": 0.044,
+        "results": []
+      },
+      {
+        "query": "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']",
+        "expert": "QueryExpert",
+        "top_k": 2,
+        "threshold": 0.4,
+        "seconds": 0.044,
+        "results": [
+          {
+            "cause_name": "poor_query_plan",
+            "distance": 0.3135882380532939
+          },
+          {
+            "cause_name": "poor_index_filtering",
+            "distance": 0.3320633892395091
+          }
+        ]
+      },
+      {
+        "query": "workload",
+        "expert": "QueryExpert",
+        "top_k": 2,
+        "threshold": 0.4,
+        "seconds": 0.043,
+        "results": []
+      }
+    ],
+    "knowledge_citation_count": 4,
+    "root_cause": "Diagnosis Report:Root-cause analysis<br><br>1. The reported CPU spike is unverified<br><br>The alert reports CPU utilization of **99%**, but CPU time-series data for the alert window is missing. The available evidence therefore cannot confirm that utilization reached this level or establish how long it lasted. The alert indicates a possible CPU incident, not a verified measurement or explanation of its cause. [1]<br><br>2. System load and process activity increased sharply<br><br>Diagnosis data shows up to **194 running processes**, a `load1` value of **131.02**, and the presence of blocked processes. These observations indicate substantial system pressure, but do not establish whether CPU execution, I/O waits, locks, or another form of contention was the primary driver. Blocked processes also indicate that some work was waiting rather than actively consuming CPU.<br><br>3. Repeated DELETE activity is a plausible contributor, not a confirmed cause<br><br>The workload included **176 executions** of:<br><br>```sql<br>DELETE FROM table1 WHERE id < 2534245;<br>```<br><br>Repeated execution could have contributed to the observed pressure, depending on the number of rows affected and the work required by each execution. However, the available evidence does not include query timing, rows affected, resource consumption, or execution-plan details. It therefore cannot establish that this statement caused the reported CPU spike or was the primary cause of the elevated load. [2]<br><br>4. An indexing or execution-plan defect is not established<br><br>An inefficient access path or poor filtering remains a possibility, but the evidence does not confirm a table scan, missing index, or other specific plan defect. No index recommendation was returned, and the available information does not identify an index-related root cause. [3][4]<br><br>Overall assessment<br><br>The evidence supports a period of sharply elevated system load and process activity, with blocked processes and repeated DELETE executions as relevant observations. The DELETE is a plausible workload contributor, but the missing CPU time series and lack of query-level execution evidence prevent definitive attribution of the reported CPU spike or identification of a specific database-level root cause. [1][2]",
+    "api_calls": 38,
+    "total_tokens": 54590,
+    "native_diagnosis_seconds": 100.86529159545898,
+    "report_path": "results\\private\\20261113T065744957684Z\\diagnosis.md",
+    "strict_sample_label_match": false
+  },
+  "same_label_response": false,
+  "comparison_limitations": [
+    "CPU missing-data handling was repaired after the first MPNet diagnosis.",
+    "One complete run per model does not establish general diagnostic accuracy or a causal quality gain.",
+    "The earlier controlled retrieval comparison isolated the embedding model on identical queries."
+  ],
+  "sample_labels": [
+    "highly deletes"
+  ]
+}

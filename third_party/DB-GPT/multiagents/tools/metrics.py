@@ -5,20 +5,16 @@ import numpy as np
 from multiagents.utils.database import DBArgs, Database
 import time
 import json
+from prometheus_service_docker.metric_data import flatten_metric_values, lookup_recorded_metric
 
 # [anomaly script]
 
 with open(args.anomaly_file, 'r') as f:
     anomaly = json.load(f)
-    exceptions = {}
     if "exceptions" not in anomaly:
         raise Exception(f"No metric values found for anomaly in the file {args.anomaly_file}!")
 
-    for c in anomaly["exceptions"]:
-        for k, v in anomaly["exceptions"][c].items():
-            if k not in exceptions:
-                exceptions[k] = v
-    anomaly["exceptions"] = exceptions
+    anomaly["exceptions"] = flatten_metric_values(anomaly)
 
 def update_current_time():
     current_diag_time = time.localtime()
@@ -61,12 +57,9 @@ def obtain_values_of_metrics(i, metrics, start_time, end_time):
     required_values = {}
 
     for metric in metrics:
-        match_metric = metric.split("{")[0]
-        if match_metric in anomaly["exceptions"]:
-            required_values[match_metric] = anomaly["exceptions"][match_metric]
-        else:
-            # print(colored(f"No metric values found for {start_time}-{end_time} of {metric}", "red"))
-            pass
+        observation = lookup_recorded_metric(anomaly, metric, metric)
+        if observation["status"] == "available":
+            required_values[observation["storage_key"]] = observation["values"]
 
     return required_values
 
@@ -85,7 +78,7 @@ def processed_values(data, language="en"):
     # deviation
     deviation_value = round(np.std(np.array(data)), 2)
     # evenly sampled 10 values (reserve two decimal places)
-    evenly_sampled_values = [round(data[i], 2) for i in range(0, len(data), len(data) // 10)]
+    evenly_sampled_values = [round(data[i], 2) for i in range(0, len(data), max(1, len(data) // 10))]
 
     # describe the above five values in a string
     if language == "zh":
