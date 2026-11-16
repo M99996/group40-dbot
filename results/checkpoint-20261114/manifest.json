@@ -1,0 +1,49 @@
+{
+  "checkpoint_date": "2026-11-14",
+  "upstream_commit": "73cb3297fae0823c4bf8c3451513f7dbd3961f4b",
+  "public_reference_archive": "experiments/fixtures/upstream-public-reference.zip",
+  "public_reference_sha256": "77c67923748ee0c5c243cc4ae84dd7bf3e330a6852a08aaca0990552c317c5fd",
+  "public_reference_files": [
+    "configuration.json",
+    "cpu.json",
+    "disk.json",
+    "index.json",
+    "write.json",
+    "memory.json",
+    "query.json",
+    "recovery.json",
+    "workload.json",
+    "testing_cases_2.json"
+  ],
+  "reports": [
+    {
+      "label": "first-mpnet",
+      "run_id": "20261105T201559128404Z",
+      "report_path": "results/checkpoint-20261114/reports/first-mpnet.md",
+      "sha256": "d2dc5ff3c509c1712787af2e191947f30c9f06aa0f6b71307dd945494d4c12e6"
+    },
+    {
+      "label": "ada-adapted",
+      "run_id": "20261113T065744957684Z",
+      "report_path": "results/checkpoint-20261114/reports/ada-adapted.md",
+      "sha256": "1f2ab33105272e2e6e040507e505ed344ea81c332337f58400e290aee2186f00"
+    },
+    {
+      "label": "upstream-restored",
+      "run_id": "20261113T073708312842Z",
+      "report_path": "results/checkpoint-20261114/reports/upstream-restored.md",
+      "sha256": "e06901285a5643f4dec12f3b0a9f7c2700b6a03c06a685f001b58c8a94cf0804"
+    }
+  ],
+  "latest_completed_run": "20261113T073708312842Z",
+  "recorded_regression_tests": 19,
+  "known_issues": [
+    "Extra CPU CONTENTION selected by the label model despite unverified CPU evidence.",
+    "Upstream statistical anomaly detector has not undergone an independent validity audit.",
+    "Configured Chinese splitter takes the upstream fallback path.",
+    "The historical case lacks a measured CPU time series; new live capture did not reproduce the 70 percent alert."
+  ],
+  "private_artifacts_in_git": false,
+  "new_model_calls_for_checkpoint": 0,
+  "tests_rerun_for_checkpoint": false
+}

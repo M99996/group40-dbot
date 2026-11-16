@@ -30,17 +30,14 @@ async def main(args):
 
     report, records = await multi_agents.run(args)
 
-    cur_time = int(time.mktime(current_diag_time))
-
-    current_diag_time = time.strftime("%Y-%m-%d-%H-%M-%S", current_diag_time)
+    cur_time = int(time.mktime(time.strptime(current_diag_time, "%Y-%m-%d-%H-%M-%S")))
 
     records["report_generate_time"] = current_diag_time
 
     with open(f"{DIAGNOSTIC_RESULTS_PATH}/{model_type}/{str(cur_time)}.jsonl", "w", encoding='utf8') as f:
         json.dump(records, f, ensure_ascii=False, indent=4)
 
-    if os.path.exists(f"{DIAGNOSTIC_RESULTS_PATH}/{str(current_diag_time)}"):
-        os.system(f"rm -rf {DIAGNOSTIC_RESULTS_PATH}/{str(current_diag_time)}")
+    # Keep generated charts as evidence for the saved diagnosis.
 
     return report, records
 

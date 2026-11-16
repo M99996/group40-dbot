@@ -1,4 +1,5 @@
 import logging
+import os
 
 from configs import DIAGNOSTIC_RESULTS_PATH
 from multiagents.tools.metric_monitor.anomaly_detection import detect_anomalies
@@ -12,12 +13,14 @@ from multiagents.utils.markdown_format import generate_prometheus_chart_content
 from prometheus_service_docker.prometheus_abnormal_metric import prometheus_metrics
 from server.knowledge_base.kb_doc_api import search_docs, fetch_expert_kb_names
 from multiagents.initialization import LANGUAGE
+from prometheus_service_docker.metric_data import lookup_recorded_metric
 
 FUNCTION_DEFINITION = {
     "whether_is_abnormal_metric": {
         "name": "whether_is_abnormal_metric",
         "description": "检测是否存在异常指标。" if LANGUAGE == "zh"
-        else "detect if there is an abnormal metric.",
+        else "Check a recorded metric. Return normal, abnormal, or missing_data explicitly. "
+             "Alert-only observations are separate evidence and are not measured time series.",
         "parameters": {'type': 'object', 'properties': {}}
     },
     "match_diagnose_knowledge": {
@@ -35,37 +38,45 @@ def whether_is_abnormal_metric(
         metric_name: str = "cpu_usage",
         diag_id: str = "",
         enable_prometheus: bool = True):
-    if metric_name not in prometheus_metrics:
-        # print(f"{metric_name} is unknown")
-        return f"The metric {metric_name} is unknown \n {metric_name}"
+    if metric_name in prometheus_metrics and isinstance(prometheus_metrics[metric_name], str):
+        metric_query = prometheus_metrics[metric_name]
+    elif metric_name in anomaly["exceptions"] or metric_name in anomaly.get("metric_series", {}):
+        # Recorded cases also expose raw metric names without a PromQL alias.
+        metric_query = metric_name
+    else:
+        return json.dumps({"metric": metric_name, "status": "unknown_metric",
+                           "is_abnormal": None}, ensure_ascii=False)
 
     # read metric values from the anomaly file
-    metric_values = obtain_values_of_metrics(diag_id, [prometheus_metrics[metric_name]], -1, -1)
-
-    if len(metric_values) > 0:
-        metric_values = next(iter(metric_values.values()))
-        is_abnormal = detect_anomalies(
-            np.array(metric_values))
-    else:
-        is_abnormal = False
+    observation = lookup_recorded_metric(anomaly, metric_name, metric_query)
+    metric_values = observation.pop("values")
+    timestamps = observation.pop("timestamps", [])
+    observation["is_abnormal"] = None
+    if observation["status"] != "available":
+        return json.dumps(observation, ensure_ascii=False)
+    if len(metric_values) < 2:
+        observation.update(status="insufficient_data",
+                           reason="At least two observations are required by the detector.")
+        return json.dumps(observation, ensure_ascii=False)
+    statistic, is_abnormal = detect_anomalies(np.array(metric_values))
+    observation.update(status="abnormal" if bool(is_abnormal) else "normal",
+                       is_abnormal=bool(is_abnormal), detector="upstream_ks",
+                       statistic=float(statistic), minimum=min(metric_values),
+                       maximum=max(metric_values), mean=float(np.mean(metric_values)))
 
     # draw the metric chart
-    chart_metric_values = [[i, str(value)] for i, value in metric_values]
+    chart_metric_values = [[timestamps[i] if timestamps else i, str(value)]
+                           for i, value in enumerate(metric_values)]
 
     chart_content = generate_prometheus_chart_content(metric_name, chart_metric_values, x_label_format="%H:%M",
                                                       size=(400, 225))
 
+    os.makedirs(f"{DIAGNOSTIC_RESULTS_PATH}/{current_diag_time}", exist_ok=True)
     with open(f"{DIAGNOSTIC_RESULTS_PATH}/{current_diag_time}/{metric_name}.html", "w") as f:
         f.write(chart_content)
 
-    if is_abnormal:
-        # print(f"{metric_name} is abnormal")
-        result_str = f"指标{metric_name}是异常的。\n" if LANGUAGE == "zh" else f"The metric {metric_name} is abnormal \n "
-        return result_str + f"[chart] {DIAGNOSTIC_RESULTS_PATH}/{current_diag_time}/{metric_name}.html"
-    else:
-        # print(f"{metric_name} is normal")
-        return f"无法判断指标{metric_name}是否异常。\n" if LANGUAGE == "zh" \
-            else f"Cannot decide whether the metric {metric_name} is abnormal.\n"
+    observation["chart"] = f"[chart] {DIAGNOSTIC_RESULTS_PATH}/{current_diag_time}/{metric_name}.html"
+    return json.dumps(observation, ensure_ascii=False)
 
 
 def match_diagnose_knowledge(

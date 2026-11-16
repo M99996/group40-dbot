@@ -1,0 +1,19 @@
+{
+  "expert_count": 9,
+  "collection_counts": {
+    "ConfigurationExpert": 66,
+    "CpuExpert": 63,
+    "DiskExpert": 70,
+    "IndexExpert": 62,
+    "IoExpert": 60,
+    "MemoryExpert": 73,
+    "QueryExpert": 72,
+    "RecoveryExpert": 10,
+    "WorkloadExpert": 139
+  },
+  "retrieval_results": 1,
+  "retrieved_causes": [
+    "cpu_resource_contention"
+  ],
+  "llm_calls": 0
+}

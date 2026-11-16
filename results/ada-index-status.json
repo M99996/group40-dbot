@@ -1,0 +1,24 @@
+{
+  "ok": true,
+  "embedding_model": "text-embedding-ada-002",
+  "collection_counts": {
+    "ConfigurationExpert": 66,
+    "CpuExpert": 63,
+    "DiskExpert": 70,
+    "IndexExpert": 62,
+    "IoExpert": 60,
+    "MemoryExpert": 73,
+    "QueryExpert": 72,
+    "RecoveryExpert": 10,
+    "WorkloadExpert": 139
+  },
+  "index_path": "/workspace/.runtime/DB-GPT/chroma_db_ada",
+  "source_mpnet_index_unchanged": true,
+  "same_chunks_and_metadata": true,
+  "embedding_api_calls": 14,
+  "embedding_cache_hits": 0,
+  "embedding_api_tokens": 12248,
+  "chat_completion_calls": 0,
+  "registry_embedding_model": "text-embedding-ada-002",
+  "registry_check_passed": true
+}

@@ -1,0 +1,376 @@
+[
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 528,
+      "total_tokens": 528
+    },
+    "request_id": "req_de1ea4ce24354cce9cc4aa4b7eddaa83",
+    "seconds": 0.813
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 494,
+      "total_tokens": 494
+    },
+    "request_id": "req_03ff1c63618c49b495db0b268dc7f93d",
+    "seconds": 1.2
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 455,
+      "total_tokens": 455
+    },
+    "request_id": "req_13e13311a12e434299d75d79fa4a971d",
+    "seconds": 0.752
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 18,
+    "usage": {
+      "prompt_tokens": 175,
+      "total_tokens": 175
+    },
+    "request_id": "req_70d92c09c4e0498492ea28aa110e609e",
+    "seconds": 0.627
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 528,
+      "total_tokens": 528
+    },
+    "request_id": "req_54a3778e287443b2889bc3b5d647b251",
+    "seconds": 0.489
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 484,
+      "total_tokens": 484
+    },
+    "request_id": "req_1b8880b4a57b49cd9ba6f5adb506a4c2",
+    "seconds": 0.531
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 48,
+    "usage": {
+      "prompt_tokens": 446,
+      "total_tokens": 446
+    },
+    "request_id": "req_ba07353b5f3a4ce29b88006bcb25aab3",
+    "seconds": 0.441
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 554,
+      "total_tokens": 554
+    },
+    "request_id": "req_0786ade51077472bba2474d76c6ee6da",
+    "seconds": 0.494
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 527,
+      "total_tokens": 527
+    },
+    "request_id": "req_92de051b92b543229f303675bcbe8ece",
+    "seconds": 0.561
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 498,
+      "total_tokens": 498
+    },
+    "request_id": "req_8d2db949cc4643bdbb316ab4b67421d8",
+    "seconds": 0.806
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 35,
+    "usage": {
+      "prompt_tokens": 314,
+      "total_tokens": 314
+    },
+    "request_id": "req_c305a5d9e84848dcb2767fec4e6f9350",
+    "seconds": 0.605
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 535,
+      "total_tokens": 535
+    },
+    "request_id": "req_7177367b48d742ad8ff91600f088856c",
+    "seconds": 0.479
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 495,
+      "total_tokens": 495
+    },
+    "request_id": "req_40a1a2279ede47128dd7997afc2b561c",
+    "seconds": 0.454
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 465,
+      "total_tokens": 465
+    },
+    "request_id": "req_89892b315d0a4452b86767092a613cbd",
+    "seconds": 0.522
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 20,
+    "usage": {
+      "prompt_tokens": 190,
+      "total_tokens": 190
+    },
+    "request_id": "req_2a041f27173d47a0b7c3edf0c35f7f2a",
+    "seconds": 0.301
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 559,
+      "total_tokens": 559
+    },
+    "request_id": "req_42f564e7a7d94b2f8a283165df0474ad",
+    "seconds": 0.766
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 494,
+      "total_tokens": 494
+    },
+    "request_id": "req_ec939df726864ce581be7054e7e0bf17",
+    "seconds": 0.369
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 455,
+      "total_tokens": 455
+    },
+    "request_id": "req_024e451a6d8e4ba1aba27857b89e1e65",
+    "seconds": 0.505
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 18,
+    "usage": {
+      "prompt_tokens": 175,
+      "total_tokens": 175
+    },
+    "request_id": "req_6a79018e96714f3fbbc38f3c2a7b715c",
+    "seconds": 0.499
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 445,
+      "total_tokens": 445
+    },
+    "request_id": "req_9bceb1ee8ff745a3af3daa140ae55a8d",
+    "seconds": 0.464
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 514,
+      "total_tokens": 514
+    },
+    "request_id": "req_9e636ebee37545cabf3d1a9dbdd140d7",
+    "seconds": 0.636
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 460,
+      "total_tokens": 460
+    },
+    "request_id": "req_a6ffea33940544f28105312e91698f46",
+    "seconds": 0.829
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 27,
+    "usage": {
+      "prompt_tokens": 243,
+      "total_tokens": 243
+    },
+    "request_id": "req_850b7d2232764f0d8ac8411cc900a28c",
+    "seconds": 0.337
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 509,
+      "total_tokens": 509
+    },
+    "request_id": "req_c2142a43239143a3ad17821534311aa8",
+    "seconds": 0.521
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 520,
+      "total_tokens": 520
+    },
+    "request_id": "req_52263ed485104f53b262c38cc82843df",
+    "seconds": 0.453
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 481,
+      "total_tokens": 481
+    },
+    "request_id": "req_b1ea0d50267b4ae5b47df9df62094f3b",
+    "seconds": 0.583
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 478,
+      "total_tokens": 478
+    },
+    "request_id": "req_5dc2bcb52a734f84a20d124ecd45a06b",
+    "seconds": 0.481
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 12,
+    "usage": {
+      "prompt_tokens": 97,
+      "total_tokens": 97
+    },
+    "request_id": "req_1be201f65e3d4d44b4a2877bd44f9677",
+    "seconds": 0.346
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 501,
+      "total_tokens": 501
+    },
+    "request_id": "req_a95fa830a87643978831228f1701ddf2",
+    "seconds": 0.499
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 423,
+      "total_tokens": 423
+    },
+    "request_id": "req_d14c18b623eb492b9b044d83fb335a2a",
+    "seconds": 0.568
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 500,
+      "total_tokens": 500
+    },
+    "request_id": "req_15ee481d432a4169b2e559e6961117e1",
+    "seconds": 0.507
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 524,
+      "total_tokens": 524
+    },
+    "request_id": "req_6618d266674742358eff4fdb3f12e31c",
+    "seconds": 0.726
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 479,
+      "total_tokens": 479
+    },
+    "request_id": "req_0e22331def924f86bee3c865b6436ca1",
+    "seconds": 0.436
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 49,
+    "usage": {
+      "prompt_tokens": 468,
+      "total_tokens": 468
+    },
+    "request_id": "req_59ab76ff69f94e36bcb6d2d500a1ae48",
+    "seconds": 0.456
+  }
+]

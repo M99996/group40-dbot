@@ -1,0 +1,279 @@
+{
+  "checked_at_utc": "2026-11-13T06:00:20.343597+00:00",
+  "embedding_model": "all-mpnet-base-v2",
+  "collection_counts": {
+    "ConfigurationExpert": 66,
+    "CpuExpert": 63,
+    "DiskExpert": 70,
+    "IndexExpert": 62,
+    "IoExpert": 60,
+    "MemoryExpert": 73,
+    "QueryExpert": 72,
+    "RecoveryExpert": 10,
+    "WorkloadExpert": 139
+  },
+  "native_calls": [
+    {
+      "expert": "CpuExpert",
+      "query": "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']",
+      "threshold": 0.4,
+      "native_hits": 0,
+      "raw_top_four": [
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 0.7773357017983957,
+          "page_content": "- disk_spill\n- vacuum_event\n- analyze_event\n- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention"
+        },
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 0.777664536807662,
+          "page_content": "- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention\n- database_wait_event\n- lack_of_statistics\n- missing_index"
+        },
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 0.8005318557265125,
+          "page_content": "- vacuum_event\n- analyze_event\n- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention\n- database_wait_event"
+        },
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 0.8094172789206249,
+          "page_content": "- analyze_event\n- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention\n- database_wait_event\n- lack_of_statistics"
+        }
+      ],
+      "threshold_probe": {
+        "0.4": [],
+        "0.8": [
+          {
+            "cause_name": "timed_task_conflict",
+            "distance": 0.7773357017983957
+          }
+        ],
+        "None": [
+          {
+            "cause_name": "timed_task_conflict",
+            "distance": 0.7773357017983957
+          }
+        ]
+      }
+    },
+    {
+      "expert": "CpuExpert",
+      "query": "workload",
+      "threshold": 0.4,
+      "native_hits": 0,
+      "raw_top_four": [
+        {
+          "cause_name": "CPU_workload_analysis_and_diagnostics",
+          "distance": 1.0827460850829422,
+          "page_content": "- CPU workload\n- CPU information\n- CPU threads\n- CPU load\n- CPU usage\n- System CPU usage"
+        },
+        {
+          "cause_name": "CPU_workload_analysis_and_diagnostics",
+          "distance": 1.0827460850829422,
+          "page_content": "- CPU workload\n- CPU information\n- CPU threads\n- CPU load\n- CPU usage\n- System CPU usage"
+        },
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 1.1105830147072961,
+          "page_content": "- analyze_event\n- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention\n- database_wait_event\n- lack_of_statistics"
+        },
+        {
+          "cause_name": "cpu_resource_contention",
+          "distance": 1.1330341362511513,
+          "page_content": "- user_cpu_usage\n- system_cpu_contention"
+        }
+      ],
+      "threshold_probe": {
+        "0.4": [],
+        "0.8": [],
+        "None": [
+          {
+            "cause_name": "CPU_workload_analysis_and_diagnostics",
+            "distance": 1.0827460850829422
+          },
+          {
+            "cause_name": "timed_task_conflict",
+            "distance": 1.1105830147072961
+          }
+        ]
+      }
+    },
+    {
+      "expert": "QueryExpert",
+      "query": "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']",
+      "threshold": 0.4,
+      "native_hits": 0,
+      "raw_top_four": [
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 0.7773357017983957,
+          "page_content": "- disk_spill\n- vacuum_event\n- analyze_event\n- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention"
+        },
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 0.777664536807662,
+          "page_content": "- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention\n- database_wait_event\n- lack_of_statistics\n- missing_index"
+        },
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 0.8005318557265125,
+          "page_content": "- vacuum_event\n- analyze_event\n- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention\n- database_wait_event"
+        },
+        {
+          "cause_name": "workload_contention",
+          "distance": 0.8011858807650788,
+          "page_content": "- max_process_memory\n- dynamic_used_memory\n- max_dynamic_memory\n- other_used_memory\n- tps\n- max_connections\n- db_cpu_usage\n- db_mem_usage\n- disk_usage\n- connection\n- thread_pool_rate"
+        }
+      ],
+      "threshold_probe": {
+        "0.4": [],
+        "0.8": [
+          {
+            "cause_name": "timed_task_conflict",
+            "distance": 0.7773357017983957
+          }
+        ],
+        "None": [
+          {
+            "cause_name": "timed_task_conflict",
+            "distance": 0.7773357017983957
+          },
+          {
+            "cause_name": "workload_contention",
+            "distance": 0.8011858807650788
+          }
+        ]
+      }
+    },
+    {
+      "expert": "QueryExpert",
+      "query": "workload",
+      "threshold": 0.4,
+      "native_hits": 0,
+      "raw_top_four": [
+        {
+          "cause_name": "CPU_workload_analysis_and_diagnostics",
+          "distance": 1.0827460850829422,
+          "page_content": "- CPU workload\n- CPU information\n- CPU threads\n- CPU load\n- CPU usage\n- System CPU usage"
+        },
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 1.1105830147072961,
+          "page_content": "- analyze_event\n- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention\n- database_wait_event\n- lack_of_statistics"
+        },
+        {
+          "cause_name": "cpu_resource_contention",
+          "distance": 1.1330341362511513,
+          "page_content": "- user_cpu_usage\n- system_cpu_contention"
+        },
+        {
+          "cause_name": "timed_task_conflict",
+          "distance": 1.1366393562557373,
+          "page_content": "- workload_contention\n- cpu_resource_contention\n- io_resource_contention\n- memory_resource_contention\n- abnormal_network_status\n- os_resource_contention\n- database_wait_event\n- lack_of_statistics\n- missing_index"
+        }
+      ],
+      "threshold_probe": {
+        "0.4": [],
+        "0.8": [],
+        "None": [
+          {
+            "cause_name": "CPU_workload_analysis_and_diagnostics",
+            "distance": 1.0827460850829422
+          },
+          {
+            "cause_name": "timed_task_conflict",
+            "distance": 1.1105830147072961
+          }
+        ]
+      }
+    }
+  ],
+  "embedding_controls": {
+    "CpuExpert": {
+      "dimension": 768,
+      "stored_norm": 0.9999999723976508,
+      "stored_reembedded_max_error": 1.9181237983362243e-07,
+      "self_query_distance": 1.9842462291372856e-12,
+      "native_distance": 0.7773357017983957,
+      "computed_squared_l2": 0.7773357017983957,
+      "metric_literal_document_counts": {
+        "node_procs_running": 0,
+        "node_procs_blocked": 0,
+        "node_entropy_available_bits": 0,
+        "node_load1": 0
+      },
+      "description_metadata_count": 63
+    },
+    "QueryExpert": {
+      "dimension": 768,
+      "stored_norm": 1.0000000116370527,
+      "stored_reembedded_max_error": 1.6279794179396845e-09,
+      "self_query_distance": 1.354209944502015e-16,
+      "native_distance": 0.7773357017983957,
+      "computed_squared_l2": 0.7773357017983957,
+      "metric_literal_document_counts": {
+        "node_procs_running": 0,
+        "node_procs_blocked": 0,
+        "node_entropy_available_bits": 0,
+        "node_load1": 0
+      },
+      "description_metadata_count": 72
+    }
+  },
+  "actual_workload_query_probes": {
+    "CpuExpert": {
+      "query": "{\"delete from table1 where id < 2534245;\": 176}",
+      "raw_top_four": [
+        {
+          "cause_name": "delete_large_data",
+          "distance": 1.2293866167584513,
+          "page_content": "- n_tuples_deleted\n- deleted_tuples_threshold\n- live_tuples\n- deleted_tuples_rate\n- rows"
+        },
+        {
+          "cause_name": "too_many_index",
+          "distance": 1.361413553224012,
+          "page_content": "- index_number_threshold\n- len(table.index)"
+        },
+        {
+          "cause_name": "lack_of_statistics",
+          "distance": 1.4106459200527972,
+          "page_content": "- data_changed_delay\n- tuples_diff\n- schema_name\n- table_name"
+        },
+        {
+          "cause_name": "flag_io_increment_if_iol_greater_than_10_and_modify_sql_io",
+          "distance": 1.4219052149001774,
+          "page_content": "- 'iol' key\n- 'res' dictionary\n- 'flag_io' variable\n- 'sql_io' variable"
+        }
+      ]
+    },
+    "QueryExpert": {
+      "query": "{\"delete from table1 where id < 2534245;\": 176}",
+      "raw_top_four": [
+        {
+          "cause_name": "delete_large_data",
+          "distance": 1.2293866167584513,
+          "page_content": "- n_tuples_deleted\n- deleted_tuples_threshold\n- live_tuples\n- deleted_tuples_rate\n- rows"
+        },
+        {
+          "cause_name": "too_many_index",
+          "distance": 1.361413553224012,
+          "page_content": "- index_number_threshold\n- len(table.index)"
+        },
+        {
+          "cause_name": "lack_of_statistics",
+          "distance": 1.4106459200527972,
+          "page_content": "- data_changed_delay\n- tuples_diff\n- schema_name\n- table_name"
+        },
+        {
+          "cause_name": "flag_io_increment_if_iol_greater_than_10_and_modify_sql_io",
+          "distance": 1.4219052149001774,
+          "page_content": "- 'iol' key\n- 'res' dictionary\n- 'flag_io' variable\n- 'sql_io' variable"
+        }
+      ]
+    }
+  },
+  "llm_calls": 0,
+  "config_unchanged": true,
+  "audited_collections_unchanged": true,
+  "production_retrieval_modified": false
+}

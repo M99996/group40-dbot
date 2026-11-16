@@ -1,0 +1,56 @@
+None is not a local folder and is not a valid model identifier listed on 'https://huggingface.co/models'
+If this is a private repository, make sure to pass a token having permission to this repo either by logging in with `huggingface-cli login` or by passing `token=<your_token>`
+文档切分示例：page_content="['shared_buffers', 'work_mem', 'thread_pool']" metadata={'cause_name': 'database_configuration', 'desc': 'Database configuration can affect performance. Common configuration issues include shared buffers being too small, insufficient work mem for sorting operations, and thread pool worker parameters being set too small.', 'steps': 'Check the database configuration and compare it to the recommended default settings. If any of the mentioned configuration parameters are significantly different from the default values, consider adjusting them based on the specific business requirements. Refer to the chapter on key parameter tuning for more details.', 'metrics': '["shared_buffers", "work_mem", "thread_pool"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/ConfigurationExpert/content/configuration.json', 'seq_num': 1}
+文档切分示例：page_content='- user_cpu_usage\n- system_cpu_contention' metadata={'cause_name': 'cpu_resource_contention', 'desc': 'This function checks whether there is contention for CPU resources by other processes outside the database. If the maximum CPU usage of these processes exceeds the threshold specified in the variable "cpu_usage_threshold", the function sets the "system_cpu_contention" key in the "detail" dictionary to indicate the current user CPU usage. If this key is set, the function suggests handling exception processes in the system as a solution. If the "system_cpu_contention" key is not set, this issue is not a root cause.', 'metrics': '["user_cpu_usage", "system_cpu_contention"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/CpuExpert/content/cpu.json', 'seq_num': 1}
+文档切分示例：page_content='- IO utilization (IO-Utils)' metadata={'cause_name': 'io_resource_contention', 'desc': 'This piece of code checks for IO resource contention in the system. It does so by iterating through the IO utils of each device and checking if the maximum IO utils exceed the disk_ioutils_threshold. If there is contention, the function provides details on the device and the IO utils that exceed the threshold. It also suggests two possible causes of contention: competing processes outside the database and long transactions within the database. If there is contention, it is considered a root cause of the issue. If there is no contention, it is not a root cause.', 'metrics': '["IO utilization (IO-Utils)"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/DiskExpert/content/disk.json', 'seq_num': 1}
+文档切分示例：page_content='- Large table\n- Unused index info' metadata={'cause_name': 'unused_and_redundant_index', 'desc': 'This function checks for the presence of unused or redundant indexes in a table that is related to a query. Unused indexes are those that have not been used for a long time, while redundant indexes are those that are not needed for the query. If the table is not large or there are no unused or redundant indexes, or if the query involves a select operation, then the function is not a root cause. Otherwise, the function identifies the unused and redundant indexes and provides suggestions to clean them up. The threshold for identifying unused indexes is not specified in the code.', 'metrics': '["Large table", "Unused index info", "Redundant index info", "Select type"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/IndexExpert/content/index.json', 'seq_num': 1}
+文档切分示例：page_content='- n_tuples_updated\n- updated_tuples_threshold' metadata={'cause_name': 'update_large_data', 'desc': 'This function checks whether a table has a large number of tuples updated. If the number of updated tuples is greater than or equal to the specified threshold, it is considered a root cause. The function then provides details on the number of updated tuples and suggests making adjustments to the business. If the number of updated tuples is not above the threshold or if there is no plan parse information available, it is not a root cause.', 'metrics': '["n_tuples_updated", "updated_tuples_threshold", "live_tuples", "rows"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/IoExpert/content/write.json', 'seq_num': 1}
+文档切分示例：page_content="['memory_usage', 'temporary_memory']" metadata={'cause_name': 'memory_accumulation', 'desc': 'If temporary memory is not released in a timely manner during the execution of SQL statements, it can lead to memory accumulation.', 'steps': 'Check if temporary memory is not released in a timely manner during the execution of SQL statements. This can be observed by monitoring the memory usage and checking if it continues to increase during SQL statement execution.', 'metrics': '["memory_usage", "temporary_memory"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/MemoryExpert/content/memory.json', 'seq_num': 1}
+文档切分示例：page_content="['enable_bitmapscan', 'enable_hashagg'," metadata={'cause_name': 'operator_penalty_parameters', 'desc': 'The operator penalty parameters control the cost of certain operators in the query plan. By disabling these parameters, the optimizer will try to avoid selecting these operators in the execution plan.', 'steps': "For each parameter, if it is set to 'OFF' or 'False', it means the corresponding operator is penalized. Disabling these parameters does not completely prevent the operators from being used in the plan, but the optimizer will try to avoid selecting them. If there are performance issues related to these operators, you can try enabling or disabling these parameters to see if it improves the query plan.", 'metrics': '["enable_bitmapscan", "enable_hashagg", "enable_hashjoin", "enable_index_nestloop", "enable_material", "enable_mergejoin", "enable_nestloop", "enable_seqscan", "enable_sort"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/QueryExpert/content/query.json', 'seq_num': 1}
+文档切分示例：page_content='- package_drop_rate_threshold' metadata={'cause_name': 'abnormal_network_status', 'desc': 'This piece of code checks for abnormal network status by analyzing packet loss rate and bandwidth usage. It first checks the receive and transmit drop rates for each device and appends any abnormal rates to a list of details. It then checks the bandwidth usage for each device and appends any abnormal rates to the same list of details. If any abnormal rates are found, the function sets the detail and suggestion attributes accordingly and returns True, indicating that abnormal network status is a root cause. If no abnormal rates are found, the function returns False, indicating that abnormal network status is not a root cause. The thresholds for abnormal packet loss rate and network bandwidth usage are obtained from the monitoring module.', 'metrics': '["package_drop_rate_threshold", "network_bandwidth_usage_threshold"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/RecoveryExpert/content/recovery.json', 'seq_num': 1}
+文档切分示例：page_content='- process_used_memory\n- max_process_memory' metadata={'cause_name': 'workload_contention', 'desc': 'This code is designed to diagnose workload contention issues in a database system. The function checks for several potential causes of contention, including abnormal CPU and memory resource usage, insufficient space in the database data directory, and excessive connections or thread pool usage. If any of these issues are detected, the function provides a detailed report of the problem and suggests potential solutions. If no issues are found, the function returns "not a root cause".', 'metrics': '["process_used_memory", "max_process_memory", "dynamic_used_memory", "max_dynamic_memory", "other_used_memory", "tps", "max_connections", "db_cpu_usage", "db_mem_usage", "disk_usage", "connection", "thread_pool_rate"]', 'source': '/workspace/.runtime/DB-GPT-upstream/knowledge_base/WorkloadExpert/content/workload.json', 'seq_num': 1}
+========知识库入库=======KnowledgeBase ConfigurationExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:168
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************
+========知识库入库=======KnowledgeBase CpuExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:148
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************
+========知识库入库=======KnowledgeBase DiskExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:185
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************
+========知识库入库=======KnowledgeBase IndexExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:170
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************
+========知识库入库=======KnowledgeBase IoExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:168
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************
+========知识库入库=======KnowledgeBase MemoryExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:177
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************
+========知识库入库=======KnowledgeBase QueryExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:200
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************
+========知识库入库=======KnowledgeBase RecoveryExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:12
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************
+========知识库入库=======KnowledgeBase WorkloadExpert created
+server.knowledge_base.kb_service.chroma_kb_service.do_add_doc 输入的docs参数长度为:299
+****************************************************************************************************
+写入数据成功.
+****************************************************************************************************

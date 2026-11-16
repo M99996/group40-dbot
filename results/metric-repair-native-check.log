@@ -1,0 +1,49 @@
+2026-11-13 05:38:01,108 - font_manager.py[line:1547] - INFO: generated new fontManager
+{
+  "legacy_missing_status": {
+    "metric": "cpu_usage",
+    "status": "missing_data",
+    "sample_count": 0,
+    "source": "recorded_case",
+    "unit": "unknown",
+    "reason": "The case does not contain a usable time series for this metric.",
+    "alert_observations": [
+      {
+        "metric": "node:ins:cpu_usage",
+        "value": 0.99,
+        "unit": "ratio",
+        "percent": 99.0,
+        "source": "alert_annotation",
+        "verified_by_time_series": false
+      }
+    ],
+    "is_abnormal": null
+  },
+  "normal_status": "normal",
+  "detector_abnormal_status": "abnormal",
+  "llm_calls": 0
+}
+{
+  "metric": "cpu_usage",
+  "status": "normal",
+  "sample_count": 33,
+  "source": "prometheus",
+  "unit": "percent",
+  "query": "(avg(irate(node_cpu_seconds_total{instance=~\"node:9100\",mode=\"user\"}[1m]))) * 100",
+  "start_time": 1794548032,
+  "end_time": 1794548130,
+  "step_seconds": 3,
+  "labels": {},
+  "scope": "docker_desktop_linux_vm",
+  "definition": "Mean user-mode CPU utilization across the Linux VM logical CPUs.",
+  "storage_key": "cpu_usage",
+  "alert_observations": [],
+  "is_abnormal": false,
+  "detector": "upstream_ks",
+  "statistic": 0.030303030303030276,
+  "minimum": 0.08333333333325754,
+  "maximum": 4.895833333333142,
+  "mean": 2.988146581532021,
+  "chart": "[chart] /workspace/.runtime/DB-GPT/alert_results/2026-11-13-05-38-08/cpu_usage.html"
+}
+Native legacy and newly captured metric checks passed; LLM calls: 0.

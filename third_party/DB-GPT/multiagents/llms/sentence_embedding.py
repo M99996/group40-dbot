@@ -5,17 +5,19 @@ from sentence_transformers import SentenceTransformer
 from typing import List
 
 
+def _load_sentence_embedder():
+    local_path = os.path.join(os.path.dirname(os.path.dirname(__file__)),
+                              "localized_llms/sentence_embedding/sentence-transformer")
+    model_path = local_path if os.path.isdir(local_path) else "sentence-transformers/all-mpnet-base-v2"
+    return SentenceTransformer(model_path)
+
+
 #def sentence_embedding(sentence: str, model: str = "text-embedding-ada-002"):
 def sentence_embedding(sentence: str, model: str = "sentence-transformer") -> List[float]:
 
     if model == "sentence-transformer":
 
-        model_path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "localized_llms/sentence_embedding/sentence-transformer/")
-        try:
-            embedder = SentenceTransformer(model_path)
-        except FileNotFoundError:
-            # load from remote
-            embedder = SentenceTransformer('sentence-transformers/all-mpnet-base-v2')
+        embedder = _load_sentence_embedder()
 
         embedding = embedder.encode(sentence, convert_to_numpy=True).tolist()
 
