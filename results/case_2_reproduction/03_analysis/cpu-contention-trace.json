@@ -308,10 +308,10 @@
     "Existing records establish the observable path, not a counterfactual causal contribution of retrieval."
   ],
   "source_sha256": {
-    "results/private/20261105T201559128404Z/api_calls.jsonl": "863c0f15ab7dc4821e07fde1ed9c3c5dbae4b758ebfcd941a9b446d2cc46d116",
-    "results/private/20261113T065744957684Z/api_calls.jsonl": "ef04e06b0e49fc0ff40c41b3c2c0ccac7fc5d53eaeb33d893f38bd54299688bf",
-    "results/private/20261113T073708312842Z/api_calls.jsonl": "10b9fdd193b3a7ce04a5b3e3329aae47d29af22a52a8ffdaee2245e77275cdad",
-    "results/private/20261113T073708312842Z/retrieval_calls.jsonl": "4549bb77402f24791c574e69c61cae5b3b9caadfd2c576aea73a0b359f75ad76",
+    "results/case_2_reproduction/02_runs/01_mpnet/private/api_calls.jsonl": "863c0f15ab7dc4821e07fde1ed9c3c5dbae4b758ebfcd941a9b446d2cc46d116",
+    "results/case_2_reproduction/02_runs/02_ada/private/api_calls.jsonl": "ef04e06b0e49fc0ff40c41b3c2c0ccac7fc5d53eaeb33d893f38bd54299688bf",
+    "results/case_2_reproduction/02_runs/03_upstream_restored/private/api_calls.jsonl": "10b9fdd193b3a7ce04a5b3e3329aae47d29af22a52a8ffdaee2245e77275cdad",
+    "results/case_2_reproduction/02_runs/03_upstream_restored/private/retrieval_calls.jsonl": "4549bb77402f24791c574e69c61cae5b3b9caadfd2c576aea73a0b359f75ad76",
     "third_party/DB-GPT/multiagents/agents/reporter.py": "5a62b465fba30746a096dbd43a0970c6d23790bc30b382f3c56c3cdda2b233ac",
     "third_party/DB-GPT/multiagents/environments/dba.py": "cde7561623270aa131538eee92b43a44bdead4fa7d2249263ecfa281c991e949",
     "third_party/DB-GPT/test_cases/testing_cases_2.json": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4"

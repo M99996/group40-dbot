@@ -1,0 +1,66 @@
+{
+  "audit_date": "2026-11-26",
+  "constraints": {
+    "diagnostic_model_calls": 0,
+    "embedding_calls": 0,
+    "git_commands": 0,
+    "existing_protected_files_changed": []
+  },
+  "preserved_trees": {
+    "third_party/DB-GPT": {
+      "files": 2748,
+      "unchanged": true
+    },
+    "docs": {
+      "files": 3,
+      "unchanged": true
+    },
+    "Plan": {
+      "files": 10,
+      "unchanged": true
+    },
+    ".git": {
+      "files": 2031,
+      "unchanged": true
+    }
+  },
+  "new_experiment_files": [
+    "experiments/audit_cases_offline.py",
+    "experiments/evaluate_offline.py",
+    "experiments/evaluation_protocol.json",
+    "experiments/test_offline_evaluation.py"
+  ],
+  "validation": {
+    "new_regression_tests": 18,
+    "failures": 0,
+    "errors": 0,
+    "scorer_cli_check": "passed on saved case 2; four unrun cases retained",
+    "python_syntax": "passed",
+    "code_comments": "English"
+  },
+  "summary": {
+    "cases": 5,
+    "recorded_metric_series": 72,
+    "native_detector_abnormal_series": 72,
+    "constant_series": 16,
+    "cases_missing_cpu_utilization": 5,
+    "cases_missing_memory_usage_alias": 5,
+    "cases_without_sample_timestamps": 5,
+    "display_minus_epoch_hours": 8,
+    "case_alert_windows_overlap_epoch_windows": false,
+    "top_five_synthetic_defects_reproduced": true,
+    "top_five_replacement_branch_triggered_in_these_cases": false,
+    "case5_io_note": "Six series resolve through configured I/O queries, including one stored in the memory group. The sixth has a lower score and does not trigger replacement.",
+    "answer_exposure": "No active args.labels load or exact command/script/description request exposure found in the inspected path and three saved case-2 logs. Four cases have no live request evidence.",
+    "independent_human_evidence_review": "Not performed; rubric frozen separately from automatic label scoring."
+  },
+  "protocol_sha256": "c06a6964122de85d0bb34f4ce0443a72cc359b848f6745a610f82df85e70e830",
+  "artifact_sha256": {
+    "experiments/audit_cases_offline.py": "457c8f317bb4c619fe8d12c8260c8c6443e62d7cd8ca84b8e6b71f43b148180e",
+    "experiments/evaluate_offline.py": "dbcc09c3abdac0d8610474c8860bbf731d37e9821e196d71d313c550877222fb",
+    "experiments/test_offline_evaluation.py": "94e810e549f904f37752414cbe80e8d8c59f5f1cf3d337fec932a8b15074e54a",
+    "experiments/evaluation_protocol.json": "c06a6964122de85d0bb34f4ce0443a72cc359b848f6745a610f82df85e70e830",
+    "results/offline-audit-20261126/audit.json": "6434a89d4e2f965d8f645cce8931b2650e3c33116af2ee8ddea84b347112c18a",
+    "results/offline-audit-20261126/evaluation-tests.json": "3d9d51aeece1679a1b19235b3f4ec5e9bade2a16baeb0ffcb0299975d21a6968"
+  }
+}

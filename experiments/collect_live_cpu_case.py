@@ -12,6 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import psycopg2
+from result_paths import CPU_CAPTURE_CASES, CPU_CAPTURE_SUMMARY
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "third_party/DB-GPT"
@@ -65,7 +66,7 @@ def main():
     if not (10 <= args.baseline_seconds <= 60 and 10 <= args.recovery_seconds <= 60):
         raise ValueError("Baseline and recovery phases must be 10-60 seconds.")
     case_id = datetime.now(timezone.utc).strftime("cpu-capture-%Y%m%dT%H%M%SZ")
-    output = ROOT / "results/captures" / case_id
+    output = CPU_CAPTURE_CASES / case_id
     output.mkdir(parents=True)
     original_path = SOURCE / "test_cases/testing_cases_2.json"
     original_hash = hashlib.sha256(original_path.read_bytes()).hexdigest()
@@ -144,7 +145,7 @@ def main():
                "sample_count": cpu["sample_count"], "unit": cpu["unit"],
                "phase_statistics": phase_stats, "query_latency_ratio": metadata["query_latency_ratio"],
                "historical_case_backfilled": False, "llm_calls": 0}
-    write_json(ROOT / "results/latest-cpu-capture.json", summary)
+    write_json(CPU_CAPTURE_SUMMARY, summary)
     print(json.dumps(summary, indent=2), flush=True)
 
 

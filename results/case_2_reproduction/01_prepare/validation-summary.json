@@ -15,14 +15,14 @@
     "native_agent_construction": true,
     "configured_model": "gpt-6-luna"
   },
-  "runtime_manifest": "results/private/20261105T193017891994Z/manifest.json",
+  "runtime_manifest": "results/case_2_reproduction/01_prepare/private/20261105T193017891994Z/manifest.json",
   "live_diagnosis_status": "completed",
   "live_diagnosis_complete": true,
   "model": "gpt-6-luna",
   "live_case": {
     "run_id": "20261105T201559128404Z",
     "case_id": "testing_cases_2",
-    "diagnosis_report": "results/private/20261105T201559128404Z/diagnosis.md",
+    "diagnosis_report": "results/case_2_reproduction/02_runs/01_mpnet/private/diagnosis.md",
     "api_calls": 36,
     "total_tokens": 39101,
     "native_diagnosis_seconds": 106.756,

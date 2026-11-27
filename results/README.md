@@ -1,0 +1,55 @@
+# Results: follow each experiment
+
+Start with [the case-2 reproduction](case_2_reproduction/README.md).
+Its three historical diagnoses and supporting records are now together,
+organized by preparation, runs, analysis, and checkpoint.
+
+## Case 2: three runs of the same input case
+
+| Step | Open this |
+| --- | --- |
+| Why it was done, what ran, results, and interpretation (Chinese) | [结果分析.txt](case_2_reproduction/03_analysis/结果分析.txt) |
+| Preparation and component checks | [01_prepare/](case_2_reproduction/01_prepare/) |
+| First MPNet report | [diagnosis.md](case_2_reproduction/02_runs/01_mpnet/diagnosis.md) |
+| Intermediate Ada report | [diagnosis.md](case_2_reproduction/02_runs/02_ada/diagnosis.md) |
+| Restored upstream report | [diagnosis.md](case_2_reproduction/02_runs/03_upstream_restored/diagnosis.md) |
+| Restored run summary | [summary.json](case_2_reproduction/02_runs/03_upstream_restored/summary.json) |
+| Comparisons and retrieval/label investigations | [03_analysis/](case_2_reproduction/03_analysis/) |
+| Original/current locations and hashes | [relocation.json](case_2_reproduction/relocation.json) |
+
+The three completed diagnoses all analyze testing_cases_2. There are also six
+earlier check-only, failed, or API-blocked attempts under 01_prepare/private/.
+Each completed run's original local records are in that run's private/ directory.
+All of those private directories remain excluded from Git. Public report copies
+and summaries provide entry points in a downloaded checkout.
+
+## Other experiments and shared resources
+
+| Location | Purpose |
+| --- | --- |
+| [knowledge_index/](knowledge_index/README.md) | Two saved knowledge builds, grouped by setup, with build records and Chinese result analysis |
+| [cpu_metric_verification/](cpu_metric_verification/README.md) | Separate CPU capture and metric verification, grouped by preparation, capture, verification, and analysis |
+| [offline-audit-20261126/](offline-audit-20261126/) | Five-case data audit, retrospective case-2 scoring, and scorer checks |
+| [five_case_baseline/](five_case_baseline/) | Numbered five-case workflow; [baseline-01 English analysis](five_case_baseline/baseline-01/analysis.txt) and [scores](five_case_baseline/baseline-01/score.json) |
+| private/ | Default destination for new raw diagnosis runs; historical case-2 runs have moved into their experiment |
+
+The shared index corpus files are read by current scripts from knowledge_index/.
+Producers and consumers use the grouped paths in experiments/result_paths.py.
+The actual vector stores remain under .runtime/. The results root now contains
+only this guide and grouped directories. The five-case workflow is described in
+[README.txt](../experiments/five_case_baseline/README.txt).
+
+## New runs
+
+New standalone diagnoses default to results/standalone_runs/latest-status.json and save
+their raw records under results/private/<run-id>/. A workflow may pass its own
+status-output path. Historical status snapshots inside case_2_reproduction
+remain separate from new runs. Saved summaries are snapshots, so compare run IDs.
+Standalone environment and knowledge checks write to results/environment_checks/.
+These directories appear when the corresponding commands run.
+
+The case-2 experiment was organized on 2026-11-27, covering 78 existing artifacts.
+The knowledge/CPU grouping covered another 22 existing artifacts. Raw inputs,
+measurements, reports, and logs retained their bytes. Public path metadata was
+updated where required, with hashes recorded in each relocation.json.
+No model or embedding requests were made. See [the root README](../README.md) for setup.

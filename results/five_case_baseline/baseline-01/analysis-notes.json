@@ -1,0 +1,34 @@
+{
+  "language": "en",
+  "kind": "Offline editorial notes, separate from automatically calculated statistics",
+  "independent_human_rating": false,
+  "general": [
+    "This completed batch was originally named baseline-02 and later renamed baseline-01 at the user's request. Only the batch name changed; the five run IDs, inputs, reports, predictions and scores were preserved.",
+    "The earlier offline audit of these five inputs found missing CPU-utilization series, absent per-sample timestamps, and an eight-hour difference between display times and Unix timestamps interpreted as UTC. Alert windows marked Z do not overlap those Unix windows. No timestamps or measurements were invented or corrected in this baseline.",
+    "The baseline detector is driven by repeated-value multiplicity, and the Top 5 replacement path has a score-map update defect. Those previously documented issues were not repaired for this batch. An abnormal flag should not automatically be treated as verified physical abnormality.",
+    "The batch reused the restored Ada index build, whose saved status records nine expert collections and 1,527 chunks. No index rebuild is charged to this diagnosis batch.",
+    "The reports generally express uncertainty about causation. Low label agreement is therefore not, by itself, an independent assessment of evidence-grounded reasoning. Conversely, cautious prose does not automatically make an empty or mismatched label correct.",
+    "Cases 2, 3 and 4 contain many ordinary-text or blank mcts_action responses that fail the baseline parser's required prefix format. Console logs explicitly show parsing retries. This supports further investigation of format compatibility and repeated-call overhead; it does not establish why the model returned blank content.",
+    "All saved response finish_reason values are stop rather than length. This does not establish why some response content is blank, or prove that every intermediate action was valid.",
+    "Prioritize offline inspection of action formatting, empty responses and metric definitions before another paid run. Evaluate any repair as a new version and batch, preserving this baseline's predictions and frozen scoring rules."
+  ],
+  "cases": {
+    "testing_cases_1": [
+      "The report identifies elevated load and process activity, but treats the orders/lineitem aggregation query only as a possible contributor without plan or timing evidence. The actual label response at API-log line 36 is None. The collector did not lose the two reference labels; the final labeling call selected no label. The record does not reveal all internal reasons for that choice."
+    ],
+    "testing_cases_2": [
+      "The workload records 176 executions of a range DELETE. The report treats it as a plausible contributor, while noting missing CPU time-series, duration, affected-row and execution-plan evidence. Execution count is neither concurrent execution count nor affected-row count.",
+      "API-log line 102 returns only highly deletes, matching the reference. Unlike an earlier Ada run, this run does not add CPU CONTENTION. One such difference is evidence of run-to-run variation, not proof that the earlier uncertainty-to-label issue was repaired."
+    ],
+    "testing_cases_3": [
+      "The report discusses bulk INSERT, UPDATE and CREATE INDEX activity without proving a dominant cause. API-log line 101 selects INSERT_LARGE_DATA instead of the reference too many indexes. This is a disagreement in diagnostic focus or label mapping; it does not mean index activity was absent, or prove that the insert caused the incident."
+    ],
+    "testing_cases_4": [
+      "The report treats 98 INSERT executions and intermittent blocked processes as unconfirmed contributors, lacking measured concurrency, commit behavior and resource correlation. API-log line 101 returns None. Frequency alone does not establish highly concurrent commits or inserts."
+    ],
+    "testing_cases_5": [
+      "The report treats a multi-table query recorded 103 times as a possible contributor without plan or CPU evidence. API-log line 34 returns None, missing both reference labels.",
+      "The report describes alert load 1.69 versus node_load1 mean 6.41 and maximum 7.14 as inconsistent. However, node_rules.yml lines 209-211 define node:ins:stdload1 = node_load1 / node:ins:cpu_count. The alert uses normalized load, whereas node_load1 is raw load. Their numerical difference alone is not a contradiction. CPU count and aligned observations are still missing, so an exact relationship cannot be reconstructed."
+    ]
+  }
+}

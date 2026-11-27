@@ -25,7 +25,7 @@
     "api_calls": 36,
     "total_tokens": 39101,
     "native_diagnosis_seconds": 106.75642323493958,
-    "report_path": "results\\private\\20261105T201559128404Z\\diagnosis.md",
+    "report_path": "results/case_2_reproduction/02_runs/01_mpnet/private/diagnosis.md",
     "strict_sample_label_match": true
   },
   "ada": {
@@ -155,7 +155,7 @@
     "api_calls": 38,
     "total_tokens": 54590,
     "native_diagnosis_seconds": 100.86529159545898,
-    "report_path": "results\\private\\20261113T065744957684Z\\diagnosis.md",
+    "report_path": "results/case_2_reproduction/02_runs/02_ada/private/diagnosis.md",
     "strict_sample_label_match": false
   },
   "same_label_response": false,

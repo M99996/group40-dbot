@@ -19,19 +19,19 @@
     {
       "label": "first-mpnet",
       "run_id": "20261105T201559128404Z",
-      "report_path": "results/checkpoint-20261114/reports/first-mpnet.md",
+      "report_path": "results/case_2_reproduction/02_runs/01_mpnet/diagnosis.md",
       "sha256": "d2dc5ff3c509c1712787af2e191947f30c9f06aa0f6b71307dd945494d4c12e6"
     },
     {
       "label": "ada-adapted",
       "run_id": "20261113T065744957684Z",
-      "report_path": "results/checkpoint-20261114/reports/ada-adapted.md",
+      "report_path": "results/case_2_reproduction/02_runs/02_ada/diagnosis.md",
       "sha256": "1f2ab33105272e2e6e040507e505ed344ea81c332337f58400e290aee2186f00"
     },
     {
       "label": "upstream-restored",
       "run_id": "20261113T073708312842Z",
-      "report_path": "results/checkpoint-20261114/reports/upstream-restored.md",
+      "report_path": "results/case_2_reproduction/02_runs/03_upstream_restored/diagnosis.md",
       "sha256": "e06901285a5643f4dec12f3b0a9f7c2700b6a03c06a685f001b58c8a94cf0804"
     }
   ],

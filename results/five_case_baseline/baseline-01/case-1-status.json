@@ -1,5 +1,5 @@
 {
-  "run_id": "20261113T065744957684Z",
+  "run_id": "20261127T172512024144Z",
   "status": "completed",
   "live_diagnosis_complete": true,
   "model": "gpt-6-luna",
@@ -7,14 +7,11 @@
   "embedding_model": "text-embedding-ada-002",
   "mode": "recorded_case_replay",
   "check_only": false,
-  "case_id": "testing_cases_2",
-  "source_sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
-  "input_sha256": "cf99b2afb805f592251bfd7a4a770e52a2053d705fb96908e9ee5fb6a464b299",
-  "removed_fields": [
-    "command",
-    "description",
-    "script"
-  ],
+  "case_id": "testing_cases_1",
+  "source_sha256": "e735555f717f9fdbc5b20fafa0a053342053a36d7312b19f7f8175240fe6851b",
+  "input_sha256": "e735555f717f9fdbc5b20fafa0a053342053a36d7312b19f7f8175240fe6851b",
+  "input_mode": "upstream_case_unmodified",
+  "removed_fields": [],
   "api_probe": {
     "ok": true,
     "model": "gpt-6-luna",
@@ -35,18 +32,24 @@
       }
     }
   },
-  "api_calls": 38,
-  "total_tokens": 54590,
+  "api_calls": 39,
+  "total_tokens": 74864,
   "retrieval_hit_counts": [
     2,
-    0,
+    1,
     2,
-    0,
     2,
-    0,
+    1,
     2,
-    0
+    2,
+    1,
+    2,
+    2,
+    1,
+    2
   ],
-  "elapsed_seconds": 148.415,
-  "artifacts_directory": "results/private/20261113T065744957684Z"
+  "embedding_api_calls": 12,
+  "embedding_api_tokens": 100,
+  "elapsed_seconds": 212.854,
+  "artifacts_directory": "results/private/20261127T172512024144Z"
 }

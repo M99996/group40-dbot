@@ -1,0 +1,25 @@
+{
+  "checked_on": "2026-11-27",
+  "protected_existing_results_preserved": 59,
+  "diagnostic_source_and_configuration": "unchanged",
+  "scoring_implementation_and_protocol": "unchanged",
+  "batch_metadata_and_original_source_fingerprints": "unchanged",
+  "git_metadata": "unchanged",
+  "new_analysis_files": [
+    "results/five_case_baseline/baseline-01/analysis-notes.json",
+    "results/five_case_baseline/baseline-01/analysis-summary.json",
+    "results/five_case_baseline/baseline-01/analysis.txt"
+  ],
+  "offline_tests": 26,
+  "failures": 0,
+  "model_calls": 0,
+  "embedding_calls": 0,
+  "git_commands": 0,
+  "notes": [
+    "The old Chinese analysis was replaced with English analysis.txt.",
+    "Existing record collection and evaluate_offline scoring tools are reused.",
+    "New batches generate English analysis automatically at stage 03.",
+    "Historical batches use --analysis-only; frozen run-source hashes are preserved and workspace drift is disclosed.",
+    "Tests used fake Docker commands and local fixtures; no live diagnosis was run."
+  ]
+}

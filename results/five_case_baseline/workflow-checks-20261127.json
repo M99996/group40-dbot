@@ -1,0 +1,50 @@
+{
+  "checked_on": "2026-11-27",
+  "purpose": "Offline checks of numbered workflow scripts, not a live diagnosis result.",
+  "workflow_tests": 18,
+  "failures": 0,
+  "errors": 0,
+  "real_docker_commands": 0,
+  "diagnostic_model_calls": 0,
+  "embedding_calls": 0,
+  "git_commands": 0,
+  "existing_files_written_by_this_task": [],
+  "concurrent_changes_observed": [
+    "README.md"
+  ],
+  "note": "README.md changed during the task; this task did not write or restore that file.",
+  "unchanged_trees": {
+    "third_party/DB-GPT": {
+      "count": 2748,
+      "sha256": "8994ed1a854c903c618056a91deb8008123f208a47aca98bf2e31a23bbde88f0"
+    },
+    "docs": {
+      "count": 3,
+      "sha256": "a2a1b5be9fa1fa5304471f1abe3f467402382cf8eebd783d0c6dcfdf7119b345"
+    },
+    "Plan": {
+      "count": 10,
+      "sha256": "28e88fd4e6ac20e21b2add8099ad437e2df3acf84a0763204799750c314a7df7"
+    },
+    ".git": {
+      "count": 2031,
+      "sha256": "dab46940ae59b8bfe0b114dac6a18bc4924bbb56611bf1fbbb0027b86c451df7"
+    }
+  },
+  "new_file_sha256": {
+    "experiments/five_case_baseline/01_prepare.py": "07580c3cab4c2cb3112698f4c1cd13a5a3e85ff8772196967299e79c6f49b1ef",
+    "experiments/five_case_baseline/02_run_cases.py": "1d99ab3879b4ddf8c50261c2054180aad12ef95245657d8e6ee123a8ad666a9b",
+    "experiments/five_case_baseline/03_collect_and_score.py": "276dad7bb0eb17a18a8819b269ae0d0b924ec930b8b9cc5c4af2afa44d9b5b97",
+    "experiments/five_case_baseline/README.txt": "10282142b6f4cba856911d5433de6ad479a9a7b0f5e2fb1de14d8ba5a01a706b",
+    "experiments/five_case_baseline/run_all.py": "549dc0264d98ef5df7f1544989361b616640ad6c836b53ca05d868cea6fbe8d0",
+    "experiments/five_case_baseline/test_workflow.py": "6a254a180c57c745fa24325468166a9e9f4369b3b075e0c6e6969cdaafc530ff",
+    "experiments/five_case_baseline/workflow.py": "2013807c07d07f7318992a2a4305746b1dc4723342ab77639363693dfdea76c4"
+  },
+  "checks": [
+    "Four CLI --help entrypoints checked from outside repository",
+    "Paid-stage order, interrupted-attempt skipping, API blocking, failed-case denominator",
+    "Model/protocol/source drift checks and overwrite refusal",
+    "Existing frozen scoring rules and source cases reused",
+    "Existing Ada index files and saved build status found; no vector queries or rebuilds"
+  ]
+}

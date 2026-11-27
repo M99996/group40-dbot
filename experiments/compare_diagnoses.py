@@ -8,10 +8,11 @@ from pathlib import Path
 
 from run_case import root_cause_text
 from preflight import ROOT, write_json
+from result_paths import CASE2_ADA_STATUS, CASE2_ANALYSIS, case2_run_directory
 
 
 def read_run(run_id):
-    folder = ROOT / "results/private" / run_id
+    folder = case2_run_directory(run_id)
     manifest = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     record = json.loads((folder / "diagnosis.json").read_text(encoding="utf-8"))
     calls = [json.loads(line) for line in (folder / "api_calls.jsonl").read_text(encoding="utf-8").splitlines()
@@ -47,7 +48,7 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--baseline", default="20261105T201559128404Z")
     options = parser.parse_args()
-    latest = json.loads((ROOT / "results/ada-case-status.json").read_text(encoding="utf-8"))
+    latest = json.loads(CASE2_ADA_STATUS.read_text(encoding="utf-8"))
     assert latest["status"] == "completed" and latest["live_diagnosis_complete"]
     old, new = read_run(options.baseline), read_run(latest["run_id"])
     assert old["input"] == new["input"]
@@ -69,7 +70,7 @@ def main():
     for name in ("baseline", "ada"):
         labels = ast.literal_eval(report[name]["label_response"])
         report[name]["strict_sample_label_match"] = set(labels) == set(expected_labels)
-    write_json(ROOT / "results/ada-diagnosis-comparison.json", report)
+    write_json(CASE2_ANALYSIS / "ada-diagnosis-comparison.json", report)
     print(json.dumps({"same_input": True, "baseline_label": old["summary"]["label_response"],
                       "ada_label": new["summary"]["label_response"],
                       "baseline_retrieval_hits": old["summary"]["retrieval_hit_counts"],

@@ -96,6 +96,12 @@ Expand-Archive -LiteralPath experiments/fixtures/upstream-public-reference.zip -
 Index construction makes real embedding API requests. See the root README for
 build, validation, and diagnosis commands.
 
+Build artifacts are grouped in `results/knowledge_index/`, with earlier Ada and
+restored upstream records in separate numbered folders. Scripts read corpus and
+status files there; the Chroma vector-store directory above is unchanged.
+CPU capture and metric verification records are grouped in
+`results/cpu_metric_verification/`.
+
 ## Database and inputs
 
 The runner connects to `postgres:5432` on the Compose network. Desktop tools
@@ -120,5 +126,7 @@ index clearing on rebuild, report timestamps, and Luna request compatibility.
 
 Each complete diagnosis stores its input, report, model responses, and retrieval
 log under `results/private/<run-id>/`. Public summaries are saved in `results/`.
-The current run status is `results/upstream-case-status.json`. Private API logs,
+New standalone runs default to `results/standalone_runs/latest-status.json`. Historical
+case-2 evidence is grouped under `results/case_2_reproduction/`; see its README
+for preparation records, the three diagnoses, and result analysis. Private API logs,
 credentials, generated runtime files, and caches are excluded from Git.

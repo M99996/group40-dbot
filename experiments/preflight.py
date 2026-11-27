@@ -10,6 +10,7 @@ import runpy
 import sys
 from datetime import datetime, timezone
 from pathlib import Path
+from result_paths import ENVIRONMENT_RESULTS
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "third_party" / "DB-GPT"
@@ -88,7 +89,7 @@ def inspect_environment(check_api=False):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--check-api", action="store_true")
-    parser.add_argument("--output", type=Path, default=ROOT / "results/preflight.json")
+    parser.add_argument("--output", type=Path, default=ENVIRONMENT_RESULTS / "preflight.json")
     args = parser.parse_args()
     report = inspect_environment(args.check_api)
     write_json(args.output, report)

@@ -9,6 +9,7 @@ from pathlib import Path
 
 from prepare_runtime import prepare_runtime
 from ada_runtime import ROOT, ADA, EXPERT_FILES, digest, write_json, validate_public_corpus
+from result_paths import UPSTREAM_INDEX_RESULTS
 
 
 def rows(documents, metadatas):
@@ -46,12 +47,12 @@ def main():
                           "metadatas": [doc.metadata for doc in docs]}
         files[expert] = file
     proof, _ = validate_public_corpus(corpus)
-    corpus_path = ROOT / "results/upstream-index-corpus.json"
+    corpus_path = UPSTREAM_INDEX_RESULTS / "upstream-index-corpus.json"
     write_json(corpus_path, corpus)
-    write_json(ROOT / "results/upstream-index-public-proof.json", proof)
+    write_json(UPSTREAM_INDEX_RESULTS / "upstream-index-public-proof.json", proof)
     os.environ["DBOT_EMBEDDING_CORPUS"] = str(corpus_path)
     from ada_runtime import install_audit
-    audited = install_audit(ROOT / "results/upstream-index-api-calls.json")
+    audited = install_audit(UPSTREAM_INDEX_RESULTS / "upstream-index-api-calls.json")
     create_tables()
     counts = {}
     for expert in EXPERT_FILES:
@@ -85,12 +86,13 @@ def main():
         "embedding_api_tokens": sum(call["usage"]["total_tokens"] for call in audited.calls),
         "chat_completion_calls": 0,
     }
-    write_json(ROOT / "results/upstream-index-status.json", report)
+    write_json(UPSTREAM_INDEX_RESULTS / "upstream-index-status.json", report)
     print(json.dumps(report, indent=2), file=sys.__stdout__, flush=True)
 
 
 if __name__ == "__main__":
-    log_path = ROOT / "results/upstream-index-build.log"
+    log_path = UPSTREAM_INDEX_RESULTS / "upstream-index-build.log"
+    log_path.parent.mkdir(parents=True, exist_ok=True)
     try:
         with log_path.open("w", encoding="utf-8") as log, contextlib.redirect_stdout(log):
             main()

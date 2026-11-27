@@ -2,13 +2,14 @@
 
 import json
 from pathlib import Path
+from result_paths import CPU_CAPTURE_SUMMARY
 
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
 root = Path(__file__).resolve().parents[1]
-latest = json.loads((root / "results/latest-cpu-capture.json").read_text(encoding="utf-8"))
+latest = json.loads(CPU_CAPTURE_SUMMARY.read_text(encoding="utf-8"))
 directory = (root / latest["case_path"]).parent
 case = json.loads((directory / "case.json").read_text(encoding="utf-8"))
 metadata = json.loads((directory / "capture.json").read_text(encoding="utf-8"))

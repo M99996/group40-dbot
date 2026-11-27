@@ -50,6 +50,6 @@
   "native_diagnosis_seconds": 160.34934949874878,
   "embedding_api_calls": 8,
   "embedding_api_tokens": 92,
-  "report_path": "results/private/20261113T073708312842Z/diagnosis.md",
+  "report_path": "results/case_2_reproduction/02_runs/03_upstream_restored/private/diagnosis.md",
   "strict_sample_label_match": false
 }

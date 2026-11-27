@@ -7,6 +7,7 @@ from pathlib import Path
 
 from preflight import ROOT, SOURCE
 from prepare_runtime import prepare_runtime, prepare_case
+from result_paths import CPU_CAPTURE_SUMMARY, CPU_VERIFY_RESULTS
 
 runtime = prepare_runtime()
 environment = os.environ.copy()
@@ -17,10 +18,10 @@ old_command = [sys.executable, str(ROOT / "experiments/check_metric_handling.py"
 subprocess.run(old_command, cwd=runtime, env=environment, check=True, timeout=120)
 import json
 
-latest = json.loads((ROOT / "results/latest-cpu-capture.json").read_text(encoding="utf-8"))
+latest = json.loads(CPU_CAPTURE_SUMMARY.read_text(encoding="utf-8"))
 capture = ROOT / latest["case_path"]
-destination = ROOT / "results/metric-repair"
-destination.mkdir(exist_ok=True)
+destination = CPU_VERIFY_RESULTS / "prepared_input"
+destination.mkdir(parents=True, exist_ok=True)
 input_path, metadata = prepare_case(capture, destination)
 new_command = [sys.executable, str(ROOT / "experiments/check_captured_metric.py"),
                "--anomaly_file", str(input_path)]

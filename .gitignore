@@ -6,6 +6,7 @@ __pycache__/
 .pytest_cache/
 /Plan/
 results/private/
+results/case_2_reproduction/**/private/
 third_party/DB-GPT/configs/basic_config.py
 third_party/DB-GPT/configs/model_config.py
 third_party/DB-GPT/configs/kb_config.py

@@ -10,6 +10,7 @@ from pathlib import Path
 import psycopg2
 
 from preflight import ROOT, inspect_environment, write_json
+from result_paths import ENVIRONMENT_RESULTS
 
 report = inspect_environment()
 connection = psycopg2.connect(host=os.environ.get("POSTGRES_HOST", "postgres"),
@@ -29,6 +30,6 @@ report["embedding_snapshots"] = sorted({path.name for path in Path("/models").gl
 lock = ROOT / "experiments/requirements-reproduction.lock.txt"
 report["dependency_lock_sha256"] = hashlib.sha256(lock.read_bytes()).hexdigest()
 report["live_diagnosis_complete"] = False
-write_json(ROOT / "results/environment.json", report)
+write_json(ENVIRONMENT_RESULTS / "environment.json", report)
 print(json.dumps({"python": report["python"], "postgresql_server": report["postgresql_server"],
                   "embedding_snapshots": report["embedding_snapshots"]}, indent=2))

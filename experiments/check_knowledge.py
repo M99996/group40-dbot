@@ -3,6 +3,7 @@
 import json
 import sys
 from pathlib import Path
+from result_paths import ENVIRONMENT_RESULTS
 
 sys.path.insert(0, str(Path.cwd()))
 from server.knowledge_base.kb_doc_api import fetch_expert_kb_names, search_docs
@@ -24,6 +25,7 @@ report = {"expert_count": len(experts), "collection_counts": counts,
           "retrieval_results": len(documents),
           "retrieved_causes": [doc.metadata.get("cause_name") for doc in documents],
           "llm_calls": 0}
-path = Path("/workspace/results/knowledge-check.json")
+path = ENVIRONMENT_RESULTS / "knowledge-check.json"
+path.parent.mkdir(parents=True, exist_ok=True)
 path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
 print(json.dumps(report, indent=2))

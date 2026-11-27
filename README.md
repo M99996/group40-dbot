@@ -38,7 +38,7 @@ docker compose -f experiments/compose.yaml run --rm runner python -m pytest expe
 Expand-Archive -LiteralPath experiments/fixtures/upstream-public-reference.zip -DestinationPath .runtime/public-upstream -Force
 
 docker compose -f experiments/compose.yaml run --rm runner python experiments/build_upstream_index.py
-docker compose -f experiments/compose.yaml run --rm runner python experiments/run_case.py --check-only --status-file /workspace/results/upstream-check-status.json
+docker compose -f experiments/compose.yaml run --rm runner python experiments/run_case.py --check-only --status-file /workspace/results/environment_checks/runtime-status.json
 ```
 
 Knowledge retrieval now defaults to the upstream `text-embedding-ada-002` model.
@@ -54,7 +54,7 @@ native agents. They do not generate LLM responses.
 After API preflight succeeds and the knowledge index is initialized:
 
 ```powershell
-docker compose -f experiments/compose.yaml run --rm runner python experiments/run_case.py --status-file /workspace/results/upstream-case-status.json
+docker compose -f experiments/compose.yaml run --rm runner python experiments/run_case.py --status-file /workspace/results/standalone_runs/latest-status.json
 ```
 
 The default input is `test_cases/testing_cases_2.json`, copied byte-for-byte with
@@ -63,8 +63,10 @@ The agent configuration matches upstream except for the authorized Luna replacem
 
 Each run saves a manifest, original input, and console log under
 `results/private/<run-id>/`. Successful live runs also save the diagnosis in Markdown and JSON and
-actual model responses with usage. `results/upstream-case-status.json` reports the
-latest restored run. SDK timeouts and retries use upstream defaults; custom response
+actual model responses with usage. `results/standalone_runs/latest-status.json` reports a new
+run when using the command above. The three historical case-2 runs are grouped in
+[the case-2 experiment](results/case_2_reproduction/README.md).
+SDK timeouts and retries use upstream defaults; custom response
 and diagnosis limits and embedding-response caching have been removed. Permanent
 API configuration errors still stop immediately as a retained repair.
 
@@ -74,6 +76,8 @@ This recorded-case replay does not yet inject a live anomaly or reproduce the
 paper's model-dependent numerical results.
 
 Retrieval observations and embedding usage are saved with each run.
+For current report entry points, historical runs, and the purpose of each result
+file, see the [results guide](results/README.md).
 
 ## CPU metric capture
 

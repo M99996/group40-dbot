@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
+from result_paths import CASE2_ANALYSIS, case2_run_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "third_party/DB-GPT"
@@ -19,7 +20,7 @@ def main():
     parser.add_argument("--run-id", default="20261105T201559128404Z")
     parser.add_argument("--runtime", type=Path, default=ROOT / ".runtime/DB-GPT")
     options = parser.parse_args()
-    run_dir = ROOT / "results/private" / options.run_id
+    run_dir = case2_run_directory(options.run_id)
     input_path = run_dir / "input.json"
     source_path = SOURCE / "test_cases/testing_cases_2.json"
     source_case = json.loads(source_path.read_text(encoding="utf-8"))
@@ -182,7 +183,7 @@ def main():
         "unchanged_runtime_config_sha256": config_hashes,
         "production_configuration_modified": False,
     }
-    output = ROOT / "results/retrieval-metrics-audit.json"
+    output = CASE2_ANALYSIS / "retrieval-metrics-audit.json"
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     print(json.dumps({
         "output": str(output), "metric_lookup_missing": metric_audit["lookup_returns_empty"],

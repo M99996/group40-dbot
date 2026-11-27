@@ -11,6 +11,7 @@ from pathlib import Path
 
 from preflight import ROOT, SOURCE, probe_api, write_json
 from prepare_runtime import prepare_case, prepare_runtime
+from result_paths import STANDALONE_RESULTS, UPSTREAM_INDEX_RESULTS
 
 
 def root_cause_text(report):
@@ -46,7 +47,7 @@ def write_run_status(output, manifest, status_path=None):
     write_json(output / "manifest.json", manifest)
     summary = {key: value for key, value in manifest.items() if key not in {"error", "ground_truth_labels"}}
     summary["artifacts_directory"] = output.relative_to(ROOT).as_posix()
-    write_json(status_path or ROOT / "results/first-case-status.json", summary)
+    write_json(status_path or STANDALONE_RESULTS / "latest-status.json", summary)
 
 
 def main():
@@ -80,7 +81,7 @@ def main():
         runtime = prepare_runtime()
         env = os.environ.copy()
         env.update(DBOT_API_ONLY="1", DBOT_API_LOG=str(output / "api_calls.jsonl"),
-                   DBOT_EMBEDDING_CORPUS=str(ROOT / "results/upstream-index-corpus.json"))
+                   DBOT_EMBEDDING_CORPUS=str(UPSTREAM_INDEX_RESULTS / "upstream-index-corpus.json"))
         commands = []
         if args.initialize_knowledge:
             commands.append([sys.executable, "init_database.py", "--recreate-vs"])

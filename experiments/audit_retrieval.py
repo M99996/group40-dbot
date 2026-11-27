@@ -10,10 +10,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+from result_paths import CASE2_ANALYSIS, case2_run_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / ".runtime/DB-GPT"
-INPUT = ROOT / "results/private/20261105T201559128404Z/input.json"
+INPUT = case2_run_directory("20261105T201559128404Z") / "input.json"
 
 
 def fingerprint(collection):
@@ -128,7 +129,7 @@ def main():
                for row in captures)
     assert all(hashlib.sha256(path.read_bytes()).hexdigest() == config_before[str(path)]
                for path in config_paths)
-    output = ROOT / "results/retrieval-audit-current.json"
+    output = CASE2_ANALYSIS / "retrieval-audit-current.json"
     report = {"checked_at_utc": datetime.now(timezone.utc).isoformat(),
               "embedding_model": EMBEDDING_MODEL, "collection_counts": counts,
               "native_calls": captures, "embedding_controls": controls,
@@ -136,7 +137,7 @@ def main():
               "config_unchanged": True, "audited_collections_unchanged": True,
               "production_retrieval_modified": False}
     output.write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
-    (ROOT / "results/retrieval-audit-current.log").write_text(log.getvalue(), encoding="utf-8")
+    (CASE2_ANALYSIS / "retrieval-audit-current.log").write_text(log.getvalue(), encoding="utf-8")
     print(json.dumps({"output": str(output), "chunks": sum(counts.values()),
                       "native_hits": [row["native_hits"] for row in captures],
                       "nearest_distances": [row["raw_top_four"][0]["distance"] for row in captures],

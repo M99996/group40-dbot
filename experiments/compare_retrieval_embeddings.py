@@ -12,10 +12,11 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import numpy as np
+from result_paths import CASE2_ANALYSIS, CASE2_PREPARE, case2_run_directory
 
 ROOT = Path(__file__).resolve().parents[1]
 RUNTIME = ROOT / ".runtime/DB-GPT"
-INPUT = ROOT / "results/private/20261105T201559128404Z/input.json"
+INPUT = case2_run_directory("20261105T201559128404Z") / "input.json"
 ADA = "text-embedding-ada-002"
 EXPERTS = ("CpuExpert", "QueryExpert")
 METRIC_QUERY = "['node_procs_running', 'node_procs_blocked', 'node_entropy_available_bits', 'node_load1']"
@@ -286,7 +287,7 @@ def main():
         return
 
     identifier = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
-    output = options.output or ROOT / "results/retrieval-model-comparison" / identifier
+    output = options.output or CASE2_ANALYSIS / "retrieval-model-comparison" / identifier
     output.mkdir(parents=True, exist_ok=True)
     before = guarded_hashes()
     environment = os.environ.copy()
@@ -321,9 +322,9 @@ def main():
               "embedding_api_requests": ada["embedding_api_requests"],
               "embedding_api_tokens": ada["embedding_api_tokens"],
               "chat_completion_calls": 0,
-              "preflight": json.loads((ROOT / "results/ada-embedding-preflight.json").read_text())}
+              "preflight": json.loads((CASE2_PREPARE / "ada-embedding-preflight.json").read_text())}
     write_json(output / "comparison.json", report)
-    write_json(ROOT / "results/latest-retrieval-model-comparison.json", {
+    write_json(CASE2_ANALYSIS / "latest-retrieval-model-comparison.json", {
         "ok": True, "run_id": output.name, "report_path": str((output / "comparison.json").relative_to(ROOT))})
     print(json.dumps({"report": str(output / "comparison.json"),
                       "embedding_requests": ada["embedding_api_requests"],

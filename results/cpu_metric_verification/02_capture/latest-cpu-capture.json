@@ -1,6 +1,6 @@
 {
   "case_id": "cpu-capture-20261113T053351Z",
-  "case_path": "results/captures/cpu-capture-20261113T053351Z/case.json",
+  "case_path": "results/cpu_metric_verification/02_capture/cases/cpu-capture-20261113T053351Z/case.json",
   "sample_count": 33,
   "unit": "percent",
   "phase_statistics": {

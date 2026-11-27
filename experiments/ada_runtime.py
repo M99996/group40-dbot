@@ -6,6 +6,7 @@ import json
 import os
 import time
 from pathlib import Path
+from result_paths import ADA_INDEX_RESULTS
 
 ROOT = Path(__file__).resolve().parents[1]
 ADA = "text-embedding-ada-002"
@@ -93,7 +94,7 @@ def install_audit(journal):
     from server.utils import load_local_embeddings
     if configs.EMBEDDING_MODEL != ADA:
         return None
-    corpus_path = Path(os.environ.get("DBOT_EMBEDDING_CORPUS", ROOT / "results/ada-index-corpus.json"))
+    corpus_path = Path(os.environ.get("DBOT_EMBEDDING_CORPUS", ADA_INDEX_RESULTS / "ada-index-corpus.json"))
     corpus = json.loads(corpus_path.read_text())
     provider = load_local_embeddings(model=ADA)
     if str(provider.client._client.base_url).rstrip("/") != "https://api.openai.com/v1":

@@ -1,0 +1,25 @@
+ Container group40-dbot-runner-run-c9c1ca64408d Creating 
+ Container group40-dbot-runner-run-c9c1ca64408d Created 
+test_all_missing_runs_remain_in_denominator (test_offline_evaluation.EvaluationTests) ... ok
+test_complete_perfect_synthetic_grid (test_offline_evaluation.EvaluationTests) ... ok
+test_compound_and_similar_labels_remain_distinct (test_offline_evaluation.EvaluationTests) ... ok
+test_duplicate_and_unplanned_runs_are_rejected (test_offline_evaluation.EvaluationTests) ... ok
+test_duplicates_do_not_inflate_counts (test_offline_evaluation.EvaluationTests) ... ok
+test_evidence_support_is_never_inferred_from_label_agreement (test_offline_evaluation.EvaluationTests) ... ok
+test_exact_match_and_syntactic_normalization (test_offline_evaluation.EvaluationTests) ... ok
+test_extra_cpu_label_lowers_precision_and_exact_match (test_offline_evaluation.EvaluationTests) ... ok
+test_failed_run_cannot_receive_credit_for_partial_labels (test_offline_evaluation.EvaluationTests) ... ok
+test_frozen_case_hashes_and_annotations_match (test_offline_evaluation.EvaluationTests) ... ok
+test_missing_analysis_is_not_a_completed_diagnosis (test_offline_evaluation.EvaluationTests) ... ok
+test_no_prose_extraction_or_automatic_format_repair (test_offline_evaluation.EvaluationTests) ... ok
+test_none_and_empty_list_miss_reference (test_offline_evaluation.EvaluationTests) ... ok
+test_one_missing_run_reduces_macro_denominator (test_offline_evaluation.EvaluationTests) ... ok
+test_unknown_labels_are_not_silently_removed (test_offline_evaluation.EvaluationTests) ... ok
+test_wrong_or_unverified_input_hash_is_rejected (test_offline_evaluation.EvaluationTests) ... ok
+test_native_defects_are_reproduced_without_modification (test_offline_evaluation.NativeAuditTests) ... ok
+test_network_guard_rejects_connections_and_dns (test_offline_evaluation.NativeAuditTests) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 0.093s
+
+OK

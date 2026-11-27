@@ -8,6 +8,7 @@ from pathlib import Path
 
 from prepare_runtime import prepare_runtime
 from ada_runtime import ROOT, ADA, CACHE, EXPERT_FILES, digest, write_json, validate_public_corpus
+from result_paths import ADA_INDEX_RESULTS
 
 
 def index_fingerprint(snapshot):
@@ -27,10 +28,10 @@ def main():
               for name in EXPERT_FILES}
     original = {name: index_fingerprint(item) for name, item in corpus.items()}
     proof, _ = validate_public_corpus(corpus)
-    write_json(ROOT / "results/ada-index-corpus.json", {
+    write_json(ADA_INDEX_RESULTS / "ada-index-corpus.json", {
         name: {key: item[key] for key in ("ids", "documents", "metadatas")}
         for name, item in corpus.items()})
-    write_json(ROOT / "results/ada-index-public-proof.json", proof)
+    write_json(ADA_INDEX_RESULTS / "ada-index-public-proof.json", proof)
     seed = ROOT / ".runtime/retrieval-model-comparison/ada-default-control-20261113/embedding-cache.json"
     if not CACHE.exists() and seed.exists():
         CACHE.parent.mkdir(parents=True, exist_ok=True)
@@ -39,7 +40,7 @@ def main():
     from ada_runtime import install_audit
     from server.knowledge_base.kb_service.base import KBServiceFactory
     import numpy as np
-    audited = install_audit(ROOT / "results/ada-index-api-calls.json")
+    audited = install_audit(ADA_INDEX_RESULTS / "ada-index-api-calls.json")
     counts = {}
     for name in EXPERT_FILES:
         service = KBServiceFactory.get_service(name, "chromadb")
@@ -72,7 +73,7 @@ def main():
               "embedding_api_calls": len(audited.calls), "embedding_cache_hits": audited.cache_hits,
               "embedding_api_tokens": sum(call["usage"]["total_tokens"] for call in audited.calls),
               "chat_completion_calls": 0}
-    write_json(ROOT / "results/ada-index-status.json", report)
+    write_json(ADA_INDEX_RESULTS / "ada-index-status.json", report)
     print(json.dumps(report, indent=2))
 
 
