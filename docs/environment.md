@@ -10,8 +10,8 @@ and dependency lock; no new model requests are needed to read this document.
 | --- | --- |
 | [upstream-version.txt](upstream-version.txt) | Upstream repository and fixed source commit |
 | `third_party/DB-GPT/` | Vendored source with the retained compatibility and correctness repairs |
-| `experiments/docker/Dockerfile` | Isolated Python runner image |
-| `experiments/requirements-reproduction.lock.txt` | Complete installed dependency lock |
+| `experiments/environment_checks/Dockerfile` | Isolated Python runner image |
+| `experiments/environment_checks/requirements-reproduction.lock.txt` | Complete installed dependency lock |
 | `experiments/compose.yaml` | Runner and PostgreSQL services |
 | `.env.example` | Local API configuration template |
 | `experiments/prepare_runtime.py` | Runtime generation and original-case preparation |
@@ -87,10 +87,10 @@ expert collections. Descriptions and analysis steps remain metadata rather
 than additional indexed text.
 
 Index validation uses fixed public JSON references. After a clean checkout,
-restore them before running `experiments/build_upstream_index.py`:
+restore them before running `experiments/knowledge_index/02_upstream_restored/build_upstream_index.py`:
 
 ```powershell
-Expand-Archive -LiteralPath experiments/fixtures/upstream-public-reference.zip -DestinationPath .runtime/public-upstream -Force
+Expand-Archive -LiteralPath experiments/knowledge_index/fixtures/upstream-public-reference.zip -DestinationPath .runtime/public-upstream -Force
 ```
 
 Index construction makes real embedding API requests. See the root README for
@@ -112,10 +112,13 @@ local account settings are defined in `experiments/compose.yaml`. See
 The saved database check confirms only the `plpgsql` extension. Do not assume
 that `pg_stat_statements`, `pg_hint_plan`, or HypoPG is installed or validated.
 
-The default diagnosis input is
-`third_party/DB-GPT/test_cases/testing_cases_2.json`, copied byte-for-byte with
-all original fields. This is recorded-case replay; it does not recreate the
-historical application schema or execute the recorded DELETE workload.
+The default diagnosis source is
+`third_party/DB-GPT/test_cases/testing_cases_2.json`. The runner projects the
+recorded observations into a separate `input.json` and records both SHA-256
+hashes in the run manifest. Alert annotations stay with the observations.
+Top-level descriptions, reference labels, and injection metadata stay out of
+the diagnostic file. The recorded-case replay analyzes saved observations
+from the historical workload.
 
 ## Retained repairs and saved artifacts
 

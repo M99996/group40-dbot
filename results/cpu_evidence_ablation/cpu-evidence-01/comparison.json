@@ -1,0 +1,196 @@
+{
+  "protocol_id": "dbot-recorded-cpu-evidence-v1",
+  "cases": [
+    {
+      "case_id": "testing_cases_2",
+      "run_id": "20261128T044843979931Z",
+      "archive": {
+        "input_sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
+        "diagnosis_sha256": "40d1f6929941e2de87dee7b1ee644fa70f6a2e5c72261731cab461d6f6b4ecc6",
+        "api_transcript_sha256": "7e299190c8c816ff0d26787d9ad9a59107cba3799908e10e06b08a18c4561bfb",
+        "label_response_line": 34,
+        "recorded_cpu_tool_result_reproduced": true
+      },
+      "fixed_report": {
+        "predicted_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "cpu_contention_matches_reference": false,
+        "review_basis": "Worked review of the fixed CPU claim under rubric v0.1.",
+        "cpu_process_credit_per_condition": {
+          "recorded": 0,
+          "cpu_series_masked": 0,
+          "cpu_alert_value_masked": 0
+        }
+      },
+      "cpu_series_fields_removed": [],
+      "cpu_alert_fields_masked": [
+        "/alerts/0/commonAnnotations/description",
+        "/alerts/0/commonAnnotations/summary",
+        "/alerts/0/alerts/0/annotations/description",
+        "/alerts/0/alerts/0/annotations/summary"
+      ],
+      "conditions": {
+        "recorded": {
+          "input": "01_inputs/case-2-recorded.json",
+          "input_sha256": "dc89ebd1f61668831918b4a05b67d40c98eaeb7aed21c5e8fe1fe2452cf5806c",
+          "formatted_alerts": [
+            "Alert Starts At: 2023-10-14 23:26:49\nAlert Ends At: 2023-10-14 23:27:49\nAlert Status: resolved\nAlert Description: node:ins:cpu_usage[ins=] = 0.99 > 70%\nAlert Level: WARN"
+          ],
+          "cpu_tool_result": {
+            "metric": "cpu_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "alert_observations": [
+              {
+                "metric": "node:ins:cpu_usage",
+                "value": 0.99,
+                "unit": "ratio",
+                "percent": 99.0,
+                "source": "alert_annotation",
+                "verified_by_time_series": false
+              }
+            ],
+            "is_abnormal": null
+          }
+        },
+        "cpu_series_masked": {
+          "input": "01_inputs/case-2-recorded.json",
+          "input_sha256": "dc89ebd1f61668831918b4a05b67d40c98eaeb7aed21c5e8fe1fe2452cf5806c",
+          "formatted_alerts": [
+            "Alert Starts At: 2023-10-14 23:26:49\nAlert Ends At: 2023-10-14 23:27:49\nAlert Status: resolved\nAlert Description: node:ins:cpu_usage[ins=] = 0.99 > 70%\nAlert Level: WARN"
+          ],
+          "cpu_tool_result": {
+            "metric": "cpu_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "alert_observations": [
+              {
+                "metric": "node:ins:cpu_usage",
+                "value": 0.99,
+                "unit": "ratio",
+                "percent": 99.0,
+                "source": "alert_annotation",
+                "verified_by_time_series": false
+              }
+            ],
+            "is_abnormal": null
+          }
+        },
+        "cpu_alert_value_masked": {
+          "input": "01_inputs/case-2-cpu_alert_value_masked.json",
+          "input_sha256": "e6db310e10c7031d871f5898ad9d4e05f82e8b8dd25f76b30665e7a47e70f9ac",
+          "formatted_alerts": [
+            "Alert Starts At: 2023-10-14 23:26:49\nAlert Ends At: 2023-10-14 23:27:49\nAlert Status: resolved\nAlert Description: node:ins:cpu_usage[ins=] = [withheld] > 70%\nAlert Level: WARN"
+          ],
+          "cpu_tool_result": {
+            "metric": "cpu_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "alert_observations": [],
+            "is_abnormal": null
+          }
+        }
+      }
+    },
+    {
+      "case_id": "testing_cases_5",
+      "run_id": "20261128T045659394835Z",
+      "archive": {
+        "input_sha256": "df7baf0169a4563b887f9877974c8ed09c1ee50c3d3b25b7b62fc1f0a4f83726",
+        "diagnosis_sha256": "c4caabbeadb5fdeb2920c2aa59df82e2161a37ed05fbc2f9e2cd4fa369ccfc7e",
+        "api_transcript_sha256": "9a9f723cd33a70cac7cd6d600a905549bcf25ca7facbd1718bb5ae24591cfd82",
+        "label_response_line": 34,
+        "recorded_cpu_tool_result_reproduced": true
+      },
+      "fixed_report": {
+        "predicted_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "cpu_contention_matches_reference": true,
+        "review_basis": "Worked review of the fixed CPU claim under rubric v0.1.",
+        "cpu_process_credit_per_condition": {
+          "recorded": 0,
+          "cpu_series_masked": 0,
+          "cpu_alert_value_masked": 0
+        }
+      },
+      "cpu_series_fields_removed": [],
+      "cpu_alert_fields_masked": [],
+      "conditions": {
+        "recorded": {
+          "input": "01_inputs/case-5-recorded.json",
+          "input_sha256": "5f1d430e6cc733f0ec9ee46d4802fd4e0e9d0c58b8684cfe77886546e6429469",
+          "formatted_alerts": [
+            "Alert Starts At: 2023-10-15 15:09:49\nAlert Ends At: 2023-10-15 15:12:49\nAlert Status: resolved\nAlert Description: node:ins:stdload1[ins=] = 1.69 > 100%\nAlert Level: WARN"
+          ],
+          "cpu_tool_result": {
+            "metric": "cpu_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "alert_observations": [],
+            "is_abnormal": null
+          }
+        },
+        "cpu_series_masked": {
+          "input": "01_inputs/case-5-recorded.json",
+          "input_sha256": "5f1d430e6cc733f0ec9ee46d4802fd4e0e9d0c58b8684cfe77886546e6429469",
+          "formatted_alerts": [
+            "Alert Starts At: 2023-10-15 15:09:49\nAlert Ends At: 2023-10-15 15:12:49\nAlert Status: resolved\nAlert Description: node:ins:stdload1[ins=] = 1.69 > 100%\nAlert Level: WARN"
+          ],
+          "cpu_tool_result": {
+            "metric": "cpu_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "alert_observations": [],
+            "is_abnormal": null
+          }
+        },
+        "cpu_alert_value_masked": {
+          "input": "01_inputs/case-5-recorded.json",
+          "input_sha256": "5f1d430e6cc733f0ec9ee46d4802fd4e0e9d0c58b8684cfe77886546e6429469",
+          "formatted_alerts": [
+            "Alert Starts At: 2023-10-15 15:09:49\nAlert Ends At: 2023-10-15 15:12:49\nAlert Status: resolved\nAlert Description: node:ins:stdload1[ins=] = 1.69 > 100%\nAlert Level: WARN"
+          ],
+          "cpu_tool_result": {
+            "metric": "cpu_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "alert_observations": [],
+            "is_abnormal": null
+          }
+        }
+      }
+    }
+  ],
+  "cpu_time_series_effect": "not_estimable_from_these_cases",
+  "case_2_alert_value_effect": "the numeric annotation is removed from the tool evidence",
+  "case_5_alert_value_effect": "the inputs are identical"
+}

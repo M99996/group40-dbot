@@ -72,9 +72,13 @@ def score_prediction(record, reference, vocabulary):
     }
 
 
+def expected_input_sha256(case):
+    return case.get("input_sha256", case["source_sha256"])
+
+
 def evaluate_records(records, protocol):
     references = {case["case_id"]: case["reference_labels"] for case in protocol["cases"]}
-    input_hashes = {case["case_id"]: case["source_sha256"] for case in protocol["cases"]}
+    input_hashes = {case["case_id"]: expected_input_sha256(case) for case in protocol["cases"]}
     conditions = protocol["pilot_design"]["conditions"]
     repeats = protocol["pilot_design"]["replicates_per_case"]
     expected = {(condition, case_id, repeat) for condition in conditions
@@ -120,13 +124,21 @@ def evaluate_records(records, protocol):
 
 
 def verify_protocol_inputs(protocol):
+    from prepare_runtime import DIAGNOSTIC_INPUT_MODE, diagnostic_input_bytes
+
+    evidence_only = protocol.get("input_policy", {}).get("runtime_input_mode") == DIAGNOSTIC_INPUT_MODE
     for case in protocol["cases"]:
         path = ROOT / case["source_path"]
-        if hashlib.sha256(path.read_bytes()).hexdigest() != case["source_sha256"]:
+        source_bytes = path.read_bytes()
+        if hashlib.sha256(source_bytes).hexdigest() != case["source_sha256"]:
             raise ValueError("Frozen case changed: " + case["case_id"])
-        data = json.loads(path.read_text(encoding="utf-8"))
+        data = json.loads(source_bytes)
         if data["labels"] != case["reference_labels"]:
             raise ValueError("Frozen reference changed: " + case["case_id"])
+        if evidence_only or "input_sha256" in case:
+            actual = hashlib.sha256(diagnostic_input_bytes(data)).hexdigest()
+            if actual != case.get("input_sha256"):
+                raise ValueError("Frozen diagnostic input changed: " + case["case_id"])
 
 
 def main():

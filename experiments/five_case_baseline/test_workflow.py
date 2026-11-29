@@ -10,6 +10,7 @@ import unittest
 from unittest.mock import patch
 
 import workflow as flow
+from prepare_runtime import prepare_case
 
 
 class FakeDocker:
@@ -44,7 +45,7 @@ class FakeDocker:
         status_path = self.host_path(command[command.index("--status-file") + 1])
         run = self.run_root / case_id
         run.mkdir()
-        shutil.copyfile(source, run / "input.json")
+        _, case_metadata = prepare_case(source, run)
         status = "completed"
         if case_id == self.failure_case:
             status = "failed"
@@ -62,7 +63,8 @@ class FakeDocker:
                 "report": "| Root Cause | Synthetic scorer fixture only. |\n"})
         flow.write_new(status_path, {
             "case_id": case_id, "status": status, "run_id": run.name,
-            "input_sha256": flow.digest(source), "model": self.model,
+            "input_sha256": case_metadata["input_sha256"], "source_sha256": case_metadata["source_sha256"],
+            "input_mode": case_metadata["input_mode"], "model": self.model,
             "reasoning_effort": "none", "embedding_model": "text-embedding-ada-002",
             "artifacts_directory": run.relative_to(flow.ROOT).as_posix(), "elapsed_seconds": 1})
         return 0 if status == "completed" else 2 if status == "blocked_api_access" else 1

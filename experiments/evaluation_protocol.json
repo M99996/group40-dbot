@@ -1,9 +1,9 @@
 {
-  "protocol_id": "dbot-five-case-dev-v1",
-  "frozen_on": "2026-11-26",
+  "protocol_id": "dbot-five-case-dev-v2",
+  "frozen_on": "2026-11-28",
   "scope": "Development replay agreement on five upstream cases; not an independent test set or a reproduction of paper accuracy.",
-  "registration": "Frozen after inspecting existing case-2 results and before any new five-case runs. Existing results are retrospective illustrations.",
-  "versioning": "Any change to cases, references, normalization, planned conditions, repetitions, or metrics requires a new protocol ID and preserved old artifacts.",
+  "registration": "Retains the v1 case selection and scoring rules. The v2 diagnostic inputs are frozen before new runs.",
+  "versioning": "Changes to the inputs, cases, references, normalization, planned conditions, repetitions, or metrics require a new protocol ID and preserved old artifacts.",
   "pilot_design": {
     "conditions": [
       "full_dbot"
@@ -42,6 +42,7 @@
       "case_id": "testing_cases_1",
       "source_path": "third_party/DB-GPT/test_cases/testing_cases_1.json",
       "source_sha256": "e735555f717f9fdbc5b20fafa0a053342053a36d7312b19f7f8175240fe6851b",
+      "input_sha256": "37643bee298c2fab124e60d15c4d8624c6f5b512b11a4d988d80f62f6dbb3acf",
       "reference_labels": [
         "FETCH_LARGE_DATA",
         "CORRELATED SUBQUERY"
@@ -51,6 +52,7 @@
       "case_id": "testing_cases_2",
       "source_path": "third_party/DB-GPT/test_cases/testing_cases_2.json",
       "source_sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
+      "input_sha256": "dc89ebd1f61668831918b4a05b67d40c98eaeb7aed21c5e8fe1fe2452cf5806c",
       "reference_labels": [
         "highly deletes"
       ]
@@ -58,6 +60,7 @@
     {
       "case_id": "testing_cases_3",
       "source_path": "third_party/DB-GPT/test_cases/testing_cases_3.json",
+      "input_sha256": "84494e72caaaa9d4eadb2542b69cfa52e69e89c850368eeb52f872c5e8222172",
       "source_sha256": "93826363849824a9a354564be8c3282b36dad22e495d00f2c5539f66dbe877f8",
       "reference_labels": [
         "too many indexes"
@@ -66,6 +69,7 @@
     {
       "case_id": "testing_cases_4",
       "source_path": "third_party/DB-GPT/test_cases/testing_cases_4.json",
+      "input_sha256": "a296fc458df8bb704d68f3372d82b61887543e55508e6c5592574fbecba3c5bf",
       "source_sha256": "895ebe123c6943d7dea0b38d03178e2e30ccd058a1e5ca6d23946109386d2045",
       "reference_labels": [
         "highly concurrent commits or highly concurrent inserts"
@@ -74,6 +78,7 @@
     {
       "case_id": "testing_cases_5",
       "source_path": "third_party/DB-GPT/test_cases/testing_cases_5.json",
+      "input_sha256": "5f1d430e6cc733f0ec9ee46d4802fd4e0e9d0c58b8684cfe77886546e6429469",
       "source_sha256": "df7baf0169a4563b887f9877974c8ed09c1ee50c3d3b25b7b62fc1f0a4f83726",
       "reference_labels": [
         "POOR JOIN PERFORMANCE",
@@ -83,6 +88,8 @@
   ],
   "input_policy": {
     "original_cases": "Preserve source bytes; record source and actual runtime input hashes separately.",
+    "runtime_input_mode": "evidence_only_v1",
+    "runtime_input": "Write a new input.json containing only the allowed top-level observation fields. Preserve observation values and the native alert annotation.",
     "allowed_observations": [
       "alerts including annotations",
       "Unix time window",
@@ -96,6 +103,7 @@
       "command",
       "script",
       "description",
+      "desc",
       "case identifier and source filename when they expose an answer"
     ],
     "leakage_gate": "Evaluation-only fields must not enter model messages or tool observations. Static boundary and saved-request checks are evidence, not a substitute for future request auditing.",
@@ -129,7 +137,7 @@
       "total_tokens",
       "failure_reason"
     ],
-    "input_sha256": "Completed runs must match the frozen source SHA-256; mismatches or absent hashes reject scoring."
+    "input_sha256": "Completed runs must match the frozen evidence-only input SHA-256; mismatches or absent hashes reject scoring."
   },
   "label_rules": {
     "normalization": [

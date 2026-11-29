@@ -1,0 +1,92 @@
+Action retries - baseline-01 versus action-retry-01
+
+Both batches use the same frozen cases and evaluation protocol.
+Completed: 5/5 -> 5/5.
+Exact label agreement: 20.0% -> 20.0%.
+Micro F1: 0.222 -> 0.533.
+The separate case 4 smoke diagnosis is excluded from these five scores.
+
+testing_cases_1: completed -> completed
+Measure | Baseline | Retest | Change (retest minus baseline)
+Action responses | 15 | 16 | 1
+Empty action responses | 0 | 0 | 0
+Legacy prefix-check failures | 1 | 0 | -1
+Logged parse retries | 1 | 0 | -1
+Consecutive identical action requests | 1 | 0 | -1
+Logged tool dispatches | 9 | 12 | 3
+Retrievals with hits | 12 | 12 | 0
+Action steps stopped after their retry budget | n/a | 0 | n/a
+Diagnosis responses | 39 | 41 | 2
+Diagnosis tokens | 74,864 | 82,335 | 7,471
+Elapsed seconds | 212.854 | 182.797 | -30.057
+Reference labels: ['FETCH_LARGE_DATA', 'CORRELATED SUBQUERY']
+Predicted labels: [] -> ['correlated subquery']
+
+testing_cases_2: completed -> completed
+Measure | Baseline | Retest | Change (retest minus baseline)
+Action responses | 80 | 13 | -67
+Empty action responses | 65 | 0 | -65
+Legacy prefix-check failures | 70 | 0 | -70
+Logged parse retries | 53 | 0 | -53
+Consecutive identical action requests | 53 | 0 | -53
+Logged tool dispatches | 6 | 9 | 3
+Retrievals with hits | 6 | 6 | 0
+Action steps stopped after their retry budget | n/a | 0 | n/a
+Diagnosis responses | 105 | 37 | -68
+Diagnosis tokens | 273,776 | 66,772 | -207,004
+Elapsed seconds | 266.615 | 173.970 | -92.645
+Reference labels: ['highly deletes']
+Predicted labels: ['highly deletes'] -> ['cpu contention', 'highly deletes']
+
+testing_cases_3: completed -> completed
+Measure | Baseline | Retest | Change (retest minus baseline)
+Action responses | 80 | 17 | -63
+Empty action responses | 0 | 0 | 0
+Legacy prefix-check failures | 73 | 0 | -73
+Logged parse retries | 55 | 0 | -55
+Consecutive identical action requests | 55 | 0 | -55
+Logged tool dispatches | 4 | 14 | 10
+Retrievals with hits | 4 | 8 | 4
+Action steps stopped after their retry budget | n/a | 0 | n/a
+Diagnosis responses | 104 | 42 | -62
+Diagnosis tokens | 339,802 | 84,507 | -255,295
+Elapsed seconds | 277.946 | 153.671 | -124.275
+Reference labels: ['too many indexes']
+Predicted labels: ['insert large data'] -> ['highly concurrent updates', 'insert large data']
+
+testing_cases_4: completed -> completed
+Measure | Baseline | Retest | Change (retest minus baseline)
+Action responses | 80 | 11 | -69
+Empty action responses | 67 | 0 | -67
+Legacy prefix-check failures | 72 | 0 | -72
+Logged parse retries | 54 | 0 | -54
+Consecutive identical action requests | 54 | 0 | -54
+Logged tool dispatches | 5 | 7 | 2
+Retrievals with hits | 5 | 3 | -2
+Action steps stopped after their retry budget | n/a | 0 | n/a
+Diagnosis responses | 104 | 35 | -69
+Diagnosis tokens | 239,490 | 56,955 | -182,535
+Elapsed seconds | 238.460 | 163.395 | -75.065
+Reference labels: ['highly concurrent commits or highly concurrent inserts']
+Predicted labels: [] -> ['insert large data']
+
+testing_cases_5: completed -> completed
+Measure | Baseline | Retest | Change (retest minus baseline)
+Action responses | 13 | 12 | -1
+Empty action responses | 0 | 0 | 0
+Legacy prefix-check failures | 0 | 0 | 0
+Logged parse retries | 0 | 0 | 0
+Consecutive identical action requests | 0 | 0 | 0
+Logged tool dispatches | 9 | 8 | -1
+Retrievals with hits | 12 | 9 | -3
+Action steps stopped after their retry budget | n/a | 0 | n/a
+Diagnosis responses | 37 | 37 | 0
+Diagnosis tokens | 72,437 | 68,500 | -3,937
+Elapsed seconds | 180.671 | 160.183 | -20.488
+Reference labels: ['POOR JOIN PERFORMANCE', 'CPU CONTENTION']
+Predicted labels: [] -> ['cpu contention', 'poor join performance']
+
+Tool dispatch counts indicate logged attempts. Retrieval hits indicate returned knowledge.
+The legacy prefix check measures format only and can flag a fenced reply the repaired parser accepts.
+A value of n/a means evidence is unavailable. Failed and unrun cases remain in the score denominator.
+This comparison covers one run per case. Review the saved reports separately for evidence support.

@@ -1,4 +1,4 @@
-"""Run the upstream diagnostic entry point with its original case and a run manifest."""
+"""Run the upstream diagnostic entry point with an evidence-only input and a run manifest."""
 
 import argparse
 import json
@@ -9,7 +9,7 @@ import time
 from datetime import datetime, timezone
 from pathlib import Path
 
-from preflight import ROOT, SOURCE, probe_api, write_json
+from environment_checks.preflight import ROOT, SOURCE, probe_api, write_json
 from prepare_runtime import prepare_case, prepare_runtime
 from result_paths import STANDALONE_RESULTS, UPSTREAM_INDEX_RESULTS
 
@@ -85,9 +85,9 @@ def main():
         commands = []
         if args.initialize_knowledge:
             commands.append([sys.executable, "init_database.py", "--recreate-vs"])
-        entry = str(ROOT / "experiments/check_runtime.py") if args.check_only else str(
-            ROOT / "experiments/run_diagnose_audited.py")
-        commands.append([sys.executable, entry] + case_flags)
+        entry = ROOT / ("experiments/environment_checks/check_runtime.py" if args.check_only
+                        else "experiments/standalone_runs/run_diagnose_audited.py")
+        commands.append([sys.executable, str(entry)] + case_flags)
         with (output / "console.log").open("w", encoding="utf-8") as log:
             for command in commands:
                 log.write("COMMAND: " + json.dumps(command) + "\n")

@@ -42,6 +42,11 @@ The public report copies retain the original report bytes.
 
 ## Related records outside this experiment
 
+The [case-2 comparison and audit scripts](../../experiments/case_2_reproduction/03_analysis/)
+are in the matching experiment directory. The
+[public reference archive](../../experiments/knowledge_index/fixtures/upstream-public-reference.zip)
+is under knowledge_index; the checkpoint manifest retains its original path.
+
 The shared Ada/upstream corpus, status, proof, and usage records are grouped in
 [knowledge_index](../knowledge_index/README.md). Current scripts and this
 historical experiment use them. The vector store remains under .runtime/.

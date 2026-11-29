@@ -13,71 +13,59 @@ from multiagents.response_formalize_scripts.combine_similar_answer import combin
 
 @output_parser_registry.register("agent_conf")
 class DBDiag(OutputParser):
-    def parse(self, output) -> Union[AgentAction, AgentFinish]:
-        # pdb.set_trace()
-        # if output is str
+    def parse(self, output) -> Union[AgentAction, AgentFinish, None]:
         if isinstance(output, str):
             text = output
+        elif isinstance(output, dict):
+            text = output.get("content")
         else:
-            try:
-                text = output['content']
-            except:
-                raise OutputParserError("llm output is not str or dict")
-        
-        cleaned_output = text.strip()
+            raise OutputParserError("llm output is not str or dict")
+        if not isinstance(text, str) or not text.strip():
+            return None
+
+        # Accept a single fenced reply, while leaving actions quoted in prose unparsed.
+        cleaned_output = text.strip().replace("\r\n", "\n")
+        wrapped = re.fullmatch(
+            r"```(?:text|plaintext|markdown)?[ \t]*\n(.*?)\n```",
+            cleaned_output, flags=re.IGNORECASE | re.DOTALL,
+        )
+        if wrapped:
+            cleaned_output = wrapped[1].strip()
         cleaned_output = re.sub(r"\n+", "\n", cleaned_output)
-
-        matches = list(re.finditer(r'\n|\\n', cleaned_output))
-
-        # cleaned_output = cleaned_output.split("\\n")
-        # if len(cleaned_output) == 1:
-        #     cleaned_output = cleaned_output[0].split("\n")
-        if len(matches) > 1:
-            raw_thought = cleaned_output[:matches[0].start()]
-            raw_action = cleaned_output[matches[0].end():matches[1].start()]
-            raw_action_input = cleaned_output[matches[1].end():]
-        else:
+        parts = re.split(r"\n|\\n", cleaned_output, maxsplit=2)
+        if len(parts) != 3:
+            return None
+        thought, action_line, input_line = (part.strip() for part in parts)
+        if not (thought.lower().startswith("thought:") and action_line.lower().startswith("action:")
+                and input_line.lower().startswith("action input:")):
+            return None
+        action = action_line.split(":", 1)[1].strip()
+        action_input = input_line.split(":", 1)[1].strip()
+        if not action:
             return None
 
-        cleaned_output = [raw_thought, raw_action, raw_action_input]
-
-        if not (cleaned_output[0].lower().startswith("thought") and
-                cleaned_output[1].lower().startswith("action") and
-                (cleaned_output[2].lower().startswith("action input"))):
-            return None
-
-        # action = cleaned_output[1][len("Action:") :].strip()
-        # action_input = cleaned_output[2][len("Action Input:") :].strip()
-        # Extract action after "Action:" (case-insensitive)
-        action_split = re.split(r'(?i)^action:', cleaned_output[1], maxsplit=1)
-        action = action_split[1].strip() if len(action_split) > 1 else ""
-
-        # Extract action input after "Action Input:" (case-insensitive)
-        action_input_split = re.split(r'(?i)^action input:', cleaned_output[2], maxsplit=1)
-        action_input = action_input_split[1].strip() if len(action_input_split) > 1 else ""
-
-        #print(colored("new action", "red"))
-        #print(cleaned_output)
-
-        if action.lower() in ["speak"]:
-
-            action_input = re.sub(r"\n+", "\n", action_input)
-            action_input = action_input.replace("\\\"", "\"")
-
-            #action_input = action_input.split("\n")
+        if action.lower() == "speak":
+            if action_input.startswith("(") and action_input.endswith(")"):
+                action_input = action_input[1:-1]
             try:
-                if action_input[0] == '(':
-                    action_input = action_input[1:]
-                if action_input[-1] == ')':
-                    action_input = action_input[:-1]
                 action_input = json.loads(action_input)
-            except:
-                print("Error in parsing diagnosis results from 'speak' action")
-                
+            except json.JSONDecodeError:
+                # Preserve support for legacy Speak payloads with escaped delimiters.
+                try:
+                    action_input = json.loads(action_input.replace(r'\"', '"'))
+                except json.JSONDecodeError:
+                    return None
+            if not isinstance(action_input, dict):
                 return None
 
             action_json = {"diagnose": "", "solution": [], "knowledge": ""}
-            
+            for key, value in action_input.items():
+                if any(field in key for field in action_json):
+                    if not isinstance(value, str) and not (
+                        isinstance(value, list) and all(isinstance(item, str) for item in value)
+                    ):
+                        return None
+
             for key in action_input:
                 if "diagnose" in key:
                     if type(action_input[key]) == list and action_input[key] != []:
@@ -115,17 +103,10 @@ class DBDiag(OutputParser):
             return AgentFinish({"output": "[RaiseHand] " + action_input}, text)
         elif action == "Listen":
             return AgentFinish({"output": ""}, text)
-        else:            
-            return AgentAction(action.lower(), action_input, text)
-
-            # p action.lower()
-            # 'obtain_start_and_end_time_of_anomaly'
-            # p action_input
-            # '{"input": "1692588540, 1692588630"}'
-
-            # p action.lower()
-            # 'whether_is_abnormal_metric'
-            # p action_input
-            # '{"start_time": 1692588540, "end_time": 1692588630, "metric_name": "cpu_usage"}'
-            # p text
-            # 'Thought: Now that I have obtained the start and end time of the anomaly, I should check whether the CPU usage is abnormal during that time period.\nAction: whether_is_abnormal_metric\nAction Input: {"start_time": 1692588540, "end_time": 1692588630, "metric_name": "cpu_usage"}'
+        try:
+            arguments = json.loads(action_input)
+        except json.JSONDecodeError:
+            return None
+        if not isinstance(arguments, dict):
+            return None
+        return AgentAction(action.lower(), action_input, text)

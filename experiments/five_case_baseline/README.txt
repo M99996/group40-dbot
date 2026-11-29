@@ -6,21 +6,23 @@ running. The scripts resolve repository files from their own location.
 
 Shared index build records are in results/knowledge_index/02_upstream_restored/.
 The workflow reads their grouped paths without rebuilding the index.
+For the action retry retest in this experiment family, see
+experiments/five_case_baseline/action_retry_retest/README.txt.
 
 01_prepare.py
-  python -B experiments/five_case_baseline/01_prepare.py --batch-name baseline-01
+  python -B experiments/five_case_baseline/01_prepare.py --batch-name evidence-only-01
 
-  Creates results/five_case_baseline/baseline-01, copies the frozen protocol,
+  Creates results/five_case_baseline/evidence-only-01, copies the frozen protocol,
   hashes source files, checks the existing Ada index/build record, runs the
-  offline evaluation tests in the existing Docker image, checks nonsecret
-  effective API settings, and starts PostgreSQL 12.5.
+  offline input and scoring checks in the existing Docker image, checks
+  nonsecret effective API settings, and starts PostgreSQL 12.5.
   This step makes no model or embedding requests and does not rebuild the index.
 
 02_run_cases.py
-  python -B experiments/five_case_baseline/02_run_cases.py --batch baseline-01
+  python -B experiments/five_case_baseline/02_run_cases.py --batch evidence-only-01
 
   Makes real, paid model and embedding requests. Runs all five cases in order,
-  once per batch, using the existing run_case.py and original case bytes.
+  once per batch, using run_case.py and the frozen evidence-only inputs.
   Case 2 is run again as part of this batch; old results are not reused.
   Existing attempts are skipped, including failed or interrupted attempts.
   To repeat an attempted case, create a new batch and keep the old record.
@@ -28,7 +30,7 @@ The workflow reads their grouped paths without rebuilding the index.
   while the remaining cases continue. Docker failures with no status stop it.
 
 03_collect_and_score.py
-  python -B experiments/five_case_baseline/03_collect_and_score.py --batch baseline-01
+  python -B experiments/five_case_baseline/03_collect_and_score.py --batch evidence-only-01
 
   Reads exact run directories from case status files, collects label responses
   and root-cause text, and calls the existing offline scorer with the batch's
@@ -53,7 +55,7 @@ The workflow reads their grouped paths without rebuilding the index.
   and are not an independent human or model-based accuracy evaluation.
 
 Optional combined entry point
-  python -B experiments/five_case_baseline/run_all.py --batch-name baseline-01
+  python -B experiments/five_case_baseline/run_all.py --batch-name evidence-only-01
 
   Executes all three stages, including real model calls. Use a new batch name.
   Add --prepare-only to execute only stage 01.
@@ -78,6 +80,11 @@ Full API/retrieval/console logs and reports stay under results/private/<run-id>/
 which remains ignored by Git. Runtime reports contain only key-presence flags,
 never credentials. total_tokens counts recorded diagnosis responses; API-probe
 tokens are separate and embedding usage remains in the original run artifacts.
+
+Protocol v2 verifies the source case and the filtered diagnostic input with
+separate hashes. Archived v1 batches verify the original input bytes recorded
+for those runs. Run the following command for the input and scoring checks alone.
+  python -B -m unittest discover -s experiments/offline_audit -p "test_offline_evaluation.py" -v
 
 The workflow preserves existing model settings, retrieval behavior, detector
 and Top 5 behavior, source cases, and scoring rules. It does not run Git.

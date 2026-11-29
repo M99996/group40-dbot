@@ -6,9 +6,10 @@ import os
 import shutil
 from pathlib import Path
 
-from preflight import ROOT, SOURCE, write_json
+from environment_checks.preflight import ROOT, SOURCE
 
 RUNTIME = ROOT / ".runtime" / "DB-GPT-upstream"
+DIAGNOSTIC_INPUT_MODE = "evidence_only_v1"
 ALLOWED_INPUT_FIELDS = {"start_time", "end_time", "start_timestamp", "end_timestamp",
                         "alerts", "workload", "slow_queries", "exceptions", "metric_series"}
 
@@ -28,11 +29,13 @@ def _copy_if_changed(source, destination):
 
 
 def sanitize_case(data):
-    if not isinstance(data.get("exceptions"), dict) or not data["exceptions"]:
+    if not isinstance(data, dict) or not isinstance(data.get("exceptions"), dict) or not data["exceptions"]:
         raise ValueError("A diagnosis requires a complete case with recorded exceptions metrics.")
-    case = {name: value for name, value in data.items() if name in ALLOWED_INPUT_FIELDS}
-    case["labels"] = []
-    return case
+    return {name: value for name, value in data.items() if name in ALLOWED_INPUT_FIELDS}
+
+
+def diagnostic_input_bytes(data):
+    return (json.dumps(sanitize_case(data), indent=2, ensure_ascii=False) + "\n").encode("utf-8")
 
 
 def prepare_runtime():
@@ -81,13 +84,14 @@ POSTGRESQL_CONFIG = {
 
 def prepare_case(source_case, output_dir):
     source_case = Path(source_case).resolve()
-    data = json.loads(source_case.read_text(encoding="utf-8"))
+    source_bytes = source_case.read_bytes()
+    data = json.loads(source_bytes)
+    input_bytes = diagnostic_input_bytes(data)
     path = Path(output_dir) / "input.json"
-    if not isinstance(data.get("exceptions"), dict) or not data["exceptions"]:
-        raise ValueError("A diagnosis requires a complete upstream case.")
-    shutil.copyfile(source_case, path)
+    with path.open("xb") as stream:
+        stream.write(input_bytes)
     return path, {"case_id": source_case.stem,
-                  "source_sha256": hashlib.sha256(source_case.read_bytes()).hexdigest(),
-                  "input_sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+                  "source_sha256": hashlib.sha256(source_bytes).hexdigest(),
+                  "input_sha256": hashlib.sha256(input_bytes).hexdigest(),
                   "ground_truth_labels": data.get("labels", []),
-                  "input_mode": "upstream_case_unmodified", "removed_fields": []}
+                  "input_mode": DIAGNOSTIC_INPUT_MODE, "removed_fields": sorted(data.keys() - ALLOWED_INPUT_FIELDS)}

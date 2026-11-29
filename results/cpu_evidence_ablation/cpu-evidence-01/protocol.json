@@ -1,0 +1,27 @@
+{
+  "protocol_id": "dbot-recorded-cpu-evidence-v1",
+  "source_batch": "results/five_case_baseline/action-retry-01",
+  "source_protocol_sha256": "c06a6964122de85d0bb34f4ce0443a72cc359b848f6745a610f82df85e70e830",
+  "case_ids": [
+    "testing_cases_2",
+    "testing_cases_5"
+  ],
+  "primary_contrast": [
+    "recorded",
+    "cpu_series_masked"
+  ],
+  "secondary_contrast": [
+    "recorded",
+    "cpu_alert_value_masked"
+  ],
+  "retained_evidence": [
+    "same recorded times",
+    "alert type and threshold",
+    "load and process metrics",
+    "workload and slow queries"
+  ],
+  "method": "Offline native CPU check and alert formatter. The published report and labels are fixed.",
+  "new_diagnoses": 0,
+  "model_requests": 0,
+  "embedding_requests": 0
+}

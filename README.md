@@ -23,7 +23,7 @@ to upstream defaults: 0.7 for ChiefDBA and solvers, and 0 for role assignment.
 docker desktop start
 docker compose -f experiments/compose.yaml build runner
 docker compose -f experiments/compose.yaml up -d postgres
-docker compose -f experiments/compose.yaml run --rm runner python experiments/preflight.py --check-api
+docker compose -f experiments/compose.yaml run --rm runner python experiments/environment_checks/preflight.py --check-api
 ```
 
 The digest-pinned image uses Python 3.10.16, CPU-only PyTorch 2.1.0, and a complete
@@ -34,10 +34,10 @@ For desktop pgAdmin connection steps, see [the pgAdmin setup guide](docs/pgadmin
 ## Verify and initialize
 
 ```powershell
-docker compose -f experiments/compose.yaml run --rm runner python -m pytest experiments/test_reproduction.py experiments/test_metric_capture.py -q
-Expand-Archive -LiteralPath experiments/fixtures/upstream-public-reference.zip -DestinationPath .runtime/public-upstream -Force
+docker compose -f experiments/compose.yaml run --rm runner python -m pytest experiments/standalone_runs/test_reproduction.py experiments/cpu_metric_verification/03_verify/test_metric_capture.py -q
+Expand-Archive -LiteralPath experiments/knowledge_index/fixtures/upstream-public-reference.zip -DestinationPath .runtime/public-upstream -Force
 
-docker compose -f experiments/compose.yaml run --rm runner python experiments/build_upstream_index.py
+docker compose -f experiments/compose.yaml run --rm runner python experiments/knowledge_index/02_upstream_restored/build_upstream_index.py
 docker compose -f experiments/compose.yaml run --rm runner python experiments/run_case.py --check-only --status-file /workspace/results/environment_checks/runtime-status.json
 ```
 
@@ -57,11 +57,14 @@ After API preflight succeeds and the knowledge index is initialized:
 docker compose -f experiments/compose.yaml run --rm runner python experiments/run_case.py --status-file /workspace/results/standalone_runs/latest-status.json
 ```
 
-The default input is `test_cases/testing_cases_2.json`, copied byte-for-byte with
-all original fields. Native `run_diagnose.py` executes in `.runtime/DB-GPT-upstream`.
+The default source case is `test_cases/testing_cases_2.json`. The runner writes
+an evidence-only `input.json` with the recorded time window, alerts, metrics,
+workload, and slow queries. Reference labels, top-level case descriptions, and
+injection metadata are excluded from this copy. Native `run_diagnose.py`
+executes in `.runtime/DB-GPT-upstream` and receives the filtered file.
 The agent configuration matches upstream except for the authorized Luna replacement.
 
-Each run saves a manifest, original input, and console log under
+Each run saves a manifest with both input hashes, the filtered input, and a console log under
 `results/private/<run-id>/`. Successful live runs also save the diagnosis in Markdown and JSON and
 actual model responses with usage. `results/standalone_runs/latest-status.json` reports a new
 run when using the command above. The three historical case-2 runs are grouped in
@@ -76,13 +79,14 @@ This recorded-case replay does not yet inject a live anomaly or reproduce the
 paper's model-dependent numerical results.
 
 Retrieval observations and embedding usage are saved with each run.
-For current report entry points, historical runs, and the purpose of each result
-file, see the [results guide](results/README.md).
+Use the [experiment scripts guide](experiments/README.md) to match scripts to the
+[results guide](results/README.md).
 
 ## CPU metric capture
 
-`experiments/collect_live_cpu_case.py` saves CPU observations with timestamps
-and units using the isolated stack in `experiments/capture/compose.yaml`.
+The [CPU capture script](experiments/cpu_metric_verification/02_capture/collect_live_cpu_case.py)
+saves CPU observations with timestamps and units using the
+[isolated Compose stack](experiments/cpu_metric_verification/01_prepare/compose.yaml).
 Required CPU observations are retained even when not selected as anomalous.
 The original recorded sample reports missing data explicitly.
 

@@ -14,14 +14,15 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 RESULTS = ROOT / "results/five_case_baseline"
 sys.path.insert(0, str(ROOT / "experiments"))
-from evaluate_offline import DEFAULT_PROTOCOL, evaluate_records, verify_protocol_inputs
+from evaluate_offline import DEFAULT_PROTOCOL, evaluate_records, expected_input_sha256, verify_protocol_inputs
+from prepare_runtime import DIAGNOSTIC_INPUT_MODE
 from result_paths import UPSTREAM_INDEX_RESULTS
 
 
 INSPECT_CODE = """
 import json, os, sys
 sys.path.insert(0, 'experiments')
-from preflight import inspect_environment, write_json
+from environment_checks.preflight import inspect_environment, write_json
 report = inspect_environment(check_api=False)
 report['embedding_model'] = os.environ.get('DBOT_EMBEDDING_MODEL', 'text-embedding-ada-002')
 write_json(sys.argv[1], report)
@@ -172,7 +173,7 @@ def prepare(name=None, command_runner=None):
     save_state(batch, state)
     try:
         state["index"] = existing_index()
-        require_command(runner_command("-m", "unittest", "discover", "-s", "experiments",
+        require_command(runner_command("-m", "unittest", "discover", "-s", "experiments/offline_audit",
                                       "-p", "test_offline_evaluation.py", "-v"),
                         command_runner, log=batch / "01-offline-tests.log")
         state["offline_tests_passed"] = True
@@ -260,6 +261,16 @@ def recorded_root_cause(report):
     return ""
 
 
+def verify_recorded_input(run, status, case):
+    expected = expected_input_sha256(case)
+    path = run / "input.json" if run is not None else None
+    if path is None or not path.is_file() or digest(path) != expected or status.get("input_sha256") != expected:
+        raise ValueError("Actual input bytes differ from the frozen case: " + case["case_id"])
+    if "input_sha256" in case and (status.get("source_sha256") != case["source_sha256"]
+                                    or status.get("input_mode") != DIAGNOSTIC_INPUT_MODE):
+        raise ValueError("Diagnostic input provenance differs from the frozen case: " + case["case_id"])
+
+
 def collect_records(batch, protocol):
     records = []
     for number, case in enumerate(protocol["cases"], 1):
@@ -292,6 +303,7 @@ def collect_records(batch, protocol):
         if diagnosis and diagnosis.exists():
             record["root_cause"] = recorded_root_cause(read_json(diagnosis).get("report"))
         if status.get("status") == "completed":
+            verify_recorded_input(run, status, case)
             for key, expected in [("model", protocol["fixed_runtime"]["model"]),
                                   ("reasoning_effort", protocol["fixed_runtime"]["reasoning_effort"]),
                                   ("embedding_model", protocol["fixed_runtime"]["embedding"])]:

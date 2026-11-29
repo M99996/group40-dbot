@@ -19,6 +19,7 @@ average CPU was about 4.59%, measured as Linux VM average user-mode utilization.
 This did not reach the historical high-CPU alert. Collection and organization
 made no diagnostic model calls.
 
-Scripts use experiments/result_paths.py for grouped paths. The summary points
+The [CPU experiment scripts](../../experiments/cpu_metric_verification/) use
+experiments/result_paths.py for grouped paths. The summary points
 to the relocated case. Original observations, counters, charts, and logs are
 unchanged; old paths inside logs describe the original execution.

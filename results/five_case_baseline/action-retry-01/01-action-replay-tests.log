@@ -1,0 +1,13 @@
+ Container group40-dbot-runner-run-cbba4e02ce66 Creating 
+ Container group40-dbot-runner-run-cbba4e02ce66 Created 
+test_exhausted_retries_stop_the_branch_with_no_invalid_child (test_mcts_action_replay.ReplayTests) ... ok
+test_last_retry_is_parsed_and_only_accepted_reply_enters_history (test_mcts_action_replay.ReplayTests) ... ok
+test_later_failed_branch_preserves_preceding_result (test_mcts_action_replay.ReplayTests) ... ok
+test_parser_accepts_fenced_action_but_not_an_action_quoted_in_prose (test_mcts_action_replay.ReplayTests) ... ok
+test_parser_rejects_empty_text_and_invalid_json_shapes (test_mcts_action_replay.ReplayTests) ... ok
+test_tool_observation_and_completed_action_stay_on_their_branch (test_mcts_action_replay.ReplayTests) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.054s
+
+OK

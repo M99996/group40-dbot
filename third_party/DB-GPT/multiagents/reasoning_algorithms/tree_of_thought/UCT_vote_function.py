@@ -21,6 +21,16 @@ import time
 from tqdm import tqdm
 from multiagents.utils.interact import add_display_message
 
+
+ACTION_ATTEMPTS = 3
+ACTION_FORMAT_REMINDER = (
+    "Choose your next diagnostic step. For a tool call, reply with one action in this format:\n"
+    "Thought: <brief reason>\nAction: <tool name>\nAction Input: <one JSON object>\n"
+    "If you are ready to finish, use the completion format in the original instructions. "
+    "Do not add an Observation, a Markdown fence, or a separate summary."
+)
+
+
 def node_to_chain(node):
     chain = {
         "prompt": "",
@@ -193,11 +203,15 @@ class UCT_vote_function(base_search_method):
             else:
                 begin_default_policy_node = now_node
 
-                end_node, top_abnormal_metric_values = self.default_policy(now_node,this_simulation,single_chain_max_step)
+                end_node, branch_metrics = self.default_policy(now_node,this_simulation,single_chain_max_step)
                 # self.pruned self.env.check_success() 
 
                 self.now_simulation_count += 1
                 # self.simulations.append(this_simulation)
+
+                if end_node is None:
+                    continue
+                top_abnormal_metric_values = branch_metrics
 
                 if end_node.pruned is not True: # the node is not pruned
                     self.terminal_node.append(end_node)
@@ -429,6 +443,34 @@ class UCT_vote_function(base_search_method):
 
         return reflection
 
+    def _request_action(self, messages):
+        failure = None
+        for attempt in range(1, ACTION_ATTEMPTS + 1):
+            prompt = ACTION_FORMAT_REMINDER
+            if failure is not None:
+                prompt = f"Attempt {attempt}/{ACTION_ATTEMPTS}: the previous reply {failure}.\n{prompt}"
+            # The API adapter can mutate message dictionaries. Keep the tree's history intact.
+            request = [message.copy() for message in messages]
+            request.append({"role": "user", "content": prompt})
+            self.llm.change_messages(self.role_description, request)
+            message = self.llm.parse(role=self.name, task="mcts_action")
+            if not isinstance(message, dict) or message.get("role") != "assistant":
+                failure = "was not an assistant message"
+            elif not isinstance(message.get("content"), str) or not message["content"].strip():
+                failure = "was empty"
+            else:
+                action = self.output_parser.parse(message)
+                if action is not None:
+                    return message, action
+                failure = "did not match the action format or contain valid arguments"
+
+            if attempt < ACTION_ATTEMPTS:
+                print(f"[{self.name}] Fail to parse the response, retrying ... "
+                      f"(attempt {attempt}/{ACTION_ATTEMPTS}: {failure})")
+
+        print(f"[{self.name}] Action step failed after {ACTION_ATTEMPTS} attempts: {failure}.")
+        return None, None
+
     def default_policy(self,now_node,this_simulation,single_chain_max_step):
         assert not now_node.is_terminal
         assert now_node.messages != []
@@ -437,6 +479,7 @@ class UCT_vote_function(base_search_method):
         top_abnormal_metric_values = []
 
         while now_node.get_depth() < single_chain_max_step and not now_node.is_terminal and not now_node.env.status:
+            action_messages = now_node.messages
             if first_time:
                 '''
                 第一次要拼接diversity prompt
@@ -476,52 +519,13 @@ class UCT_vote_function(base_search_method):
                         now_time = datetime.datetime.now()
                         now_time = now_time.strftime("%H:%M:%S")
                         
-                        now_node.messages.append({"role":"user", "content":diverse_prompt, "time": str(now_time)})
+                        action_messages = now_node.messages + [
+                            {"role": "user", "content": diverse_prompt, "time": str(now_time)}
+                        ]
 
-                        self.llm.change_messages(self.role_description, now_node.messages)
-                        # self.llm.display_conversation()
-            
-            self.llm.change_messages(self.role_description, now_node.messages)
-            # self.llm.display_conversation()
-
-            # print(colored(f"- Analyzing with tools ...","grey"))
-            #with tqdm(total=1, bar_format='{l_bar}{bar}| {n_fmt}/{total_fmt}') as pbar:
-            new_message = self.llm.parse(role=self.name, task="mcts_action")
-            #    pbar.update(1)
-
-            # print(f"New message:\t{new_message['content']}")
-            assert new_message["role"] == "assistant"
-            if new_message not in now_node.messages:
-                now_node.messages.append(new_message)
-            
-            if first_time:
-                first_time = False
-                '''
-                如果拼接了diversity prompt，要去掉
-                '''
-                try:
-                    if "This is not the first time you try this task" in now_node.messages[-1]["content"]:
-                        now_node.messages = now_node.messages[:-1]
-                except BaseException as e:
-                    # print(e)
-                    pass
-            
-            if "content" in new_message.keys() and new_message["content"] != None:
-                
-                for _ in range(3):
-                    parsed_response = self.output_parser.parse(new_message)
-                    
-                    if parsed_response != None:
-                        break
-                    
-                    print("Fail to parse the response, retrying ...")
-                    time.sleep(0.5)
-
-                    # print(colored(f"- Analyzing with tools ...","grey"))
-                    # with tqdm(total=1, bar_format='{l_bar}{bar}| {n_fmt}/{total_fmt}') as pbar:
-                    new_message = self.llm.parse(role=self.name, task="mcts_action")
-                    #    pbar.update(1)
-                
+            new_message, parsed_response = self._request_action(action_messages)
+            first_time = False
+            if parsed_response is not None:
                 # action --> temp_node
                 temp_node = tree_node()
                 temp_node.node_type = "Thought"
@@ -531,8 +535,8 @@ class UCT_vote_function(base_search_method):
                 
                 temp_node.env = child_env
                 temp_node.is_terminal = False
-                temp_node.messages = now_node.messages.copy()
-                # temp_node.messages.append(new_message)
+                # Store the accepted action on its child, so sibling branches share the same evidence.
+                temp_node.messages = now_node.messages + [new_message]
                 temp_node.father = now_node
                 now_node.children.append(temp_node)
                 # temp_node.print()
@@ -675,23 +679,9 @@ class UCT_vote_function(base_search_method):
                     now_node.children.append(temp_node)
                     now_node = temp_node
                     this_simulation.append({"choice":0,"new_generated":True,"score":now_node.env.get_score()})
-                else:
-                    pass
+            else:
+                return None, top_abnormal_metric_values
 
-            # if now_node.node_type == "Action Input":
-
-            #     now_time = datetime.datetime.now()
-            #     now_time = now_time.strftime("%H:%M:%S")
-
-            #     now_node.messages.append({
-            #         "role":"function",
-            #         "name": parsed_response.tool,
-            #         "content": str(now_node.observation),
-            #         "time": str(now_time)
-            #     })
-            # else:
-            #     now_node.messages.append(new_message)
-            
             now_node.is_terminal = now_node.env.check_success(now_node.messages[-1])
 
             # evaluate whether optimization solutions are proposed in the now_node (terminal status)

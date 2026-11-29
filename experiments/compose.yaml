@@ -3,8 +3,8 @@ services:
   runner:
     image: group40-dbot:reproduction
     build:
-      context: .
-      dockerfile: docker/Dockerfile
+      context: ./environment_checks
+      dockerfile: Dockerfile
     working_dir: /workspace
     volumes:
       - ..:/workspace
@@ -20,7 +20,7 @@ services:
       POSTGRES_USER: dbot
       POSTGRES_PASSWORD: dbot-local-only
       POSTGRES_DB: dbot
-    command: ["python", "experiments/preflight.py"]
+    command: ["python", "experiments/environment_checks/preflight.py"]
   postgres:
     image: postgres:12.5@sha256:d233caaf92c6114ccc1f903c578308e710a73a5fd36c15fe0999c24a17e32ed1
     ports:

@@ -17,5 +17,6 @@ files. The corpus stores text and metadata; actual Chroma vector stores remain
 under .runtime/. Current diagnoses read the upstream corpus here. The earlier
 Ada corpus remains the fallback for the legacy audit setup.
 
-Build scripts and the five-case workflow use paths in experiments/result_paths.py.
+The [knowledge build scripts](../../experiments/knowledge_index/) and five-case
+workflow use the shared paths in experiments/result_paths.py.
 Reorganizing these files does not rebuild the indexes.
