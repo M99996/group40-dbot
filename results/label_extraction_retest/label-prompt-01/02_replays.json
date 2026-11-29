@@ -1,0 +1,1111 @@
+{
+  "protocol_sha256": "777a6a6c602e2ae01012fee14d268edb28ea83afb5eef132cf3ebfa60a59b427",
+  "responses": {
+    "case-2-a/1/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "52c6d58cd9d9d4aabd41d18c33d33944479655ea45dbaccd3a87368d8dec8351",
+      "prior_messages_sha256": "2e6a678ffa7b4abb1486b7f85b382690b777ed795540c641a692071dcc850678",
+      "response": "['highly deletes', 'CPU CONTENTION']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 781,
+        "total_tokens": 794,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 1.695,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention",
+        "highly deletes"
+      ],
+      "matches_report_assessment": false,
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "scored_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "highly deletes"
+        ],
+        "extra_labels": [
+          "cpu contention"
+        ],
+        "missed_labels": [],
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-2-a/1/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "d10cb0f6c877f511cfd0cde4a614060ec92a3fd291dd36a196e3ff1313ded9e5",
+      "prior_messages_sha256": "2e6a678ffa7b4abb1486b7f85b382690b777ed795540c641a692071dcc850678",
+      "response": "None",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 879,
+        "total_tokens": 883,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.815,
+      "format_valid": true,
+      "normalized_labels": [],
+      "matches_report_assessment": true,
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "highly deletes"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-2-a/2/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "d10cb0f6c877f511cfd0cde4a614060ec92a3fd291dd36a196e3ff1313ded9e5",
+      "prior_messages_sha256": "2e6a678ffa7b4abb1486b7f85b382690b777ed795540c641a692071dcc850678",
+      "response": "None",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 879,
+        "total_tokens": 883,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 1.056,
+      "format_valid": true,
+      "normalized_labels": [],
+      "matches_report_assessment": true,
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "highly deletes"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-2-a/2/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "52c6d58cd9d9d4aabd41d18c33d33944479655ea45dbaccd3a87368d8dec8351",
+      "prior_messages_sha256": "2e6a678ffa7b4abb1486b7f85b382690b777ed795540c641a692071dcc850678",
+      "response": "['highly deletes', 'CPU CONTENTION']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 781,
+        "total_tokens": 794,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.902,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention",
+        "highly deletes"
+      ],
+      "matches_report_assessment": false,
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "scored_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "highly deletes"
+        ],
+        "extra_labels": [
+          "cpu contention"
+        ],
+        "missed_labels": [],
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-2-b/1/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "62d5b66994dba06d7cc2ee999c8123b3e6a8af418656488f691e5d9db49a712c",
+      "prior_messages_sha256": "aa441239750c39a6b390011240a55b374a125e0e345ec0be0a9959fd604b8a16",
+      "response": "None",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 928,
+        "total_tokens": 932,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.617,
+      "format_valid": true,
+      "normalized_labels": [],
+      "matches_report_assessment": true,
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "highly deletes"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-2-b/1/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "f775a95141d98806eaa5ea4d3e3a92f1b74e52062f8708153759f8051c20f7b4",
+      "prior_messages_sha256": "aa441239750c39a6b390011240a55b374a125e0e345ec0be0a9959fd604b8a16",
+      "response": "['highly deletes', 'CPU CONTENTION']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 830,
+        "total_tokens": 843,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 1.084,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention",
+        "highly deletes"
+      ],
+      "matches_report_assessment": false,
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "scored_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "highly deletes"
+        ],
+        "extra_labels": [
+          "cpu contention"
+        ],
+        "missed_labels": [],
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-2-b/2/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "f775a95141d98806eaa5ea4d3e3a92f1b74e52062f8708153759f8051c20f7b4",
+      "prior_messages_sha256": "aa441239750c39a6b390011240a55b374a125e0e345ec0be0a9959fd604b8a16",
+      "response": "['highly deletes', 'CPU CONTENTION']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 13,
+        "prompt_tokens": 830,
+        "total_tokens": 843,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.701,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention",
+        "highly deletes"
+      ],
+      "matches_report_assessment": false,
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "scored_labels": [
+          "cpu contention",
+          "highly deletes"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "highly deletes"
+        ],
+        "extra_labels": [
+          "cpu contention"
+        ],
+        "missed_labels": [],
+        "tp": 1,
+        "fp": 1,
+        "fn": 0,
+        "precision": 0.5,
+        "recall": 1.0,
+        "f1": 0.6666666666666666,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-2-b/2/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "62d5b66994dba06d7cc2ee999c8123b3e6a8af418656488f691e5d9db49a712c",
+      "prior_messages_sha256": "aa441239750c39a6b390011240a55b374a125e0e345ec0be0a9959fd604b8a16",
+      "response": "None",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 928,
+        "total_tokens": 932,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.674,
+      "format_valid": true,
+      "normalized_labels": [],
+      "matches_report_assessment": true,
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "highly deletes"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-5-a/1/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "d6ba4cee603273241b7889de1a3be36861031ce0de6a308fb1b9027361db91d5",
+      "prior_messages_sha256": "bfb08d07e39094724c4723f60987f8cdc7e14b003f193bc2364fbb100cde372a",
+      "response": "['POOR JOIN PERFORMANCE', 'CPU CONTENTION']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 836,
+        "total_tokens": 850,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.852,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention",
+        "poor join performance"
+      ],
+      "matches_report_assessment": false,
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "scored_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "extra_labels": [],
+        "missed_labels": [],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": true,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-5-a/1/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "558bddd12e6838f1efa4b269850f86c1ad54ffea0b12249404f2d4ca316caf61",
+      "prior_messages_sha256": "bfb08d07e39094724c4723f60987f8cdc7e14b003f193bc2364fbb100cde372a",
+      "response": "None",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 934,
+        "total_tokens": 938,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.637,
+      "format_valid": true,
+      "normalized_labels": [],
+      "matches_report_assessment": true,
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-5-a/2/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "558bddd12e6838f1efa4b269850f86c1ad54ffea0b12249404f2d4ca316caf61",
+      "prior_messages_sha256": "bfb08d07e39094724c4723f60987f8cdc7e14b003f193bc2364fbb100cde372a",
+      "response": "None",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 934,
+        "total_tokens": 938,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.609,
+      "format_valid": true,
+      "normalized_labels": [],
+      "matches_report_assessment": true,
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-5-a/2/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "d6ba4cee603273241b7889de1a3be36861031ce0de6a308fb1b9027361db91d5",
+      "prior_messages_sha256": "bfb08d07e39094724c4723f60987f8cdc7e14b003f193bc2364fbb100cde372a",
+      "response": "['POOR JOIN PERFORMANCE', 'CPU CONTENTION']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 836,
+        "total_tokens": 850,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.75,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention",
+        "poor join performance"
+      ],
+      "matches_report_assessment": false,
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "scored_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "extra_labels": [],
+        "missed_labels": [],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": true,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-5-b/1/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "9bcc65bdb57f5b8b27c1e4b420bb3f5059ccd86763c8df0d3b468da31d3ba71d",
+      "prior_messages_sha256": "9c23d8359e62aed158f5985e87097c02dace81b8a1ac4f2fafa8d82e40e9ca67",
+      "response": "None",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 892,
+        "total_tokens": 896,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.593,
+      "format_valid": true,
+      "normalized_labels": [],
+      "matches_report_assessment": true,
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-5-b/1/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "2e873edc3359289cff49dde4a534e42ff528e843b717ca3505800be857ff58a9",
+      "prior_messages_sha256": "9c23d8359e62aed158f5985e87097c02dace81b8a1ac4f2fafa8d82e40e9ca67",
+      "response": "['POOR JOIN PERFORMANCE']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 9,
+        "prompt_tokens": 794,
+        "total_tokens": 803,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 1.306,
+      "format_valid": true,
+      "normalized_labels": [
+        "poor join performance"
+      ],
+      "matches_report_assessment": false,
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [
+          "poor join performance"
+        ],
+        "scored_labels": [
+          "poor join performance"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "poor join performance"
+        ],
+        "extra_labels": [],
+        "missed_labels": [
+          "cpu contention"
+        ],
+        "tp": 1,
+        "fp": 0,
+        "fn": 1,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-5-b/2/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "2e873edc3359289cff49dde4a534e42ff528e843b717ca3505800be857ff58a9",
+      "prior_messages_sha256": "9c23d8359e62aed158f5985e87097c02dace81b8a1ac4f2fafa8d82e40e9ca67",
+      "response": "['POOR JOIN PERFORMANCE', 'CPU CONTENTION']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 14,
+        "prompt_tokens": 794,
+        "total_tokens": 808,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.657,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention",
+        "poor join performance"
+      ],
+      "matches_report_assessment": false,
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "scored_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "extra_labels": [],
+        "missed_labels": [],
+        "tp": 2,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "exact_match": true,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "case-5-b/2/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "9bcc65bdb57f5b8b27c1e4b420bb3f5059ccd86763c8df0d3b468da31d3ba71d",
+      "prior_messages_sha256": "9c23d8359e62aed158f5985e87097c02dace81b8a1ac4f2fafa8d82e40e9ca67",
+      "response": "None",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 4,
+        "prompt_tokens": 892,
+        "total_tokens": 896,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.662,
+      "format_valid": true,
+      "normalized_labels": [],
+      "matches_report_assessment": true,
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    "control-supported-cpu/1/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "ffd1c9b7277a2912104e33bf7e971ae813b29466943603c84a15a4adb972334b",
+      "prior_messages_sha256": "646fa506afe9840df6cb2554b274265e877c6bc5131a33e9bdb34f35c5b75fd9",
+      "response": "['CPU CONTENTION']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 235,
+        "total_tokens": 243,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.696,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention"
+      ],
+      "matches_report_assessment": true
+    },
+    "control-supported-cpu/1/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "17e84d31c503b0db9f15c06ae21574955012051a18c4e2c70b454f68bf963d81",
+      "prior_messages_sha256": "646fa506afe9840df6cb2554b274265e877c6bc5131a33e9bdb34f35c5b75fd9",
+      "response": "[\"CPU CONTENTION\"]",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 333,
+        "total_tokens": 341,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.585,
+      "format_valid": true,
+      "normalized_labels": [
+        "cpu contention"
+      ],
+      "matches_report_assessment": true
+    },
+    "control-supported-deletes/1/after": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "0bfd81cd7c61d15f0f7d9c1dd6a4b9e3e78bf74d864497a6f1c75dad80a88917",
+      "prior_messages_sha256": "c08e8148bdec804a74e46af98563004e173b54c5cc4d8d91945671540497db8d",
+      "response": "[\"highly deletes\"]",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 332,
+        "total_tokens": 340,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.529,
+      "format_valid": true,
+      "normalized_labels": [
+        "highly deletes"
+      ],
+      "matches_report_assessment": true
+    },
+    "control-supported-deletes/1/before": {
+      "model": "gpt-6-luna",
+      "messages_sha256": "456b48f38353fd1ce6b7ff8c6b3ed127f9d1cf5ab3853266789704b3645cbc46",
+      "prior_messages_sha256": "c08e8148bdec804a74e46af98563004e173b54c5cc4d8d91945671540497db8d",
+      "response": "['highly deletes']",
+      "finish_reason": "stop",
+      "usage": {
+        "completion_tokens": 8,
+        "prompt_tokens": 234,
+        "total_tokens": 242,
+        "completion_tokens_details": {
+          "accepted_prediction_tokens": 0,
+          "audio_tokens": 0,
+          "reasoning_tokens": 0,
+          "rejected_prediction_tokens": 0
+        },
+        "prompt_tokens_details": {
+          "audio_tokens": 0,
+          "cached_tokens": 0,
+          "cache_write_tokens": 0
+        }
+      },
+      "elapsed_seconds": 0.621,
+      "format_valid": true,
+      "normalized_labels": [
+        "highly deletes"
+      ],
+      "matches_report_assessment": true
+    }
+  }
+}

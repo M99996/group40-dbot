@@ -120,9 +120,29 @@ class ReporterAgent(BaseAgent):
             labels += root_causes[cause]
 
         if self.language == 'zh':
-            prompt = f"""以下是一段根因分析过程：\n{self.report["root cause"]}\n以下是以列表形式列出的一些根因的标签：\n{labels}\n请基于根因分析过程的描述，选出对应的标签。\n请注意：\n1. 输出必须是列表格式，不要附加任何多余内容。\n2. 输出应严格排除根因分析中没有提及的标签。\n3. 如果没有相关标签，请返回None。\n"""
+            prompt = f"""将下方的最终根因分析映射到给定标签。标签表示报告认定的根因。
+1. 只选择最终分析认定为本次事件根因或有证据支持的促成因素的标签。
+2. 排除症状、没有因果证据的观测、仅作为假设提出的原因、已经排除的原因，以及报告明确认为未证实或证据不足的原因。因果贡献明确时，仅有贡献程度不清楚仍可选入。
+3. 只依据下方的最终分析。有不同解释时，以最终结论为准。不要根据先前消息或候选标签补充诊断。
+4. 仅输出包含原样标签的 JSON 数组，每个标签最多一次。没有符合条件的标签时，仅输出 None。
+
+## 可选标签
+{labels}
+
+## 最终根因分析
+{self.report["root cause"]}"""
         else:
-            prompt = "Based on the description\n" + self.report["root cause"] + "\n\n Output all the labels mentioned in the description. The available labels are  \n" + str(labels) + "===== \n Note 1. the output should be in list format. And do not output any additional information (output \"None\" if no label mentioned in the description)\n2. the output should strictly exclude labels not mentioned in the description."
+            prompt = f"""Map the final root-cause analysis below to the allowed labels. A label represents a causal finding in the report.
+1. Select a label only if the final analysis adopts that cause for this incident as an established cause or an evidence-supported contributor.
+2. Exclude symptoms, observations without a supported causal link, hypotheses, ruled-out causes, and causes the report says remain unverified or lack evidence. A supported causal contribution can qualify even if its size is unknown.
+3. Use only the final analysis below. If it discusses competing explanations, follow its final assessment. Do not add causes from earlier messages or infer them from the label list.
+4. Output only a JSON array of exact allowed label strings, with no duplicates. If no label qualifies, output exactly None.
+
+## Allowed labels
+{labels}
+
+## Final root-cause analysis
+{self.report["root cause"]}"""
 
         prompt_message = {"role": "user", "content": prompt, "time": time.strftime("%H:%M:%S", time.localtime())}
 

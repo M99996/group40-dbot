@@ -32,6 +32,7 @@ and summaries provide entry points in a downloaded checkout.
 | [knowledge_index/](knowledge_index/README.md) | Two saved knowledge builds, grouped by setup, with build records and Chinese result analysis |
 | [cpu_metric_verification/](cpu_metric_verification/README.md) | Separate CPU capture and metric verification, grouped by preparation, capture, verification, and analysis |
 | [cpu_evidence_ablation/](cpu_evidence_ablation/README.md) | Offline CPU evidence and live Luna comparisons for recorded Cases 2 and 5 |
+| [label_extraction_retest/](label_extraction_retest/README.md) | Reporter prompt comparison, paired replays, and full diagnosis checks for Cases 2 and 5 |
 | [offline-audit-20261126/](offline-audit-20261126/) | Five-case data audit, retrospective case-2 scoring, and scorer checks |
 | [five_case_baseline/](five_case_baseline/) | Numbered five-case workflow; [baseline-01 English analysis](five_case_baseline/baseline-01/analysis.txt) and [scores](five_case_baseline/baseline-01/score.json) |
 | [Action retry retest](../experiments/five_case_baseline/action_retry_retest/README.txt) | New batches under five_case_baseline/ with a separate case-4 smoke check and English before/after comparison |

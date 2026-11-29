@@ -9,6 +9,7 @@ was recorded.
 | [Case 2 reproduction](case_2_reproduction/03_analysis/) | [Case 2 reports and retrieval comparisons](../results/case_2_reproduction/README.md) |
 | [CPU metric verification](cpu_metric_verification/) | [CPU preparation, capture, verification, and analysis](../results/cpu_metric_verification/README.md) |
 | [CPU evidence comparison](cpu_evidence_ablation/README.md) | [Recorded Case 2 and 5 comparisons](../results/cpu_evidence_ablation/README.md) |
+| [Label extraction retest](label_extraction_retest/README.md) | [Prompt replays and full diagnoses for Cases 2 and 5](../results/label_extraction_retest/README.md) |
 | [Knowledge index](knowledge_index/) | [Earlier Ada and restored upstream builds](../results/knowledge_index/README.md) |
 | [Five-case baseline](five_case_baseline/README.txt) and [action retry retest](five_case_baseline/action_retry_retest/README.txt) | [Five-case batches](../results/five_case_baseline/) |
 | [Offline audit](offline_audit/) | [November 26 audit and verification](../results/offline-audit-20261126/) |
