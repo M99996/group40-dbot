@@ -1,0 +1,30 @@
+{
+  "32_128.7z": {
+    "url": "https://raw.githubusercontent.com/hjhhsy120/DBPA_dataset/53c2d93daea8d8a80c8924470a1b8364f0844849/32_128.7z",
+    "bytes": 11888252,
+    "sha256": "67aa641585dde97c17ea2a4b874e5bc860e338f8bcfd915b3eb1dba9619fd9c0",
+    "pinned_hash_type": "sha256",
+    "pinned_hash": "67aa641585dde97c17ea2a4b874e5bc860e338f8bcfd915b3eb1dba9619fd9c0"
+  },
+  "head.txt": {
+    "url": "https://raw.githubusercontent.com/hjhhsy120/DBPA/f7e164231d6be4e00eac322d1f2917907d046599/evaluation/head.txt",
+    "bytes": 2177,
+    "sha256": "0c5a6881135786c1f82abf5d27bce66c3f2bfd8953dec3150f472b6ad7c22347",
+    "pinned_hash_type": "git_blob_sha1",
+    "pinned_hash": "7e3670bb44ba90eb8bace80f72deb0939034524e"
+  },
+  "labels.txt": {
+    "url": "https://raw.githubusercontent.com/hjhhsy120/DBPA/f7e164231d6be4e00eac322d1f2917907d046599/evaluation/labels.txt",
+    "bytes": 187,
+    "sha256": "f391c4864837184e4b3667124a9b5ebbee2c13623367be337480bed7dbe65198",
+    "pinned_hash_type": "git_blob_sha1",
+    "pinned_hash": "396ee32ccebcba6db46f6c6c75eb266a7c6a0319"
+  },
+  "upstream-dataset-readme.md": {
+    "url": "https://raw.githubusercontent.com/hjhhsy120/DBPA_dataset/53c2d93daea8d8a80c8924470a1b8364f0844849/README.md",
+    "bytes": 1427,
+    "sha256": "e9e3428e23eed6c858f616463347282c5728b53c4dfaf2c1855d4d013deb4800",
+    "pinned_hash_type": "git_blob_sha1",
+    "pinned_hash": "1eb4ebc3ebc10eefae169d59ecddbd01b29b127d"
+  }
+}

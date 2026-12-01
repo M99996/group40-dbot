@@ -1,0 +1,7 @@
+{
+  "status": "capture_pilot",
+  "included_in_final_evaluation": false,
+  "reason": "One update window showed large and declining WAL volumes after fixture creation. The final capture controls full-page writes explicitly so the comparison isolates workload WAL more consistently.",
+  "final_batch": "../final-02",
+  "model_requests": 0
+}

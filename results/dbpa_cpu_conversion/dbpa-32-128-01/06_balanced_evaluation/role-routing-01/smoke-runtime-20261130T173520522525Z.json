@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-11-30T17:35:21.989211+00:00",
+  "python": "3.10.16",
+  "platform": "Linux-6.6.87.2-microsoft-standard-WSL2-x86_64-with-glibc2.36",
+  "api_key_present": true,
+  "configured_model": "gpt-6-luna",
+  "reasoning_effort": "none",
+  "packages": {
+    "torch": "2.1.0+cpu",
+    "numpy": "1.24.4",
+    "pydantic": "1.10.13",
+    "langchain": "0.0.344",
+    "openai": "1.55.3",
+    "httpx": "0.27.2",
+    "sentence-transformers": "2.7.0",
+    "transformers": "4.35.2",
+    "chromadb": "0.4.20",
+    "fschat": "0.2.33",
+    "SQLAlchemy": "2.0.19"
+  },
+  "complete_examples": [
+    {
+      "case_id": "testing_cases_1",
+      "sha256": "e735555f717f9fdbc5b20fafa0a053342053a36d7312b19f7f8175240fe6851b",
+      "has_metrics": true,
+      "has_alerts": true
+    },
+    {
+      "case_id": "testing_cases_2",
+      "sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
+      "has_metrics": true,
+      "has_alerts": true
+    },
+    {
+      "case_id": "testing_cases_3",
+      "sha256": "93826363849824a9a354564be8c3282b36dad22e495d00f2c5539f66dbe877f8",
+      "has_metrics": true,
+      "has_alerts": true
+    },
+    {
+      "case_id": "testing_cases_4",
+      "sha256": "895ebe123c6943d7dea0b38d03178e2e30ccd058a1e5ca6d23946109386d2045",
+      "has_metrics": true,
+      "has_alerts": true
+    },
+    {
+      "case_id": "testing_cases_5",
+      "sha256": "df7baf0169a4563b887f9877974c8ed09c1ee50c3d3b25b7b62fc1f0a4f83726",
+      "has_metrics": true,
+      "has_alerts": true
+    }
+  ],
+  "public_anomaly_count": 539,
+  "public_anomalies_with_metrics": 0,
+  "embedding_model": "text-embedding-ada-002"
+}

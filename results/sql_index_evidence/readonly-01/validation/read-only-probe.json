@@ -1,0 +1,52 @@
+{
+  "postgresql_version": "12.5 (Debian 12.5-1.pgdg100+1)",
+  "context": {
+    "database": "dbot",
+    "schema": "pg_catalog",
+    "observed_at": "2026-11-30T19:21:11.601087+00:00",
+    "plan_kind": "estimated",
+    "transaction_read_only": true
+  },
+  "read_only_index_inventory_unchanged": true,
+  "existing_indexes_in_schema": 117,
+  "existing_index_inventory_sha256": "042a9233a2ff5054320055074717901ee83689bbeeb90c502b64aef1cad94fc6",
+  "execution_plans": [
+    {
+      "sql": "SELECT relname FROM pg_catalog.pg_class WHERE oid = 1259",
+      "plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Scan Direction": "Forward",
+        "Index Name": "pg_class_oid_index",
+        "Relation Name": "pg_class",
+        "Alias": "pg_class",
+        "Startup Cost": 0.27,
+        "Total Cost": 8.29,
+        "Plan Rows": 1,
+        "Plan Width": 64,
+        "Index Cond": "(oid = '1259'::oid)"
+      }
+    }
+  ],
+  "existing_indexes": [
+    {
+      "schema": "pg_catalog",
+      "table": "pg_class",
+      "name": "pg_class_oid_index",
+      "definition": "CREATE UNIQUE INDEX pg_class_oid_index ON pg_catalog.pg_class USING btree (oid)"
+    },
+    {
+      "schema": "pg_catalog",
+      "table": "pg_class",
+      "name": "pg_class_relname_nsp_index",
+      "definition": "CREATE UNIQUE INDEX pg_class_relname_nsp_index ON pg_catalog.pg_class USING btree (relname, relnamespace)"
+    },
+    {
+      "schema": "pg_catalog",
+      "table": "pg_class",
+      "name": "pg_class_tblspc_relfilenode_index",
+      "definition": "CREATE INDEX pg_class_tblspc_relfilenode_index ON pg_catalog.pg_class USING btree (reltablespace, relfilenode)"
+    }
+  ],
+  "hypopg_installed": false
+}

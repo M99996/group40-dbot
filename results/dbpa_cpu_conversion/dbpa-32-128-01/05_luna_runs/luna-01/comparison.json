@@ -1,0 +1,346 @@
+{
+  "protocol_sha256": "36445d2f3eba119951719689f60b8188dd2cabc4996e6cbd59c41fc0d3b178de",
+  "runs": [
+    {
+      "case_id": "dbpa-32-128-001793",
+      "reference_dbpa_category": "Heavy_Workload",
+      "run_id": "20261129T164421746540Z",
+      "input_sha256": "0076db3bb4f6329e3f66201ce67eb5b1c7816b4f45517d78bd7f8b57d8271511",
+      "saved_run_status": "results/dbpa_cpu_conversion/dbpa-32-128-01/05_luna_runs/luna-01/cases/dbpa-32-128-001793/attempt-01-status.json",
+      "raw_directory": "results/private/20261129T164421746540Z",
+      "public_report": "cases/dbpa-32-128-001793/diagnosis.md",
+      "raw_api_log_sha256": "3dac9dc8c7ac048fff7fc955e6035ceac574e322f8b40606c65f771a2eccdea4",
+      "role_assignment": {
+        "line": 1,
+        "response": "ConfigurationExpert QueryExpert WorkloadExpert",
+        "messages_sha256": "9bc15fbe267e1ad8669794deb59232042404c6a73c714ae8a3145b9192a0a36a"
+      },
+      "model_task_counts": {
+        "assign_role": 1,
+        "mcts_action": 13,
+        "mcts_reflect": 4,
+        "mcts_vote": 4,
+        "expert_root_cause": 2,
+        "expert_solution": 2,
+        "summary": 2,
+        "review": 2,
+        "refine_root_cause": 1,
+        "label": 1,
+        "refine_solution": 1,
+        "": 2
+      },
+      "tool_dispatch_counts": {
+        "match_diagnose_knowledge": 6,
+        "whether_is_abnormal_metric": 3
+      },
+      "knowledge_dispatches_without_parameters": 6,
+      "retrieval_queries": 0,
+      "retrievals_with_hits": 0,
+      "logged_action_parse_retries": 0,
+      "source_metric_statistics": {
+        "cpu_usage": {
+          "sample_count": 25,
+          "min": 0.862,
+          "max": 2.674,
+          "median": 1.875,
+          "mean": 1.81024
+        },
+        "cpu_system_usage": {
+          "sample_count": 25,
+          "min": 0.188,
+          "max": 0.649,
+          "median": 0.466,
+          "mean": 0.44016
+        },
+        "cpu_idle": {
+          "sample_count": 25,
+          "min": 96.659,
+          "max": 98.506,
+          "median": 97.581,
+          "mean": 97.50176
+        },
+        "cpu_iowait": {
+          "sample_count": 25,
+          "min": 0.065,
+          "max": 0.746,
+          "median": 0.138,
+          "mean": 0.24792
+        },
+        "cpu_steal": {
+          "sample_count": 25,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "node_procs_running": {
+          "sample_count": 25,
+          "min": 0.0,
+          "max": 19.0,
+          "median": 1.0,
+          "mean": 2.36
+        },
+        "node_procs_blocked": {
+          "sample_count": 25,
+          "min": 0.0,
+          "max": 4.0,
+          "median": 0.0,
+          "mean": 0.6
+        },
+        "node_load1": {
+          "sample_count": 25,
+          "min": 0.0,
+          "max": 2.33,
+          "median": 1.64,
+          "mean": 1.472
+        },
+        "node_load5": {
+          "sample_count": 25,
+          "min": 0.0,
+          "max": 0.72,
+          "median": 0.63,
+          "mean": 0.4864
+        },
+        "node_load15": {
+          "sample_count": 25,
+          "min": 0.0,
+          "max": 0.27,
+          "median": 0.22,
+          "mean": 0.1724
+        }
+      },
+      "distinct_metric_observations_in_model_requests": [
+        {
+          "first_request_line": 4,
+          "requested_by": "ConfigurationExpert",
+          "value": {
+            "metric": "memory_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "is_abnormal": null
+          }
+        },
+        {
+          "first_request_line": 9,
+          "requested_by": "ConfigurationExpert",
+          "value": {
+            "metric": "cpu_usage",
+            "status": "normal",
+            "sample_count": 25,
+            "source": "dbpa_dool",
+            "unit": "percent",
+            "source_column": "total_cpu_usage_usr",
+            "scope": "database_host",
+            "time_basis": "seconds_since_first_source_sample",
+            "storage_key": "cpu_usage",
+            "alert_observations": [],
+            "is_abnormal": false,
+            "detector": "upstream_ks",
+            "statistic": 0.0,
+            "minimum": 0.862,
+            "maximum": 2.674,
+            "mean": 1.8102399999999996,
+            "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-16-45-01/cpu_usage.html"
+          }
+        }
+      ],
+      "cpu_observation_matches_source": true,
+      "iowait_metric_visible_as_observation": false,
+      "refined_report_response": {
+        "line": 31,
+        "response": "## Root-Cause Analysis\n\nThe available evidence is insufficient to identify the root cause of the reported anomaly.\n\n- CPU usage was normal across 25 samples, averaging **1.81%** and ranging from **0.862% to 2.674%**. This does not suggest elevated CPU usage during the sampled period, but it does not rule out other causes.\n- The anomaly alert details and exact time range were not provided, so the CPU samples cannot be confirmed as aligned with the incident.\n- No relevant results were returned by the diagnosis knowledge search, and no other metrics, query activity, or system events were provided.\n\n**Conclusion:** The root cause remains undetermined. The available evidence only shows that CPU usage was not elevated during the period represented by the samples."
+      },
+      "label_response": {
+        "line": 32,
+        "response": "None"
+      },
+      "normalized_labels": [],
+      "duplicate_labels": 0,
+      "label_format_valid": true,
+      "diagnosis_model_responses": 35,
+      "diagnosis_tokens": 29822,
+      "elapsed_seconds": 122.527,
+      "non_runtime_reference_metadata_excluded": true,
+      "first_expert_timing_statement": "start_time is ${start_time} and end_time is ${end_time}.",
+      "recorded_relative_window_seconds": [
+        0,
+        120
+      ]
+    },
+    {
+      "case_id": "dbpa-32-128-004659",
+      "reference_dbpa_category": "IO_Bottleneck",
+      "run_id": "20261129T164625610272Z",
+      "input_sha256": "efc56b602385a6f6355730d3ee352ff2dbd2f18a08d1b5fe221337c467fcfeff",
+      "saved_run_status": "results/dbpa_cpu_conversion/dbpa-32-128-01/05_luna_runs/luna-01/cases/dbpa-32-128-004659/attempt-01-status.json",
+      "raw_directory": "results/private/20261129T164625610272Z",
+      "public_report": "cases/dbpa-32-128-004659/diagnosis.md",
+      "raw_api_log_sha256": "15594271498d40ca57b5cbdb59b327f2a8fd3c8a2aa70d98cfc4b55671f8f0f4",
+      "role_assignment": {
+        "line": 1,
+        "response": "ConfigurationExpert QueryExpert WorkloadExpert",
+        "messages_sha256": "9bc15fbe267e1ad8669794deb59232042404c6a73c714ae8a3145b9192a0a36a"
+      },
+      "model_task_counts": {
+        "assign_role": 1,
+        "mcts_action": 16,
+        "mcts_reflect": 4,
+        "mcts_vote": 4,
+        "expert_root_cause": 2,
+        "expert_solution": 2,
+        "summary": 2,
+        "review": 2,
+        "refine_root_cause": 1,
+        "label": 1,
+        "refine_solution": 1,
+        "": 2
+      },
+      "tool_dispatch_counts": {
+        "whether_is_abnormal_metric": 5,
+        "match_diagnose_knowledge": 6,
+        "optimize_index_selection": 2
+      },
+      "knowledge_dispatches_without_parameters": 6,
+      "retrieval_queries": 0,
+      "retrievals_with_hits": 0,
+      "logged_action_parse_retries": 0,
+      "source_metric_statistics": {
+        "cpu_usage": {
+          "sample_count": 24,
+          "min": 2.813,
+          "max": 45.104,
+          "median": 43.0405,
+          "mean": 41.158
+        },
+        "cpu_system_usage": {
+          "sample_count": 24,
+          "min": 0.264,
+          "max": 7.132,
+          "median": 5.1335,
+          "mean": 5.191583333333333
+        },
+        "cpu_idle": {
+          "sample_count": 24,
+          "min": 49.755,
+          "max": 96.82,
+          "median": 51.0955,
+          "mean": 52.94525
+        },
+        "cpu_iowait": {
+          "sample_count": 24,
+          "min": 0.05,
+          "max": 1.66,
+          "median": 0.6375,
+          "mean": 0.7052916666666667
+        },
+        "cpu_steal": {
+          "sample_count": 24,
+          "min": 0.0,
+          "max": 0.0,
+          "median": 0.0,
+          "mean": 0.0
+        },
+        "node_procs_running": {
+          "sample_count": 24,
+          "min": 33.0,
+          "max": 74.0,
+          "median": 50.0,
+          "mean": 51.208333333333336
+        },
+        "node_procs_blocked": {
+          "sample_count": 24,
+          "min": 0.0,
+          "max": 4.0,
+          "median": 0.5,
+          "mean": 1.0416666666666667
+        },
+        "node_load1": {
+          "sample_count": 24,
+          "min": 43.78,
+          "max": 51.11,
+          "median": 48.13,
+          "mean": 47.943333333333335
+        },
+        "node_load5": {
+          "sample_count": 24,
+          "min": 45.16,
+          "max": 47.33,
+          "median": 46.28,
+          "mean": 46.23083333333334
+        },
+        "node_load15": {
+          "sample_count": 24,
+          "min": 43.3,
+          "max": 44.3,
+          "median": 43.805,
+          "mean": 43.77875
+        }
+      },
+      "distinct_metric_observations_in_model_requests": [
+        {
+          "first_request_line": 3,
+          "requested_by": "ConfigurationExpert",
+          "value": {
+            "metric": "cpu_usage",
+            "status": "normal",
+            "sample_count": 24,
+            "source": "dbpa_dool",
+            "unit": "percent",
+            "source_column": "total_cpu_usage_usr",
+            "scope": "database_host",
+            "time_basis": "seconds_since_first_source_sample",
+            "storage_key": "cpu_usage",
+            "alert_observations": [],
+            "is_abnormal": false,
+            "detector": "upstream_ks",
+            "statistic": 0.0,
+            "minimum": 2.813,
+            "maximum": 45.104,
+            "mean": 41.158,
+            "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-16-47-02/cpu_usage.html"
+          }
+        },
+        {
+          "first_request_line": 19,
+          "requested_by": "QueryExpert",
+          "value": {
+            "metric": "memory_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "is_abnormal": null
+          }
+        }
+      ],
+      "cpu_observation_matches_source": true,
+      "iowait_metric_visible_as_observation": false,
+      "refined_report_response": {
+        "line": 34,
+        "response": "## Root-Cause Analysis\n\nThe root cause cannot be determined from the available evidence. The case lacks a specific anomaly alert, time range, and diagnostic findings sufficient to identify a database issue.\n\nThe available observations are limited: CPU usage was reported as normal, while `memory_usage` data is missing (zero samples and unknown units). Normal CPU usage does not identify the cause, and missing memory data cannot establish whether memory usage was abnormal or related to the anomaly. No supporting evidence was provided for query behavior, locks, waits, storage, connections, or other database metrics.\n\n**Conclusion:** No specific root cause is supported by the available information."
+      },
+      "label_response": {
+        "line": 35,
+        "response": "None"
+      },
+      "normalized_labels": [],
+      "duplicate_labels": 0,
+      "label_format_valid": true,
+      "diagnosis_model_responses": 38,
+      "diagnosis_tokens": 35306,
+      "elapsed_seconds": 115.47,
+      "non_runtime_reference_metadata_excluded": true,
+      "first_expert_timing_statement": "start_time is ${start_time} and end_time is ${end_time}.",
+      "recorded_relative_window_seconds": [
+        0,
+        115
+      ]
+    }
+  ],
+  "label_evaluation": "Qualitative review of report grounding. The DBPA source categories and D-Bot labels differ.",
+  "identical_role_assignment_requests": true
+}

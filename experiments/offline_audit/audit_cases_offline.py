@@ -41,7 +41,8 @@ def native_function(relative, name, namespace, *, owner=None):
     if owner is not None:
         definitions = next(item.body for item in definitions
                            if isinstance(item, ast.ClassDef) and item.name == owner)
-    node = next(item for item in definitions if isinstance(item, ast.FunctionDef) and item.name == name)
+    node = next(item for item in definitions
+                if isinstance(item, (ast.FunctionDef, ast.AsyncFunctionDef)) and item.name == name)
     module = ast.Module(body=[node], type_ignores=[])
     exec(compile(module, str(path), "exec"), namespace)
     return namespace[name]

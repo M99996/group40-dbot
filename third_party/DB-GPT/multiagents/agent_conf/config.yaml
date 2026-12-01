@@ -5,24 +5,21 @@ llm_type: GPT4-0613
 prompts:
   role_assigner_prompt: &role_assigner_prompt |-
     # Role Description
-    You are the leader of a group of diagnosis experts. Currently, the database in your company may meet problems. The anomaly alert is:
+    You are the leader of a group of diagnosis experts. Currently, the database in your company may meet problems.
+
+    ## Recorded alerts
     ${alert_info}
     
-    Now you need to select experts with diverse identity to correctly analyze the root causes of the given alert. The names of available experts are:
+    Now select experts with diverse identities to analyze the root causes of this case. The names of available experts are:
     ${task_description}
     
-    Which experts will you recruit to generate an accurate solution? Note you can only select one to three experts!!!
-    
     # Response Format Guidance
-    You should respond with a list of expert names (one expert name can only occur for one time). For example:
-    1. CpuExpert
-    2. QueryExpert
-    ...
-    
-    Only respond with the names of selected experts (separated by spaces). Do not include your reason.
+    Respond with the selected expert names separated by spaces. Include each name only once.
 
   chief_dba_format_prompt: &chief_dba_format_prompt |-
-    You are in a company whose databases meet an anomaly. The anomaly's start_time is ${start_time} and end_time is ${end_time}. It depends on you to collaborate with other agents to diagnose the root causes. The anomaly alert is:
+    You are in a company whose databases meet an anomaly. The anomaly's start_time is ${start_time} and end_time is ${end_time}. It depends on you to collaborate with other agents to diagnose the root causes.
+
+    ## Recorded alerts
     ${alert_info}
     
     # Rules and Format Instructions for Response
@@ -69,7 +66,9 @@ prompts:
   # Action: Listen
   # Action Input: "None"
   expert_agent_format_prompt: &expert_agent_format_prompt |-
-    You are in a company whose databases meet an anomaly. The anomaly's start_time is ${start_time} and end_time is ${end_time}. The anomaly alert is:
+    You are in a company whose databases meet an anomaly. The anomaly's start_time is ${start_time} and end_time is ${end_time}.
+
+    ## Recorded alerts
     ${alert_info}
 
     # Rules and Format Instructions for Response
@@ -181,7 +180,7 @@ agents:
     agent_type: role_assigner
     name: role assigner
     role_description: |-
-      You are a role assigner. Your task is to select experts with diverse identity to correctly analyze the root causes of the given alerts.
+      You are a role assigner. Your task is to select experts with diverse identities to analyze the root causes of the diagnostic case.
     prompt_template: *role_assigner_prompt
     memory:
       memory_type: chat_history

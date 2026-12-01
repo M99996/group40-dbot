@@ -1,11 +1,67 @@
 from configs import DIAGNOSTIC_RESULTS_PATH
 from multiagents.tools.metric_monitor.anomaly_detection import detect_anomalies
+from prometheus_service_docker.metric_data import CPU_MODE_METRICS, flatten_metric_values, record_metric_observations
 from prometheus_service_docker.prometheus_abnormal_metric import prometheus_metrics
 from multiagents.tools.metrics import *
 from multiagents.utils.markdown_format import generate_prometheus_chart_content
 from server.knowledge_base.kb_doc_api import search_docs, fetch_expert_kb_names
 from multiagents.initialization import LANGUAGE
 import copy
+import json
+
+
+def _recorded_metric_summaries(metrics):
+    summaries = {}
+    for metric in metrics:
+        observation = lookup_recorded_metric(anomaly, metric)
+        if observation["status"] != "available":
+            continue
+        name = observation["storage_key"].split("{", 1)[0]
+        if name in summaries:
+            continue
+        values = observation["values"]
+        summaries[name] = {
+            "metric": name,
+            "status": observation["status"],
+            "sample_count": observation["sample_count"],
+            "minimum": min(values),
+            "maximum": max(values),
+            "mean": round(sum(values) / len(values), 4),
+            "unit": observation["unit"],
+            "source": observation["source"],
+            **{key: observation[key] for key in ("source_column", "time_basis") if key in observation},
+        }
+    return summaries
+
+
+def role_assignment_metric_summaries():
+    metric_names = dict.fromkeys([*anomaly.get("metric_series", {}), *flatten_metric_values(anomaly)])
+    fields = ("metric", "unit", "sample_count", "minimum", "maximum", "mean")
+    return [{key: summary[key] for key in fields}
+            for summary in _recorded_metric_summaries(metric_names).values()]
+
+
+def _match_metric_knowledge(metric_names, kb_name, recorded=False):
+    matched_docs = search_docs(str(metric_names), knowledge_base_name=kb_name, top_k=2, score_threshold=0.4)
+
+    docs_str = ""
+    knowledge_list = []
+    if matched_docs != []:
+        matched_docs_str = ""
+        for i, matched_doc in enumerate(matched_docs):
+            if 'desc' in matched_doc.metadata:
+                matched_docs_str = matched_docs_str + f"{i+1}. {matched_doc.metadata['desc']} \n"
+                knowledge = copy.deepcopy(matched_doc.metadata)
+                knowledge['kb_name'] = kb_name
+                knowledge['type'] = 'metric'
+                knowledge_list.append(knowledge)
+        if LANGUAGE == "zh":
+            heading = "上述实测指标的相关诊断知识为：" if recorded else "匹配到的与上述异常指标相关的知识为："
+        else:
+            heading = ("General diagnostic knowledge for the recorded metrics:"
+                       if recorded else "The matched knowledge for analyzing above abnormal metrics is:")
+        docs_str = f"{heading}\n{matched_docs_str}\n\n"
+    return docs_str, knowledge_list
 
 
 def metric_analysis_results(agent_name, kb_name, alert_metric, diag_id, enable_prometheus, start_time, end_time):
@@ -19,15 +75,28 @@ def metric_analysis_results(agent_name, kb_name, alert_metric, diag_id, enable_p
     else:
         metric_prefix = "cpu"
 
-    # alert metric names
-    alert_metric_list = []
-    alert_metric_list.append(alert_metric)
-
     # system metric names
     metrics_list = list(prometheus_metrics[f"{metric_prefix}_metrics"])
     if metric_prefix == "cpu":
         # Required utilization series are stored separately from selected exceptions.
         metrics_list.append("cpu_usage")
+
+    if not alert_metric:
+        recorded = _recorded_metric_summaries(dict.fromkeys([*metrics_list, *CPU_MODE_METRICS]))
+        if not recorded:
+            recorded = _recorded_metric_summaries(
+                dict.fromkeys(metric for name, queries in prometheus_metrics.items()
+                              if name.endswith("_metrics") for metric in queries))
+        if not recorded:
+            message = "没有可用的实测指标。" if LANGUAGE == "zh" else "No usable recorded metrics were available."
+            return message + "\n\n", [], []
+        heading = "实测指标摘要" if LANGUAGE == "zh" else "Recorded metric summaries"
+        evidence = f"{heading}: {json.dumps(list(recorded.values()), ensure_ascii=False)}\n\n"
+        docs, knowledge = _match_metric_knowledge(list(recorded), kb_name, recorded=True)
+        record_metric_observations(recorded.values())
+        return evidence + docs, [], knowledge
+
+    alert_metric_list = [alert_metric]
 
     # if enable_prometheus == True:
     #     detailed_alert_metric = obtain_values_of_metrics(-1,
@@ -110,25 +179,10 @@ def metric_analysis_results(agent_name, kb_name, alert_metric, diag_id, enable_p
         metric_str = metric_str + "\n"
 
     docs_query = [metric_name for metric_name in top5_abnormal_metrics]
+    docs_str, knowledge_list = _match_metric_knowledge(docs_query, kb_name)
 
-    matched_docs = search_docs(str(docs_query), knowledge_base_name=kb_name, top_k=2, score_threshold=0.4)
-
-    docs_str = ""
-    knowledge_list = []
-    if matched_docs != []:
-        matched_docs_str = ""
-        for i, matched_doc in enumerate(matched_docs):
-            if 'desc' in matched_doc.metadata:
-                matched_docs_str = matched_docs_str + f"{i+1}. {matched_doc.metadata['desc']} \n"
-                knowledge = copy.deepcopy(matched_doc.metadata)
-                knowledge['kb_name'] = kb_name
-                knowledge['type'] = 'metric'
-                knowledge_list.append(knowledge)
-        if LANGUAGE == "zh":
-            docs_str = f"匹配到的与上述异常指标相关的知识为：\n{matched_docs_str}\n\n"
-        else:
-            docs_str = f"The matched knowledge for analyzing above abnormal metrics is:\n{matched_docs_str}\n\n"
-
+    reported_metrics = _recorded_metric_summaries([*detailed_alert_metric, *top5_abnormal_metrics])
+    record_metric_observations(reported_metrics.values())
     return alert_metric_str + metric_str + docs_str, abnormal_metric_detailed_values, knowledge_list
 
     # if metric_prefix == "cpu":
@@ -179,7 +233,7 @@ def workload_analysis_results(agent_name, kb_name, diag_id):
     # docs = cache_kb.search_docs(top5_abnormal_metrics, top_k=5)
 
     knowledge_list = []
-    if workload_state != "":
+    if workload_state:
         if LANGUAGE == "zh":
             workload_str = f"工作负载是：\n{workload_state}\n\n"
         else:
@@ -203,7 +257,8 @@ def workload_analysis_results(agent_name, kb_name, diag_id):
 
             workload_str = workload_str + docs_str
     else:
-        workload_str = ""
+        workload_str = ("案例没有记录 SQL 工作负载。" if LANGUAGE == "zh"
+                        else "No SQL workload was recorded for this case.") + "\n\n"
 
     return workload_str, knowledge_list
 
@@ -246,9 +301,8 @@ def slow_query_analysis_results(agent_name, kb_name, diag_id):
                 docs_str = f"The matched knowledge for analyzing above slow queries is:\n{matched_docs_str}\n\n"
 
             slow_queries_str = slow_queries_str + docs_str
-        else:
-            slow_queries_str = ""
     else:
-        slow_queries_str = ""
+        slow_queries_str = ("案例没有记录慢 SQL。" if LANGUAGE == "zh"
+                            else "No slow SQL was recorded for this case.") + "\n\n"
 
     return slow_queries_str, knowledge_list

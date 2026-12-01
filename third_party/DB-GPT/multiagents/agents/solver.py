@@ -15,8 +15,10 @@ from multiagents.tools.api_retrieval import APICaller
 from multiagents.reasoning_algorithms import UCT_vote_function, node_to_chain
 from multiagents.reasoning_algorithms import base_env
 from multiagents.tools.retriever import api_matcher
+from prometheus_service_docker.metric_data import capture_metric_observations
 from multiagents.utils.interact import add_display_message, finish_expert_diagnosis
 from multiagents.llms.sentence_embedding import sentence_embedding
+from multiagents.prompt_templates.alert_context import NO_RECORDED_ALERTS, add_no_alert_notice
 from multiagents.prompt_templates.roundtable_prompts import ROUND_TABLE_PROMPT, ROUND_TABLE_PROMPT_zh
 
 def cosine_similarity(v1, v2):
@@ -107,6 +109,7 @@ class SolverAgent(BaseAgent):
     end_time: str = ""
     alert_str: str = ""
     alert_dict: List[dict] = []
+    metric_observations: List[dict] = Field(default_factory=list)
     messages: List[dict] = []
 
     async def step(
@@ -168,8 +171,11 @@ class SolverAgent(BaseAgent):
 
         print(f"\n[{self.name}] 开始诊断!")
 
-        result_node, top_abnormal_metric_values = chain.start(
-            simulation_count=2, epsilon_new_node=0.3, choice_count=1, vote_candidates=2, vote_count=1, single_chain_max_step=24)
+        self.metric_observations = []
+        with capture_metric_observations() as observations:
+            result_node, top_abnormal_metric_values = chain.start(
+                simulation_count=2, epsilon_new_node=0.3, choice_count=1, vote_candidates=2, vote_count=1, single_chain_max_step=24)
+        self.metric_observations = observations
         
         self.knowledge_list = []
         cur_node = result_node
@@ -185,6 +191,7 @@ class SolverAgent(BaseAgent):
             prompt = "基于上述内容，详细分析诊断的根因。请注意，分析应仅针对根因，不要提及任何解决方案。以markdown格式返回。"
         else:
             prompt = "Analyze the diagnosed root causes based on above discussions in details. Note the analysis should be only about root causes in markdown format!!! And do not mention anything about the solutions!!!"
+        prompt = add_no_alert_notice(prompt, self.alert_dict)
         diag_message = self.llm._construct_messages(prompt)
         diag_messages = [result_node.messages[-1]] + diag_message
         if self.language == 'zh':
@@ -204,6 +211,7 @@ class SolverAgent(BaseAgent):
             prompt = "基于上述内容，详细给出解决方案。请注意，只给出解决方案，不要提及任何根因。以markdown格式返回。如果上述消息无解决方案，请回答\"无可靠解决方案\"。"
         else:
             prompt = "Give the solutions only based on above messages in details. Note do not mention anything about **root causes**!!! The solutions (not root causes) should be in markdown format. If there are no solutions in above messages, please answer 'No solution available'"
+        prompt = add_no_alert_notice(prompt, self.alert_dict)
         solution_message = self.llm._construct_messages(prompt)
         solution_messages = [result_node.messages[-1]] + solution_message
         if self.language == 'zh':
@@ -269,6 +277,7 @@ class SolverAgent(BaseAgent):
         else:
             prompt = ROUND_TABLE_PROMPT
 
+        prompt = add_no_alert_notice(prompt, self.alert_dict)
         prompt_message = {
             "role": "user",
             "content": prompt,
@@ -296,6 +305,7 @@ class SolverAgent(BaseAgent):
         - ${env_description}: the description of the environment
         - ${role_description}: the description of the role of the agent
         - ${chat_history}: the chat history of the agent
+        - ${start_time} and ${end_time}: the recorded case window bounds
         - ${tools}: the list of tools and their usage
         - ${tool_names}: the list of tool names
         - ${tool_observations}: the observation of the tool in this turn
@@ -340,14 +350,18 @@ class SolverAgent(BaseAgent):
         self.role_description = Template(self.role_description).safe_substitute(
             {
                 "agent_name": self.name,
+                "start_time": self.start_time,
+                "end_time": self.end_time,
                 "tools": tools,
                 "tool_names": tool_names,
             }
         )
 
         input_arguments = {
-            "alert_info": self.alert_str,
+            "alert_info": self.alert_str if self.alert_dict else NO_RECORDED_ALERTS,
             "agent_name": self.name,
+            "start_time": self.start_time,
+            "end_time": self.end_time,
             "env_description": env_description,
             "role_description": self.role_description,
             "chat_history": self.memory.to_string(add_sender_prefix=True),

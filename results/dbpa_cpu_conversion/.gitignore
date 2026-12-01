@@ -1,0 +1,7 @@
+*/01_source/32_128.7z
+*/01_source/head.txt
+*/01_source/labels.txt
+*/01_source/upstream-dataset-readme.md
+*/01_source/*.part
+*/03_converted/inputs/*.jsonl.gz
+*/03_converted/reference_index.jsonl.gz

@@ -1,10 +1,12 @@
 from __future__ import annotations
+import json
 import time
 from pydantic import Field
 from typing import List
 from multiagents.message import SolverMessage, Message
 from multiagents.agents import agent_registry
 from multiagents.agents.base import BaseAgent
+from multiagents.prompt_templates.alert_context import add_no_alert_notice
 from multiagents.prompt_templates.report_prompts import (
     ANOMALY_DESC_PROMPT, ANOMALY_TITLE_PROMPT,
     ANOMALY_DESC_PROMPT_zh, ANOMALY_TITLE_PROMPT_zh
@@ -82,12 +84,36 @@ class ReporterAgent(BaseAgent):
         self.report["alerts"] = alert_names
         self.record["alerts"] = alert_names
 
-    def update_diagnosis(self):
+    def update_diagnosis(self, metric_observations=(), database_evidence=""):
+        evidence = json.dumps(metric_observations, ensure_ascii=False)
         if self.language == 'zh':
-            prompt = f'''你正在撰写故障诊断报告，现在需要给出最终的根因分析。请参考上述审查建议，并参考下列根因分析：\n{self.report["root cause"]} \n请注意：\n1. 输出必须是markdown格式，但不要说类似"这是markdown格式"等多余的内容。\n2. 只给出根因分析，不要提任何和解决方案有关的内容。\n'''
-        else:
-            prompt = "You are writing a report. Please give the refined root cause analysis based on the above review advice. The root cause analysis is as follows:\n" + self.report["root cause"] + "\n ===== \n Note 1. the output should be in markdown format.\n2. do not any additional content like 'Sure' and 'I will refine the anomaly diagnosis description based on the above advice. 3. Do not add anything about solutions!!!'\n"
+            prompt = f"""结合专家分析、审查意见和以下工具观测，用 Markdown 撰写最终根因分析。
+1. 逐一审视工具返回的所有关键指标。报告必须明确讨论每项极端值或显著变化，例如负载均值过高、运行中或阻塞的进程数突增。引用实测值并解释其潜在影响，即使当前无法确认根因。
+2. 使用已有的单位、基线和资源容量解释指标，并说明缺失的背景。区分观测、假设和已确认的原因。专家摘要与工具观测不一致时，以工具观测为准。只将缺失状态归于该结果明确指明的指标。
+3. 在分析 SQL 或索引根因时使用案例记录的执行计划和索引清单，并说明缺失的证据。估算计划仅反映采样时的计划器估算。
+4. 仅输出分析，不附带解决方案。
 
+## 指标工具观测
+{evidence}
+
+{database_evidence}
+## 专家分析
+{self.report["root cause"]}"""
+        else:
+            prompt = f"""Write the final root-cause analysis in Markdown using the expert findings, review comments, and tool observations.
+1. Review every key metric returned by the tools. Explicitly discuss every extreme value or sharp change, such as a high load average or a spike in running or blocked processes. Cite the observed values and explain their potential impact even when the root cause remains uncertain.
+2. Interpret metrics using the available units, baseline, and capacity, and state any gaps in that context. Keep observations, hypotheses, and confirmed causes distinct. When an expert summary conflicts with a tool observation, use the tool observation. Attribute missing data only to the metric named in that result.
+3. Use the recorded plans and index inventory when attributing a SQL or index cause. Report relevant missing evidence. Interpret estimated plans as planner estimates for their recorded context.
+4. Return only the analysis, without solutions.
+
+## Metric tool observations
+{evidence}
+
+{database_evidence}
+## Expert findings
+{self.report["root cause"]}"""
+
+        prompt = add_no_alert_notice(prompt, self.alert_dict)
         prompt_message = {"role": "user", "content": prompt, "time": time.strftime("%H:%M:%S", time.localtime())}
 
         # self.messages.append(prompt_message)
@@ -163,6 +189,7 @@ class ReporterAgent(BaseAgent):
         else:
             prompt = "You are writing a report. Please optimize the following solutions based on the above review advice. The solutions are:\n" + self.report["solutions"] + "\n ===== \n Note 1. the output should be in markdown format.\n2. do not any additional content like 'Sure' and 'I will refine the solutions based on the above advice'. 3. Do not add anything about root causes!!!\n"
 
+        prompt = add_no_alert_notice(prompt, self.alert_dict)
         prompt_message = {"role": "user", "content": prompt, "time": time.strftime("%H:%M:%S", time.localtime())}
 
         # self.messages.append(prompt_message)

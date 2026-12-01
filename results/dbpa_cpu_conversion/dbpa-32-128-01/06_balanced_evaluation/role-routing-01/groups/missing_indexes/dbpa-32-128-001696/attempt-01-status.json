@@ -1,0 +1,62 @@
+{
+  "run_id": "20261130T175745305005Z",
+  "status": "completed",
+  "live_diagnosis_complete": true,
+  "model": "gpt-6-luna",
+  "reasoning_effort": "none",
+  "embedding_model": "text-embedding-ada-002",
+  "mode": "recorded_case_replay",
+  "check_only": false,
+  "case_id": "dbpa-32-128-001696",
+  "source_sha256": "f4363e42a589b88f3b9eedd0937d8959d0fa78400de7e725888e9933b3f07f30",
+  "input_sha256": "f4363e42a589b88f3b9eedd0937d8959d0fa78400de7e725888e9933b3f07f30",
+  "input_mode": "evidence_only_v1",
+  "removed_fields": [],
+  "api_probe": {
+    "ok": true,
+    "model": "gpt-6-luna",
+    "usage": {
+      "completion_tokens": 4,
+      "prompt_tokens": 9,
+      "total_tokens": 13,
+      "completion_tokens_details": {
+        "accepted_prediction_tokens": 0,
+        "audio_tokens": 0,
+        "reasoning_tokens": 0,
+        "rejected_prediction_tokens": 0
+      },
+      "prompt_tokens_details": {
+        "audio_tokens": 0,
+        "cached_tokens": 0,
+        "cache_write_tokens": 0
+      }
+    }
+  },
+  "api_calls": 73,
+  "total_tokens": 362109,
+  "retrieval_hit_counts": [
+    2,
+    2,
+    2,
+    2,
+    2,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    2,
+    2,
+    2,
+    2
+  ],
+  "embedding_api_calls": 19,
+  "embedding_api_tokens": 2489,
+  "elapsed_seconds": 291.52,
+  "artifacts_directory": "results/private/20261130T175745305005Z"
+}

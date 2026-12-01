@@ -15,6 +15,7 @@ services:
       DBOT_MODEL: ${DBOT_MODEL:-gpt-6-luna}
       DBOT_REASONING_EFFORT: ${DBOT_REASONING_EFFORT:-none}
       DBOT_EMBEDDING_MODEL: ${DBOT_EMBEDDING_MODEL:-text-embedding-ada-002}
+      DBOT_USE_RUN_PROFILE: ${DBOT_USE_RUN_PROFILE:-}
       POSTGRES_HOST: postgres
       POSTGRES_PORT: "5432"
       POSTGRES_USER: dbot

@@ -1,0 +1,251 @@
+{
+  "protocol_sha256": "b3c7867d014c1f6cdb3837fd88a0530d55471c740942e5ff4627d94eaeedef0d",
+  "cases": [
+    {
+      "case_id": "lookup-01",
+      "input_sha256": "838dbe02a2901b14c6aca4a6e4c70b6aaa6319fedf2b4b9cfa83a17e5e9678ea",
+      "raw_directory": "results/private/20261130T194945791380Z",
+      "report": "results/sql_index_evidence/controlled-luna-01/lookup-01/diagnosis.md",
+      "model": "gpt-6-luna",
+      "api_calls": 51,
+      "elapsed_seconds": 273.353,
+      "role_reply": "QueryExpert WorkloadExpert IndexExpert",
+      "role_response_line": 1,
+      "assigned_experts": [
+        "QueryExpert",
+        "WorkloadExpert",
+        "IndexExpert"
+      ],
+      "expert_evidence_first_lines": {
+        "QueryExpert": 4,
+        "WorkloadExpert": 17,
+        "IndexExpert": 31
+      },
+      "first_workload_evidence_line": 4,
+      "final_report_request_line": 47,
+      "label_response_line": 48,
+      "labels": "[\"missing indexes\"]",
+      "expert_findings": {
+        "QueryExpert": {
+          "line": 13,
+          "text": "## Root-cause analysis\n\nThe query is slow because the observed execution plan scans the `aa` table sequentially to find the row matching `id = 213757`. It examines 240,000 rows and discards 239,999 of them, taking approximately 10.38 ms.\n\nThe supplied control plans show the same lookup using an index scan on the B-tree index `i_id`, with execution times of approximately 0.02 ms. This comparison indicates that the observed plan’s full-table scan is the primary cause of the query’s higher execution time.\n\nThe available evidence does not include usable CPU metrics, so it does not establish whether CPU utilization contributed to the observed latency."
+        },
+        "WorkloadExpert": {
+          "line": 27,
+          "text": "## Root-cause analysis\n\nThe primary root cause is the absence of an index on `r1.aa.id` during the recorded case window. The query `SELECT * FROM aa WHERE id = 213757` filters on `id`, but the observed execution plan used a sequential scan and filtered 239,999 rows. This indicates that the database had to examine the table’s rows rather than locate the matching row through an index, accounting for the higher execution time of approximately 10.38 ms.\n\nThe control windows show a materially different execution path for the same query: a B-tree index on `id` was present, and the query used an index scan, with execution time of approximately 0.02 ms. This comparison supports the missing index as the key difference associated with the slower case-window execution.\n\nThe available evidence does not establish a CPU-related root cause. CPU metric data is missing, and the cumulative `pg_stat_database_tup_returned` summary does not by itself demonstrate abnormal CPU usage."
+        },
+        "IndexExpert": {
+          "line": 39,
+          "text": "## Root-cause analysis\n\nThe diagnosed root cause is an **unindexed equality filter on `r1.aa.id`**. The query\n\n```sql\nSELECT * FROM aa WHERE id = 213757;\n```\n\nfilters on `id`, but the observed execution plan uses a **sequential scan**. It examines approximately 239,999 rows to find the matching row, making the query’s median latency about **11.01 ms** during the recorded case window.\n\nThe control cases show the contrasting behavior: the same query uses an **index scan** on `aa(id)` and has a median latency of approximately **0.17–0.18 ms**. This comparison supports the missing index access path as the cause of the observed slowdown.\n\nCPU time-series data is unavailable, so CPU behavior cannot be assessed as a contributing cause. No alerts were recorded for this case."
+        }
+      },
+      "refined_root_cause": "## Root-cause analysis\n\n### Confirmed query-performance cause\n\nDuring the recorded window, `SELECT * FROM aa WHERE id = 213757` in schema `r1` used a sequential scan. The actual plan returned one row after filtering out **239,999** rows, with an execution time of **10.381 ms** and **4,616 shared-buffer hits**. The matched workload measurements report a median client latency of **11.009 ms** and p95 of **11.898 ms** across 120 calls.\n\nBoth control plans used an index scan on `i_id`: their execution times were **0.020 ms** before and **0.024 ms** after, with median client latencies of **0.171 ms** and **0.182 ms**, respectively. This contrast supports the lack of an index access path on `r1.aa.id` as the cause of the observed query slowdown. The index inventory is empty, consistent with that finding. The plans record `i_id` in the control schemas, but do not provide its definition; therefore, its exact index definition is not independently verified here.\n\n### Metrics and limits of attribution\n\n- **CPU usage:** No usable time series is available for this metric, so CPU behavior during the case window cannot be assessed or attributed as a cause.\n- **Rows returned:** The tool reports 12 samples for the cumulative `pg_stat_database_tup_returned` counter, ranging from **2,884,001** to **24,004,085 rows**, with a mean of **10,804,050 rows**. These are row counts, not a rate; without timestamps, interval deltas, or a baseline, they do not establish a spike, abnormality, or CPU impact.\n- **Capacity and broader load:** No units, baseline, or capacity context is provided for CPU, and no other load metrics are supplied. Broader system-resource causes therefore remain undetermined.\n\nNo alerts were recorded for this case.",
+      "stages": {
+        "control_before": {
+          "calls": 120,
+          "index_count": 1,
+          "median_client_ms": 0.17101,
+          "p95_client_ms": 0.267951,
+          "mean_wal_bytes_per_statement": 0,
+          "scan": "Index Scan",
+          "index_name": "i_id",
+          "rows_removed_by_filter": null,
+          "probe_execution_ms": 0.02,
+          "probe_sql": "SELECT * FROM aa WHERE id = 213757",
+          "schema": "r0"
+        },
+        "observed": {
+          "calls": 120,
+          "index_count": 0,
+          "median_client_ms": 11.009087,
+          "p95_client_ms": 11.898389,
+          "mean_wal_bytes_per_statement": 0,
+          "scan": "Seq Scan",
+          "index_name": null,
+          "rows_removed_by_filter": 239999,
+          "probe_execution_ms": 10.381,
+          "probe_sql": "SELECT * FROM aa WHERE id = 213757",
+          "schema": "r1"
+        },
+        "control_after": {
+          "calls": 120,
+          "index_count": 1,
+          "median_client_ms": 0.18197,
+          "p95_client_ms": 0.252481,
+          "mean_wal_bytes_per_statement": 0,
+          "scan": "Index Scan",
+          "index_name": "i_id",
+          "rows_removed_by_filter": null,
+          "probe_execution_ms": 0.024,
+          "probe_sql": "SELECT * FROM aa WHERE id = 213757",
+          "schema": "r2"
+        }
+      },
+      "score": {
+        "case_id": "lookup-01",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "missing indexes"
+        ],
+        "parsed_labels": [
+          "missing indexes"
+        ],
+        "scored_labels": [
+          "missing indexes"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "missing indexes"
+        ],
+        "extra_labels": [],
+        "missed_labels": [],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "exact_match": true,
+        "evidence_support": "not_automatically_scored"
+      }
+    },
+    {
+      "case_id": "update-01",
+      "input_sha256": "9e4c59bebd5aac8459333645f1521e152a34107cc758f81a753bf1a0835e9735",
+      "raw_directory": "results/private/20261130T194945791816Z",
+      "report": "results/sql_index_evidence/controlled-luna-01/update-01/diagnosis.md",
+      "model": "gpt-6-luna",
+      "api_calls": 48,
+      "elapsed_seconds": 297.15,
+      "role_reply": "QueryExpert WorkloadExpert IndexExpert",
+      "role_response_line": 1,
+      "assigned_experts": [
+        "QueryExpert",
+        "WorkloadExpert",
+        "IndexExpert"
+      ],
+      "expert_evidence_first_lines": {
+        "QueryExpert": 4,
+        "WorkloadExpert": 17,
+        "IndexExpert": 29
+      },
+      "first_workload_evidence_line": 4,
+      "final_report_request_line": 44,
+      "label_response_line": 45,
+      "labels": "[\"too many indexes\"]",
+      "expert_findings": {
+        "QueryExpert": {
+          "line": 13,
+          "text": "## Root-cause analysis\n\nThe evidence points to **write overhead from redundant indexes** as the primary cause of the slower `UPDATE` workload.\n\n- **The row lookup itself appears efficient.** The execution plan uses the existing `i_id` index with an equality condition and returns one row. This does not indicate a heavy scan or an inefficient lookup path.\n- **The observed table has 16 duplicate B-tree indexes on `name0`.** Although these indexes are not used to locate the row for this `UPDATE`, they add index-maintenance work when rows are updated. That extra work is consistent with the higher write cost in the observed case.\n- **WAL volume is substantially higher in the observed case.** Mean WAL is **2,396.4688 bytes per statement**, compared with **200.2708 bytes** in each control. This supports the conclusion that the observed writes generate considerably more database change activity.\n- **The observed plan reports more shared-buffer activity.** It records **54 shared hit blocks**, compared with **4** in each control. This is consistent with additional work during execution, including maintenance of the redundant indexes.\n- **Latency is also higher in the recorded window.** Median latency is **0.36671 ms**, versus **0.213258 ms** and **0.21139 ms** in the controls. The observed p95 is **0.584051 ms**, compared with approximately **0.30 ms** in the controls. These differences align with the increased write and buffer activity.\n- **CPU usage cannot be assessed** because CPU time-series data is unavailable. The evidence therefore supports index-maintenance overhead as the root cause, but does not establish CPU as a contributing factor."
+        },
+        "WorkloadExpert": {
+          "line": 26,
+          "text": "## Root-cause analysis\n\n- **Redundant indexes increased write overhead.** The table `w1.aa` has 16 duplicate indexes on `name0`. Although the `UPDATE` targets a row through the `id` index, PostgreSQL must also maintain applicable indexes when the row is updated. The extra indexes therefore add index-maintenance work and WAL generation without helping locate the target row.\n\n- **The observed case window shows higher write cost alongside the additional indexes.** In that window, the update averaged about **2,396 bytes of WAL per statement**, compared with about **200 bytes** in the control windows. Shared-buffer hits were **54**, versus **4** in the controls. These observations are consistent with additional write and index-maintenance activity.\n\n- **The row lookup itself is not identified as the cause.** The recorded plan uses an index scan on `i_id` for `id = 34673` and finds one row. The evidence does not show a heavy scan or a change in the lookup path that would explain the slowdown.\n\n- **A CPU bottleneck is not established.** CPU time-series data is unavailable, so the recorded evidence does not support attributing the issue to CPU utilization.\n\n- **No alerts were recorded for the case.**"
+        },
+        "IndexExpert": {
+          "line": 36,
+          "text": "## Root-cause analysis\n\n### Redundant indexes on `aa.name0`\n\nThe observed schema has **17 indexes**, compared with **1 index in each control**, and the case evidence identifies **16 duplicate indexes on `aa.name0`**. This is the clearest structural difference associated with the observed workload.\n\nWhen a statement updates `name0`, PostgreSQL must maintain indexes that include that column. Maintaining many duplicate indexes can therefore add write-side work even when those indexes do not help locate the target row. The observed workload’s higher WAL volume is consistent with this additional index-maintenance activity.\n\n### The `id` lookup is already indexed\n\nThe recorded plan for the update predicate `WHERE id = 34673` uses an **Index Scan on `i_id`**. This indicates that the row lookup is supported by the existing index on `aa(id)`; the evidence does not point to a missing lookup index or a heavy scan as the cause of the observed regression.\n\n### Performance and WAL differences\n\nIn the recorded comparison, the observed case has a median client latency of **0.36671 ms**, versus **0.213258 ms** and **0.21139 ms** in the controls. Its p95 latency is also higher. WAL per statement is **2396.4688 bytes**, compared with **200.2708 bytes** in the controls.\n\nTogether, these measurements are consistent with extra write overhead associated with the observed schema’s index count, particularly the duplicate indexes on the updated column. The case evidence supports this as the primary diagnosed root cause; it does not establish that the indexes are the sole possible contributor.\n\n### Evidence limitations\n\nIndex-selection results reported missing workload statistics, so they do not provide an independent recommendation or additional confirmation. No alerts were recorded for this case."
+        }
+      },
+      "refined_root_cause": "## Root-cause analysis\n\n### Observations\n\n- **No alerts were recorded.**\n- **CPU usage:** No usable time series is available for this metric (`sample_count: 0`, unit unknown). CPU utilization therefore cannot be assessed from this case.\n- **`pg_stat_database_tup_returned`:** The 12 available samples are all **33,359,212 rows** (minimum, maximum, and mean). This is a cumulative counter, not a CPU or per-query rate; without a time delta, database scope, or baseline, it does not establish a sharp change or explain the UPDATE’s latency.\n- **UPDATE workload:** Across 768 calls in each window, observed median client latency was **0.36671 ms** and p95 was **0.584051 ms**, versus control medians of **0.213258 ms** and **0.21139 ms** and p95s of **0.304068 ms** and **0.307194 ms**. Mean WAL per statement was **2,396.4688 bytes** observed versus **200.2708 bytes** in both controls. The observed plan recorded **54 shared-buffer hits**, compared with **4** in each control; all windows recorded zero shared reads, dirtied blocks, and writes. These differences indicate higher measured write cost and buffer activity in the observed window. Capacity and broader system baselines are not provided, so their system-wide impact cannot be quantified.\n- **Recorded plans:** All three plans use an `Index Scan` on `i_id` for `id = 34673`, with estimated `Plan Rows: 1` and one actual row found by the scan. The observed plan reports **0.061 ms** total plan time versus **0.01 ms** in each control; its UPDATE execution time is **0.069 ms** versus **0.016 ms** in each control. The planner’s estimated costs and row counts are unchanged across windows; those estimates describe the recorded plan context, not measured workload-wide performance. Planning time is **0.028 ms** observed versus **0.018 ms** and **0.017 ms** in controls.\n- **Index inventory:** The observed `w1.aa` table has **16 B-tree indexes on `name0`** (`i_01`–`i_16`) and one B-tree index on `id` (`i_id`). Each control reports one index. The UPDATE changes `name0`, so maintaining indexes on that column is a plausible source of additional write work, while `i_id` supports the row lookup.\n\n### Assessment\n\nThe strongest supported explanation for the observed UPDATE regression is **additional write-side work associated with the 16 duplicate `name0` indexes**. The higher WAL, shared-buffer hits, and latency coincide with that index inventory, while the lookup path remains an indexed single-row scan. This is consistent with index-maintenance overhead, but the evidence does not prove those indexes are the sole cause.\n\nNo process, load-average, or blocked-process measurements are provided, so those conditions cannot be evaluated. The case also lacks a workload-statistics result that independently confirms index usage or provides a separate index-selection assessment.",
+      "stages": {
+        "control_before": {
+          "calls": 768,
+          "index_count": 1,
+          "median_client_ms": 0.213258,
+          "p95_client_ms": 0.304068,
+          "mean_wal_bytes_per_statement": 200.2708,
+          "scan": "Index Scan",
+          "index_name": "i_id",
+          "rows_removed_by_filter": null,
+          "probe_execution_ms": 0.016,
+          "probe_sql": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 34673",
+          "schema": "w0"
+        },
+        "observed": {
+          "calls": 768,
+          "index_count": 17,
+          "median_client_ms": 0.36671,
+          "p95_client_ms": 0.584051,
+          "mean_wal_bytes_per_statement": 2396.4688,
+          "scan": "Index Scan",
+          "index_name": "i_id",
+          "rows_removed_by_filter": null,
+          "probe_execution_ms": 0.069,
+          "probe_sql": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 34673",
+          "schema": "w1"
+        },
+        "control_after": {
+          "calls": 768,
+          "index_count": 1,
+          "median_client_ms": 0.21139,
+          "p95_client_ms": 0.307194,
+          "mean_wal_bytes_per_statement": 200.2708,
+          "scan": "Index Scan",
+          "index_name": "i_id",
+          "rows_removed_by_filter": null,
+          "probe_execution_ms": 0.016,
+          "probe_sql": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 34673",
+          "schema": "w2"
+        }
+      },
+      "score": {
+        "case_id": "update-01",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "too many indexes"
+        ],
+        "parsed_labels": [
+          "too many indexes"
+        ],
+        "scored_labels": [
+          "too many indexes"
+        ],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [
+          "too many indexes"
+        ],
+        "extra_labels": [],
+        "missed_labels": [],
+        "tp": 1,
+        "fp": 0,
+        "fn": 0,
+        "precision": 1,
+        "recall": 1,
+        "f1": 1,
+        "exact_match": true,
+        "evidence_support": "not_automatically_scored"
+      }
+    }
+  ],
+  "evidence_assessments": {
+    "lookup-01": {
+      "reference_supported": true,
+      "verdict": "Supported",
+      "rubric_verdict": "supported",
+      "process_credit": 1,
+      "heval_style_score": 1,
+      "analysis": "Luna tied `missing indexes` to the recorded `id` equality predicate. The Index Expert compared the observed sequential scan with the two `i_id` scans, and the final report connected the 239,999 rejected rows, the empty observed index catalog, and the latency difference. The final report treated the control index definitions as unverified even though they were supplied in the workload comparison. Both control captures independently record `i_id` as a B-tree on `id`. CPU data was unavailable and the report left CPU attribution open."
+    },
+    "update-01": {
+      "reference_supported": true,
+      "verdict": "Supported",
+      "rubric_verdict": "supported",
+      "process_credit": 1,
+      "heval_style_score": 1,
+      "analysis": "Luna followed the `UPDATE` from the `i_id` scan to the write on `name0`. The Index Expert identified the 16 duplicate indexes on that column. The final report linked those indexes to the higher WAL per statement, higher latency, and more shared-buffer hits while row access stayed an indexed single-row lookup. This supports additional index maintenance as the strongest explanation for the measured regression. The report limited the conclusion to the supplied evidence."
+    }
+  }
+}

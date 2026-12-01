@@ -1,0 +1,27 @@
+{
+  "model": "gpt-6-luna",
+  "embedding_model": "text-embedding-ada-002",
+  "reasoning_effort": "none",
+  "retrieval_distance_threshold": 0.4,
+  "postgresql": "PostgreSQL 12.5 (Debian 12.5-1.pgdg100+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 8.3.0-6) 8.3.0, 64-bit",
+  "cases": {
+    "lookup-01": {
+      "input": "results/sql_index_evidence/controlled-luna-01/lookup-01/lookup-01.json",
+      "sha256": "838dbe02a2901b14c6aca4a6e4c70b6aaa6319fedf2b4b9cfa83a17e5e9678ea",
+      "table_rows": 240000,
+      "reference_labels": [
+        "missing indexes"
+      ]
+    },
+    "update-01": {
+      "input": "results/sql_index_evidence/controlled-luna-01/update-01/update-01.json",
+      "sha256": "9e4c59bebd5aac8459333645f1521e152a34107cc758f81a753bf1a0835e9735",
+      "table_rows": 60000,
+      "reference_labels": [
+        "too many indexes"
+      ]
+    }
+  },
+  "design": "Separate controlled fixture with fresh tables and before/observed/after windows.",
+  "dbpa_template_reference": "plan/dbpa-sql-reference.md"
+}

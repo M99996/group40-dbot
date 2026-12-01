@@ -1,0 +1,73 @@
+{
+  "schema_audit_sha256": "1ea47088c8faf38e75b49ea656636ff281c7b2ffa5d20a8ae8d99bb17999e477",
+  "source_archive_sha256": "67aa641585dde97c17ea2a4b874e5bc860e338f8bcfd915b3eb1dba9619fd9c0",
+  "case_count": 4718,
+  "bundle_case_counts": {
+    "single": 3790,
+    "compound": 928
+  },
+  "examples": [
+    {
+      "case_id": "dbpa-32-128-001793",
+      "bundle": "inputs/single.jsonl.gz",
+      "bundle_line": 865,
+      "archive_member": "single/fault3_data.pickle",
+      "source_record_index": 0,
+      "source_label": "3",
+      "source_label_name": "Heavy_Workload",
+      "source_markers": [
+        5,
+        18
+      ],
+      "sample_count": 25,
+      "source_wall_clock_start": "2022-03-29T10:05:18",
+      "source_wall_clock_end": "2022-03-29T10:07:18",
+      "source_timezone": null,
+      "duplicate_time_rows": 0,
+      "example_file": "inputs/examples/dbpa-32-128-001793.json"
+    },
+    {
+      "case_id": "dbpa-32-128-003923",
+      "bundle": "inputs/single.jsonl.gz",
+      "bundle_line": 2995,
+      "archive_member": "single/normal_data.pickle",
+      "source_record_index": 0,
+      "source_label": "normal",
+      "source_label_name": "Normal",
+      "source_markers": null,
+      "sample_count": 12,
+      "source_wall_clock_start": "2022-06-01T11:28:22",
+      "source_wall_clock_end": "2022-06-01T11:29:17",
+      "source_timezone": null,
+      "duplicate_time_rows": 0,
+      "example_file": "inputs/examples/dbpa-32-128-003923.json"
+    },
+    {
+      "case_id": "dbpa-32-128-004659",
+      "bundle": "inputs/single.jsonl.gz",
+      "bundle_line": 3731,
+      "archive_member": "single/stress_data.pickle",
+      "source_record_index": 0,
+      "source_label": "IO",
+      "source_label_name": "IO_Bottleneck",
+      "source_markers": [
+        5,
+        17
+      ],
+      "sample_count": 24,
+      "source_wall_clock_start": "2022-03-29T19:28:30",
+      "source_wall_clock_end": "2022-03-29T19:30:25",
+      "source_timezone": null,
+      "duplicate_time_rows": 0,
+      "example_file": "inputs/examples/dbpa-32-128-004659.json"
+    }
+  ],
+  "artifacts_sha256": {
+    "inputs/compound.jsonl.gz": "109ee24dcb82cc71a8eaa501ea7a78472abf5d91f7e1524911adedfec528aa59",
+    "inputs/examples/dbpa-32-128-001793.json": "0076db3bb4f6329e3f66201ce67eb5b1c7816b4f45517d78bd7f8b57d8271511",
+    "inputs/examples/dbpa-32-128-003923.json": "b9660081e7e23ec1e782cb138334260ccc76bb9187c57e8d95b208d043a28363",
+    "inputs/examples/dbpa-32-128-004659.json": "efc56b602385a6f6355730d3ee352ff2dbd2f18a08d1b5fe221337c467fcfeff",
+    "inputs/single.jsonl.gz": "d96bf27bb1ab7492b35dd0a2a84dfebbeabf9f05068054d38bd10b4179aa9159",
+    "reference_index.jsonl.gz": "71da2467dd2055e4081da100ed8211946fa83848a6f80a07b3810f18709338b7"
+  }
+}

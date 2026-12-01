@@ -103,6 +103,8 @@ class ReplayTests(unittest.TestCase):
         search.name, search.role_description = "CpuExpert", "Use recorded evidence."
         search.llm, search.output_parser = SavedReplies(replies), self.parser
         search.tree, search.alert_dict = SimpleNamespace(root=root), []
+        search.start_time, search.end_time = "0", "115"
+        search.diag_id, search.enable_prometheus = 0, False
         search.now_simulation_count, search.status, search.terminal_node = 0, 0, []
         search.make_decision_by_value = Mock(return_value=-1)
         search.make_reflection, search.vote = Mock(), Mock()
@@ -150,6 +152,56 @@ class ReplayTests(unittest.TestCase):
         self.assertEqual(root.messages, history)
         self.assertEqual(second.messages[:-1], history)
         self.assertNotIn(FINISH, [m["content"] for m in search.llm.requests[2]])
+
+    def test_knowledge_action_uses_one_recorded_window_when_alerts_are_empty(self):
+        reply = action_text("match_diagnose_knowledge", {"start_time": 99, "alert_metric": "invented"})
+        search, root = self.search([reply, FINISH], tool_result=("Measured CPU evidence.", [], []))
+        node, _ = search.default_policy(root, [], 24)
+        self.assertTrue(node.is_terminal)
+        self.assertEqual(self.tool_calls, [("match_diagnose_knowledge", {
+            "start_time": "0", "end_time": "115", "metric_name": "CpuExpert",
+            "diag_id": "0", "enable_prometheus": False,
+        })])
+        self.assertTrue(any(m["content"] == "Observation: Measured CPU evidence." for m in search.llm.requests[1]))
+
+    def test_knowledge_action_preserves_each_recorded_alert(self):
+        reply = action_text("match_diagnose_knowledge", {})
+        search, root = self.search([reply, FINISH], tool_result=("Alert-specific evidence.", [], []))
+        search.alert_dict = [
+            {"alert_desc": "node_load1[inst] > 8", "alert_exporter": "first"},
+            {"alert_desc": "node_load5[inst] > 8", "alert_exporter": "second"},
+        ]
+        search.default_policy(root, [], 24)
+        self.assertEqual([args["alert_metric"] for _, args in self.tool_calls],
+                         ['node_load1{instance="first"}', 'node_load5{instance="second"}'])
+
+    def test_case_window_is_available_independently_of_alerts(self):
+        reply = action_text("obtain_start_and_end_time_of_anomaly", {})
+        search, root = self.search([reply, FINISH])
+        search.default_policy(root, [], 24)
+        self.assertIn("Observation: The start time is 0, and the end time is 115.",
+                      [m["content"] for m in search.llm.requests[1]])
+        self.assertEqual(self.tool_calls, [])
+
+    def test_metric_action_preserves_explicit_names_and_uses_a_fixed_default(self):
+        for expert, arguments, metric in (
+            ("QueryExpert", {"metric_name": "cpu_usage", "start_time": 99}, "cpu_usage"),
+            ("MemoryExpert", {"metric_name": "node_load1"}, "node_load1"),
+            ("QueryExpert", {"metric_name": "cpu_iowait"}, "cpu_iowait"),
+            ("QueryExpert", {"metric_name": "unavailable_probe"}, "unavailable_probe"),
+            ("MemoryExpert", {}, "memory_usage"),
+            ("QueryExpert", {}, "cpu_usage"),
+        ):
+            with self.subTest(expert=expert, arguments=arguments):
+                self.tool_calls.clear()
+                reply = action_text("whether_is_abnormal_metric", arguments)
+                search, root = self.search([reply, FINISH])
+                search.name = expert
+                search.default_policy(root, [], 24)
+                self.assertEqual(self.tool_calls, [("whether_is_abnormal_metric", {
+                    "start_time": "0", "end_time": "115", "metric_name": metric,
+                    "diag_id": "0", "enable_prometheus": False,
+                })])
 
     def test_exhausted_retries_stop_the_branch_with_no_invalid_child(self):
         search, root = self.search([None, " \t", "Some prose."])

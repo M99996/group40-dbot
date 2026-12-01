@@ -52,16 +52,13 @@ if __name__ == "__main__":
     args.end_at_seconds = anomaly_json["end_time"]
 
     slow_queries = []
-    workload_statistics = []
+    workload_statistics = anomaly_json.get("workload_statistics", [])
     workload_sqls = ""
 
     # if args.enable_slow_query_log == True:
     #     # [slow queries] read from query logs
     #     # /var/lib/pgsql/12/data/pg_log/postgresql-Mon.log
     #     slow_queries = anomaly_json["slow_queries"]
-    # if args.enable_workload_statistics_view == True:
-    #     workload_statistics = db.obtain_historical_queries_statistics(topn=50)
-    #
     # if args.enable_workload_sqls == True:
     #     workload_sqls = anomaly_json["workload"]
 

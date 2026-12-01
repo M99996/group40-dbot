@@ -19,7 +19,12 @@ SOURCE = ROOT / "third_party" / "DB-GPT"
 
 try:
     from dotenv import load_dotenv
+    profile = {}
+    if os.environ.get("DBOT_USE_RUN_PROFILE") == "1":
+        profile = {name: os.environ[name] for name in ("DBOT_MODEL", "DBOT_REASONING_EFFORT", "DBOT_EMBEDDING_MODEL")
+                   if name in os.environ}
     load_dotenv(ROOT / ".env", override=True)
+    os.environ.update(profile)
 except ImportError:
     pass
 

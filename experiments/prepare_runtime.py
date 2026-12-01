@@ -11,7 +11,8 @@ from environment_checks.preflight import ROOT, SOURCE
 RUNTIME = ROOT / ".runtime" / "DB-GPT-upstream"
 DIAGNOSTIC_INPUT_MODE = "evidence_only_v1"
 ALLOWED_INPUT_FIELDS = {"start_time", "end_time", "start_timestamp", "end_timestamp",
-                        "alerts", "workload", "slow_queries", "exceptions", "metric_series"}
+                        "alerts", "workload", "slow_queries", "exceptions", "metric_series", "workload_statistics",
+                        "database_evidence_context", "execution_plans", "existing_indexes"}
 
 
 def _copy_if_changed(source, destination):

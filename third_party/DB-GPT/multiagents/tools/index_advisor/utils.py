@@ -58,20 +58,13 @@ def read_row_query(sql_list, columns, column_sampled_values, _type="template"):
     return workload
 
 def get_ind_cost(connector, query, indexes, mode="hypo"):
-    connector.create_indexes(indexes, mode)
-
-    stmt = f"explain (format json) {query}"
-    query_plan = connector.exec_fetch(stmt)[0][0]["Plan"]
-    # drop view
-    # self._cleanup_query(query)
-    total_cost = query_plan["Total Cost"]
-
-    if mode == "hypo":
+    if mode != "hypo":
+        raise ValueError("Only hypothetical indexes can be evaluated by the advisor.")
+    try:
+        connector.create_indexes(indexes, mode)
+        return connector.exec_fetch(f"explain (format json) {query}")[0][0]["Plan"]["Total Cost"]
+    finally:
         connector.drop_hypo_indexes()
-    else:
-        connector.drop_indexes()
-
-    return total_cost
 
 def get_index_result(algo, work_list, connector, columns, column_sampled_values,
                      sel_params="parameters", process=False, overhead=False):

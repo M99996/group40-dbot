@@ -1,0 +1,392 @@
+{
+  "start_time": "1796070380",
+  "end_time": "1796070383",
+  "start_timestamp": "2026-11-30T20:26:20.803573+00:00",
+  "end_timestamp": "2026-11-30T20:26:22.887598+00:00",
+  "alerts": [],
+  "workload": {
+    "query": "SELECT * FROM aa WHERE id = 264175",
+    "comparison": {
+      "control_before": {
+        "schema": "fr_b0",
+        "calls": 120,
+        "index_count": 1,
+        "median_client_ms": 0.170433,
+        "p95_client_ms": 0.254085,
+        "mean_wal_bytes_per_statement": 0.0,
+        "indexes": [
+          {
+            "schema": "fr_b0",
+            "table": "aa",
+            "name": "i_id",
+            "definition": "CREATE INDEX i_id ON fr_b0.aa USING btree (id)"
+          }
+        ]
+      },
+      "observed": {
+        "schema": "fr_b1",
+        "calls": 120,
+        "index_count": 0,
+        "median_client_ms": 14.860503,
+        "p95_client_ms": 15.921996,
+        "mean_wal_bytes_per_statement": 0.0,
+        "indexes": []
+      },
+      "control_after": {
+        "schema": "fr_b2",
+        "calls": 120,
+        "index_count": 1,
+        "median_client_ms": 0.184465,
+        "p95_client_ms": 0.323705,
+        "mean_wal_bytes_per_statement": 0.0,
+        "indexes": [
+          {
+            "schema": "fr_b2",
+            "table": "aa",
+            "name": "i_id",
+            "definition": "CREATE INDEX i_id ON fr_b2.aa USING btree (id)"
+          }
+        ]
+      }
+    },
+    "conditions": "Same table data, matched row IDs, one client, one statement per commit, fresh table per window.",
+    "measurements": "Client latency excludes warmup and plan probes. WAL bytes use the isolated cluster's insert LSN.",
+    "slow_query_criterion": "The observed median is higher than both control medians."
+  },
+  "slow_queries": [
+    "SELECT * FROM aa WHERE id = 264175"
+  ],
+  "metric_series": {
+    "statement_latency_ms": {
+      "values": [
+        14.425721,
+        15.673816500000001,
+        14.479431,
+        15.022821,
+        14.4493895,
+        14.727314,
+        14.565125,
+        14.6677225,
+        14.8742435,
+        15.2139125,
+        15.2488835,
+        14.852352
+      ],
+      "timestamps": [
+        1796070381.1821566,
+        1796070381.339948,
+        1796070381.486916,
+        1796070381.6383886,
+        1796070381.795133,
+        1796070381.944434,
+        1796070382.0918658,
+        1796070382.2468247,
+        1796070382.4092042,
+        1796070382.5627437,
+        1796070382.7209551,
+        1796070382.870662
+      ],
+      "unit": "milliseconds",
+      "source": "workload_client"
+    },
+    "wal_bytes_per_statement": {
+      "values": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "timestamps": [
+        1796070381.1821566,
+        1796070381.339948,
+        1796070381.486916,
+        1796070381.6383886,
+        1796070381.795133,
+        1796070381.944434,
+        1796070382.0918658,
+        1796070382.2468247,
+        1796070382.4092042,
+        1796070382.5627437,
+        1796070382.7209551,
+        1796070382.870662
+      ],
+      "unit": "bytes",
+      "source": "postgresql_cluster_lsn_difference"
+    },
+    "pg_stat_database_tup_returned": {
+      "values": [
+        18130704,
+        18130704,
+        18130704,
+        18130704,
+        28370788,
+        28370788,
+        28370788,
+        28370788,
+        38930788,
+        38930788,
+        38930788,
+        38930788
+      ],
+      "timestamps": [
+        1796070381.1821566,
+        1796070381.339948,
+        1796070381.486916,
+        1796070381.6383886,
+        1796070381.795133,
+        1796070381.944434,
+        1796070382.0918658,
+        1796070382.2468247,
+        1796070382.4092042,
+        1796070382.5627437,
+        1796070382.7209551,
+        1796070382.870662
+      ],
+      "unit": "rows",
+      "source": "postgresql_database_cumulative_counter"
+    },
+    "pg_stat_database_tup_updated": {
+      "values": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "timestamps": [
+        1796070381.1821566,
+        1796070381.339948,
+        1796070381.486916,
+        1796070381.6383886,
+        1796070381.795133,
+        1796070381.944434,
+        1796070382.0918658,
+        1796070382.2468247,
+        1796070382.4092042,
+        1796070382.5627437,
+        1796070382.7209551,
+        1796070382.870662
+      ],
+      "unit": "rows",
+      "source": "postgresql_database_cumulative_counter"
+    }
+  },
+  "exceptions": {
+    "workload": {
+      "statement_latency_ms": [
+        14.425721,
+        15.673816500000001,
+        14.479431,
+        15.022821,
+        14.4493895,
+        14.727314,
+        14.565125,
+        14.6677225,
+        14.8742435,
+        15.2139125,
+        15.2488835,
+        14.852352
+      ],
+      "wal_bytes_per_statement": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "pg_stat_database_tup_returned": [
+        18130704,
+        18130704,
+        18130704,
+        18130704,
+        28370788,
+        28370788,
+        28370788,
+        28370788,
+        38930788,
+        38930788,
+        38930788,
+        38930788
+      ],
+      "pg_stat_database_tup_updated": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ]
+    }
+  },
+  "database_evidence_context": {
+    "database": "dbot_index_lab",
+    "schema": "fr_b1",
+    "observed_at": "2026-11-30T20:26:20.800756+00:00",
+    "plan_kind": "actual",
+    "transaction_read_only": true
+  },
+  "execution_plans": [
+    {
+      "sql": "SELECT * FROM aa WHERE id = 264175",
+      "plan": {
+        "window": "control_before",
+        "schema": "fr_b0",
+        "matched_workload_measurements": {
+          "calls": 120,
+          "index_count": 1,
+          "median_client_ms": 0.170433,
+          "p95_client_ms": 0.254085,
+          "mean_wal_bytes_per_statement": 0.0
+        },
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Scan Direction": "Forward",
+          "Index Name": "i_id",
+          "Relation Name": "aa",
+          "Alias": "aa",
+          "Startup Cost": 0.42,
+          "Total Cost": 8.44,
+          "Plan Rows": 1,
+          "Plan Width": 81,
+          "Actual Startup Time": 0.01,
+          "Actual Total Time": 0.011,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Index Cond": "(id = 264175)",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 3,
+          "Shared Read Blocks": 1,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.012,
+        "Triggers": [],
+        "Execution Time": 0.014
+      }
+    },
+    {
+      "sql": "SELECT * FROM aa WHERE id = 264175",
+      "plan": {
+        "window": "observed",
+        "schema": "fr_b1",
+        "matched_workload_measurements": {
+          "calls": 120,
+          "index_count": 0,
+          "median_client_ms": 14.860503,
+          "p95_client_ms": 15.921996,
+          "mean_wal_bytes_per_statement": 0.0
+        },
+        "Plan": {
+          "Node Type": "Seq Scan",
+          "Parallel Aware": false,
+          "Relation Name": "aa",
+          "Alias": "aa",
+          "Startup Cost": 0.0,
+          "Total Cost": 10154.0,
+          "Plan Rows": 1,
+          "Plan Width": 81,
+          "Actual Startup Time": 11.95,
+          "Actual Total Time": 14.56,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Filter": "(id = 264175)",
+          "Rows Removed by Filter": 319999,
+          "Shared Hit Blocks": 6154,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.011,
+        "Triggers": [],
+        "Execution Time": 14.569
+      }
+    },
+    {
+      "sql": "SELECT * FROM aa WHERE id = 264175",
+      "plan": {
+        "window": "control_after",
+        "schema": "fr_b2",
+        "matched_workload_measurements": {
+          "calls": 120,
+          "index_count": 1,
+          "median_client_ms": 0.184465,
+          "p95_client_ms": 0.323705,
+          "mean_wal_bytes_per_statement": 0.0
+        },
+        "Plan": {
+          "Node Type": "Index Scan",
+          "Parallel Aware": false,
+          "Scan Direction": "Forward",
+          "Index Name": "i_id",
+          "Relation Name": "aa",
+          "Alias": "aa",
+          "Startup Cost": 0.42,
+          "Total Cost": 8.44,
+          "Plan Rows": 1,
+          "Plan Width": 81,
+          "Actual Startup Time": 0.021,
+          "Actual Total Time": 0.022,
+          "Actual Rows": 1,
+          "Actual Loops": 1,
+          "Index Cond": "(id = 264175)",
+          "Rows Removed by Index Recheck": 0,
+          "Shared Hit Blocks": 3,
+          "Shared Read Blocks": 1,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 1,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0
+        },
+        "Planning Time": 0.012,
+        "Triggers": [],
+        "Execution Time": 0.025
+      }
+    }
+  ],
+  "existing_indexes": []
+}

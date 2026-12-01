@@ -1,0 +1,73 @@
+{
+  "postgresql": "PostgreSQL 12.5 (Debian 12.5-1.pgdg100+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 8.3.0-6) 8.3.0, 64-bit",
+  "cases": {
+    "lookup-02": {
+      "input": "results/final_evaluation/final-02/sql_capture/lookup-02/lookup-02.json",
+      "sha256": "12d6d18406643938546f750373efe2547786f7110f18b95b03973b2da61ed072",
+      "table_rows": 120000,
+      "reference_labels": [
+        "missing indexes"
+      ]
+    },
+    "lookup-03": {
+      "input": "results/final_evaluation/final-02/sql_capture/lookup-03/lookup-03.json",
+      "sha256": "d43cea8de41822f7d67ef54826a5a761a45fcf3916f1a254ad27a06d85fe9828",
+      "table_rows": 320000,
+      "reference_labels": [
+        "missing indexes"
+      ]
+    },
+    "update-02": {
+      "input": "results/final_evaluation/final-02/sql_capture/update-02/update-02.json",
+      "sha256": "d826d86153a6ec2bc3d3105675d5c35fa35da398a6d351f1b813b32b2f70c71d",
+      "table_rows": 60000,
+      "reference_labels": [
+        "too many indexes"
+      ]
+    },
+    "update-03": {
+      "input": "results/final_evaluation/final-02/sql_capture/update-03/update-03.json",
+      "sha256": "188e107b59f72245535fc7598a1c98570469ebbfe00fa191e1107873887ceaae",
+      "table_rows": 90000,
+      "reference_labels": [
+        "too many indexes"
+      ]
+    }
+  },
+  "design": "Separate controlled fixture with fresh tables and before/observed/after windows.",
+  "dbpa_template_reference": "plan/dbpa-sql-reference.md",
+  "capture_specifications": {
+    "lookup-02": {
+      "lookup": true,
+      "rows": 120000,
+      "seed": 331,
+      "extra_indexes": 0,
+      "schema_prefix": "fr_a"
+    },
+    "lookup-03": {
+      "lookup": true,
+      "rows": 320000,
+      "seed": 197,
+      "extra_indexes": 0,
+      "schema_prefix": "fr_b"
+    },
+    "update-02": {
+      "lookup": false,
+      "rows": 60000,
+      "seed": 714,
+      "extra_indexes": 8,
+      "schema_prefix": "fw_a"
+    },
+    "update-03": {
+      "lookup": false,
+      "rows": 90000,
+      "seed": 108,
+      "extra_indexes": 16,
+      "schema_prefix": "fw_b"
+    }
+  },
+  "lab_settings": {
+    "full_page_writes": "off",
+    "synchronous_commit": "off"
+  }
+}

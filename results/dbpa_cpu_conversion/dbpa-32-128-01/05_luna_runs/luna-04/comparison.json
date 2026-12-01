@@ -1,0 +1,2664 @@
+{
+  "before_run": "luna-03",
+  "after_run": "luna-04",
+  "same_input_and_settings_verified": true,
+  "before_protocol_sha256": "d205967deba13071ad9e6b25cce490f7949b703cc41ab947d1280757067bf366",
+  "after_protocol_sha256": "c1aa70d53cab2886099efb281eb1c6e62585cfb67881bca17acb84e2ddd43211",
+  "before_comparison_sha256": "5db76d8d93c3072345b03288e79aa25f70fe8b07a4e5f4f17278be660d53517f",
+  "runs": [
+    {
+      "case_id": "dbpa-32-128-001793",
+      "reference_dbpa_category": "Heavy_Workload",
+      "input_sha256": "0076db3bb4f6329e3f66201ce67eb5b1c7816b4f45517d78bd7f8b57d8271511",
+      "recorded_alert_count": 0,
+      "before": {
+        "run_id": "20261129T193258322699Z",
+        "raw_directory": "results/private/20261129T193258322699Z",
+        "api_log_sha256": "37521aed14475f611490663b9c720ced6d89bb8f72de66687e2a3a6dc33a612a",
+        "input_sha256": "0076db3bb4f6329e3f66201ce67eb5b1c7816b4f45517d78bd7f8b57d8271511",
+        "recorded_alert_count": 0,
+        "public_report": "cases/dbpa-32-128-001793/diagnosis.md",
+        "measured_metrics_seen": [
+          "cpu_idle",
+          "cpu_iowait",
+          "cpu_steal",
+          "cpu_system_usage",
+          "cpu_usage",
+          "node_load1",
+          "node_load15",
+          "node_load5",
+          "node_procs_blocked",
+          "node_procs_running"
+        ],
+        "recorded_metric_summaries": {
+          "cpu_usage": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_usage",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_usr",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_system_usage": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_system_usage",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.188,
+              "maximum": 0.649,
+              "mean": 0.4402,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_sys",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_idle": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_idle",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 96.659,
+              "maximum": 98.506,
+              "mean": 97.5018,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_idl",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_iowait": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_iowait",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.065,
+              "maximum": 0.746,
+              "mean": 0.2479,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_wai",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_steal": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_steal",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_stl",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "node_procs_running": {
+            "first_request_line": 26,
+            "value": {
+              "metric": "node_procs_running",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 19.0,
+              "mean": 2.36,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_procs_blocked": {
+            "first_request_line": 26,
+            "value": {
+              "metric": "node_procs_blocked",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 4.0,
+              "mean": 0.6,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load1": {
+            "first_request_line": 26,
+            "value": {
+              "metric": "node_load1",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 2.33,
+              "mean": 1.472,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load5": {
+            "first_request_line": 26,
+            "value": {
+              "metric": "node_load5",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 0.72,
+              "mean": 0.4864,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load15": {
+            "first_request_line": 26,
+            "value": {
+              "metric": "node_load15",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 0.27,
+              "mean": 0.1724,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          }
+        },
+        "direct_metric_observations": {
+          "cpu_usage": {
+            "first_request_line": 3,
+            "value": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 25,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102399999999996,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-19-33-32/cpu_usage.html"
+            }
+          },
+          "memory_usage": {
+            "first_request_line": 8,
+            "value": {
+              "metric": "memory_usage",
+              "status": "missing_data",
+              "sample_count": 0,
+              "source": "recorded_case",
+              "unit": "unknown",
+              "reason": "The case does not contain a usable time series for this metric.",
+              "is_abnormal": null
+            }
+          },
+          "connection_usage": {
+            "first_request_line": 9,
+            "value": {
+              "metric": "connection_usage",
+              "status": "unknown_metric",
+              "is_abnormal": null
+            }
+          },
+          "data_directory_space": {
+            "first_request_line": 10,
+            "value": {
+              "metric": "data_directory_space",
+              "status": "unknown_metric",
+              "is_abnormal": null
+            }
+          }
+        },
+        "metric_routes": [
+          {
+            "action_response_line": 2,
+            "role": "ConfigurationExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 32,
+            "observation_request_line": 3,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 25,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102399999999996,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-19-33-32/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 7,
+            "role": "ConfigurationExpert",
+            "requested_metric": "memory_usage",
+            "dispatched_metric": "memory_usage",
+            "console_dispatch_line": 70,
+            "observation_request_line": 8,
+            "observation": {
+              "metric": "memory_usage",
+              "status": "missing_data",
+              "sample_count": 0,
+              "source": "recorded_case",
+              "unit": "unknown",
+              "reason": "The case does not contain a usable time series for this metric.",
+              "is_abnormal": null
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 8,
+            "role": "ConfigurationExpert",
+            "requested_metric": "connection_usage",
+            "dispatched_metric": "connection_usage",
+            "console_dispatch_line": 74,
+            "observation_request_line": 9,
+            "observation": {
+              "metric": "connection_usage",
+              "status": "unknown_metric",
+              "is_abnormal": null
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 9,
+            "role": "ConfigurationExpert",
+            "requested_metric": "data_directory_space",
+            "dispatched_metric": "data_directory_space",
+            "console_dispatch_line": 78,
+            "observation_request_line": 10,
+            "observation": {
+              "metric": "data_directory_space",
+              "status": "unknown_metric",
+              "is_abnormal": null
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 13,
+            "role": "ConfigurationExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 97,
+            "observation_request_line": 14,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 25,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102399999999996,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-19-33-32/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 16,
+            "role": "ConfigurationExpert",
+            "requested_metric": "memory_usage",
+            "dispatched_metric": "memory_usage",
+            "console_dispatch_line": 121,
+            "observation_request_line": 17,
+            "observation": {
+              "metric": "memory_usage",
+              "status": "missing_data",
+              "sample_count": 0,
+              "source": "recorded_case",
+              "unit": "unknown",
+              "reason": "The case does not contain a usable time series for this metric.",
+              "is_abnormal": null
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 24,
+            "role": "CpuExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 176,
+            "observation_request_line": 25,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 25,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102399999999996,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-19-33-32/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          }
+        ],
+        "expert_window": "start_time is 0 and end_time is 120.",
+        "expert_action_requests": 25,
+        "requests_with_resolved_window": 25,
+        "role_assignment": {
+          "line": 1,
+          "response": "ConfigurationExpert CpuExpert MemoryExpert"
+        },
+        "knowledge_dispatches": 14,
+        "empty_knowledge_dispatches": 0,
+        "retrieval_queries": 14,
+        "retrievals_with_hits": 14,
+        "retrieval_results": [
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 1.381,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23071593046188354
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28236153721809387
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.263,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.215,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.314,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.237,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.237,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.277,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23071593046188354
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28236153721809387
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.574,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.213,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "CpuExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.832,
+            "results": [
+              {
+                "cause_name": "high_cpu_usage",
+                "distance": 0.23888899385929108
+              },
+              {
+                "cause_name": "high_cpu_user_sql",
+                "distance": 0.2674836218357086
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "CpuExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.253,
+            "results": [
+              {
+                "cause_name": "high_cpu_usage",
+                "distance": 0.23871323466300964
+              },
+              {
+                "cause_name": "high_cpu_user_sql",
+                "distance": 0.26730191707611084
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "CpuExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.262,
+            "results": [
+              {
+                "cause_name": "high_cpu_usage",
+                "distance": 0.23871323466300964
+              },
+              {
+                "cause_name": "high_cpu_user_sql",
+                "distance": 0.26730191707611084
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "CpuExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.367,
+            "results": [
+              {
+                "cause_name": "high_cpu_usage",
+                "distance": 0.23871323466300964
+              },
+              {
+                "cause_name": "high_cpu_user_sql",
+                "distance": 0.26730191707611084
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "CpuExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.205,
+            "results": [
+              {
+                "cause_name": "high_cpu_usage",
+                "distance": 0.23871323466300964
+              },
+              {
+                "cause_name": "high_cpu_user_sql",
+                "distance": 0.26730191707611084
+              }
+            ]
+          }
+        ],
+        "distinct_knowledge_messages_seen": 2,
+        "label_response": {
+          "line": 44,
+          "response": "None"
+        },
+        "normalized_labels": [
+          [],
+          0
+        ],
+        "refined_root_cause": {
+          "line": 43,
+          "response": "# Root-Cause Analysis\n\n## Observations\n\n- **CPU:** Across 25 samples, user CPU averaged **1.8102%** (range **0.862–2.674%**), system CPU averaged **0.4402%** (range **0.188–0.649%**), and idle CPU averaged **97.5018%** (range **96.659–98.506%**). I/O wait averaged **0.2479%** (range **0.065–0.746%**), and steal was **0%** throughout. These values do not indicate CPU saturation or substantial I/O wait in the sampled period. The available data provides no CPU-capacity or longer-term baseline context.\n- **Load and process metrics:** `node_load1` peaked at **2.33** (mean **1.472**), while `node_load5` peaked at **0.72** (mean **0.4864**) and `node_load15` at **0.27** (mean **0.1724**). The differing peaks may reflect a short-lived load increase, but the units, CPU-core capacity, and baseline are unavailable, so its severity cannot be determined. Running processes peaked at **19** (mean **2.36**); blocked processes peaked at **4** (mean **0.6**). These peaks could indicate brief scheduling or I/O contention, but sample timing and process details are unavailable, so their duration and cause are unknown.\n- **Memory:** No usable time series is available for `memory_usage`; memory pressure cannot be assessed.\n- **Connections:** `connection_usage` is reported as `unknown_metric`; connection utilization cannot be assessed.\n- **Data-directory space:** `data_directory_space` is reported as `unknown_metric`. This does **not** establish that storage was full or abnormal; the metric could not be interpreted.\n- **Context limitations:** Process and load metric units are unknown. The observations do not provide capacity, baseline, or sufficient timing detail to assess whether their peaks were abnormal.\n\n## Assessment\n\nThe measured CPU metrics do not support high CPU usage as the cause of the anomaly. The load and process peaks warrant attention as observations, but without units, capacity, baseline, or timing context they do not establish resource contention or a root cause. The available evidence is insufficient to determine why the alert occurred. The only confirmed diagnostic gap is that `data_directory_space` is unrecognized; no database or infrastructure root cause is confirmed."
+        },
+        "final_report_metric_observations": [
+          {
+            "metric": "cpu_usage",
+            "status": "normal",
+            "sample_count": 25,
+            "source": "dbpa_dool",
+            "unit": "percent",
+            "source_column": "total_cpu_usage_usr",
+            "scope": "database_host",
+            "time_basis": "seconds_since_first_source_sample",
+            "storage_key": "cpu_usage",
+            "alert_observations": [],
+            "is_abnormal": false,
+            "detector": "upstream_ks",
+            "statistic": 0.0,
+            "minimum": 0.862,
+            "maximum": 2.674,
+            "mean": 1.8102399999999996
+          },
+          {
+            "metric": "cpu_usage",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.862,
+            "maximum": 2.674,
+            "mean": 1.8102,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_usr",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_system_usage",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.188,
+            "maximum": 0.649,
+            "mean": 0.4402,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_sys",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_idle",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 96.659,
+            "maximum": 98.506,
+            "mean": 97.5018,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_idl",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_iowait",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.065,
+            "maximum": 0.746,
+            "mean": 0.2479,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_wai",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_steal",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_stl",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "memory_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "is_abnormal": null
+          },
+          {
+            "metric": "connection_usage",
+            "status": "unknown_metric",
+            "is_abnormal": null
+          },
+          {
+            "metric": "data_directory_space",
+            "status": "unknown_metric",
+            "is_abnormal": null
+          },
+          {
+            "metric": "node_procs_running",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 19.0,
+            "mean": 2.36,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_procs_blocked",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 4.0,
+            "mean": 0.6,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load1",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 2.33,
+            "mean": 1.472,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load5",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 0.72,
+            "mean": 0.4864,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load15",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 0.27,
+            "mean": 0.1724,
+            "unit": "unknown",
+            "source": "recorded_case"
+          }
+        ],
+        "saved_root_cause": "Root-Cause Analysis<br><br>Observations<br><br>- **CPU:** Across 25 samples, user CPU averaged **1.8102%** (range **0.862–2.674%**), system CPU averaged **0.4402%** (range **0.188–0.649%**), and idle CPU averaged **97.5018%** (range **96.659–98.506%**). I/O wait averaged **0.2479%** (range **0.065–0.746%**), and steal was **0%** throughout. These values do not indicate CPU saturation or substantial I/O wait in the sampled period. The available data provides no CPU-capacity or longer-term baseline context. [2]<br>- **Load and process metrics:** `node_load1` peaked at **2.33** (mean **1.472**), while `node_load5` peaked at **0.72** (mean **0.4864**) and `node_load15` at **0.27** (mean **0.1724**). The differing peaks may reflect a short-lived load increase, but the units, CPU-core capacity, and baseline are unavailable, so its severity cannot be determined. Running processes peaked at **19** (mean **2.36**); blocked processes peaked at **4** (mean **0.6**). These peaks could indicate brief scheduling or I/O contention, but sample timing and process details are unavailable, so their duration and cause are unknown.<br>- **Memory:** No usable time series is available for `memory_usage`; memory pressure cannot be assessed. [1]<br>- **Connections:** `connection_usage` is reported as `unknown_metric`; connection utilization cannot be assessed. [1]<br>- **Data-directory space:** `data_directory_space` is reported as `unknown_metric`. This does **not** establish that storage was full or abnormal; the metric could not be interpreted. [1]<br>- **Context limitations:** Process and load metric units are unknown. The observations do not provide capacity, baseline, or sufficient timing detail to assess whether their peaks were abnormal.<br><br>Assessment<br><br>The measured CPU metrics do not support high CPU usage as the cause of the anomaly. [2] The load and process peaks warrant attention as observations, but without units, capacity, baseline, or timing context they do not establish resource contention or a root cause. The available evidence is insufficient to determine why the alert occurred. The only confirmed diagnostic gap is that `data_directory_space` is unrecognized; no database or infrastructure root cause is confirmed. [1]",
+        "model_task_counts": {
+          "assign_role": 1,
+          "mcts_action": 25,
+          "mcts_reflect": 4,
+          "mcts_vote": 4,
+          "expert_root_cause": 2,
+          "expert_solution": 2,
+          "summary": 2,
+          "review": 2,
+          "refine_root_cause": 1,
+          "label": 1,
+          "refine_solution": 1,
+          "": 2
+        },
+        "diagnosis_tokens": 111456,
+        "elapsed_seconds": 147.505,
+        "action_parse_retries": 0
+      },
+      "after": {
+        "run_id": "20261130T060834642578Z",
+        "raw_directory": "results/private/20261130T060834642578Z",
+        "api_log_sha256": "2a68693d015ce80c116d8e84574df4c7c8e57bb64ee5f2f9981ee55d2257aff0",
+        "input_sha256": "0076db3bb4f6329e3f66201ce67eb5b1c7816b4f45517d78bd7f8b57d8271511",
+        "recorded_alert_count": 0,
+        "public_report": "cases/dbpa-32-128-001793/diagnosis.md",
+        "measured_metrics_seen": [
+          "cpu_idle",
+          "cpu_iowait",
+          "cpu_steal",
+          "cpu_system_usage",
+          "cpu_usage",
+          "node_load1",
+          "node_load15",
+          "node_load5",
+          "node_procs_blocked",
+          "node_procs_running"
+        ],
+        "recorded_metric_summaries": {
+          "cpu_usage": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_usage",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_usr",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_system_usage": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_system_usage",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.188,
+              "maximum": 0.649,
+              "mean": 0.4402,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_sys",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_idle": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_idle",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 96.659,
+              "maximum": 98.506,
+              "mean": 97.5018,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_idl",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_iowait": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_iowait",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.065,
+              "maximum": 0.746,
+              "mean": 0.2479,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_wai",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_steal": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_steal",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_stl",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "node_procs_running": {
+            "first_request_line": 21,
+            "value": {
+              "metric": "node_procs_running",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 19.0,
+              "mean": 2.36,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_procs_blocked": {
+            "first_request_line": 21,
+            "value": {
+              "metric": "node_procs_blocked",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 4.0,
+              "mean": 0.6,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load1": {
+            "first_request_line": 21,
+            "value": {
+              "metric": "node_load1",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 2.33,
+              "mean": 1.472,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load5": {
+            "first_request_line": 21,
+            "value": {
+              "metric": "node_load5",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 0.72,
+              "mean": 0.4864,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load15": {
+            "first_request_line": 21,
+            "value": {
+              "metric": "node_load15",
+              "status": "available",
+              "sample_count": 25,
+              "minimum": 0.0,
+              "maximum": 0.27,
+              "mean": 0.1724,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          }
+        },
+        "direct_metric_observations": {
+          "cpu_usage": {
+            "first_request_line": 3,
+            "value": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 25,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102399999999996,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-30-06-09-20/cpu_usage.html"
+            }
+          }
+        },
+        "metric_routes": [
+          {
+            "action_response_line": 2,
+            "role": "ConfigurationExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 32,
+            "observation_request_line": 3,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 25,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102399999999996,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-30-06-09-20/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 19,
+            "role": "QueryExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 186,
+            "observation_request_line": 20,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 25,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102399999999996,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-30-06-09-20/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 25,
+            "role": "QueryExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 252,
+            "observation_request_line": 26,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 25,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 0.862,
+              "maximum": 2.674,
+              "mean": 1.8102399999999996,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-30-06-09-20/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          }
+        ],
+        "expert_window": "start_time is 0 and end_time is 120.",
+        "expert_action_requests": 19,
+        "requests_with_resolved_window": 19,
+        "role_assignment": {
+          "line": 1,
+          "response": "ConfigurationExpert QueryExpert WorkloadExpert"
+        },
+        "knowledge_dispatches": 9,
+        "empty_knowledge_dispatches": 0,
+        "retrieval_queries": 9,
+        "retrievals_with_hits": 9,
+        "retrieval_results": [
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 1.742,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.251,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23071593046188354
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28236153721809387
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.293,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.48,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.258,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.43,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.292,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "QueryExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.842,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.3031662106513977
+              },
+              {
+                "cause_name": "poor_query_plan",
+                "distance": 0.3106963336467743
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "QueryExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.571,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.3033196032047272
+              },
+              {
+                "cause_name": "poor_query_plan",
+                "distance": 0.31141602993011475
+              }
+            ]
+          }
+        ],
+        "distinct_knowledge_messages_seen": 2,
+        "label_response": {
+          "line": 38,
+          "response": "None"
+        },
+        "normalized_labels": [
+          [],
+          0
+        ],
+        "refined_root_cause": {
+          "line": 37,
+          "response": "## Root-cause analysis\n\n**No specific root cause is established by the available evidence for the recorded 0–120-second case window.** No alerts were recorded.\n\n### Resource observations\n\n- **CPU:** Across 25 samples, usage averaged **1.81%** and ranged from **0.862% to 2.674%**. System CPU averaged **0.4402%** (range **0.188–0.649%**), while idle averaged **97.50%** (range **96.659–98.506%**). I/O wait averaged **0.2479%** and peaked at **0.746%**; steal was **0%** throughout. These values do not support CPU saturation, substantial I/O-wait pressure, or CPU contention from other workloads.\n- **Load averages:** `node_load1` averaged **1.472** and peaked at **2.33**; `node_load5` averaged **0.4864** and peaked at **0.72**; `node_load15` averaged **0.1724** and peaked at **0.27**. The shorter-window load was higher than the longer-window values, suggesting a transient increase in runnable or uninterruptible work. However, units are unspecified, and CPU count/capacity and a baseline are unavailable, so the load values cannot be judged against host capacity or confirmed as saturation.\n- **Processes:** Running processes averaged **2.36** and peaked at **19**; blocked processes averaged **0.6** and peaked at **4**. These peaks may indicate brief bursts of runnable work or tasks waiting on resources, respectively, but the units, timing of the peaks, and host baseline/capacity are unavailable. They do not establish sustained contention or identify its cause.\n\n### Cause assessment\n\n- **Confirmed:** The supplied metrics do not support CPU pressure during the observed window.\n- **Unconfirmed:** A transient workload or resource wait is possible given the load and process peaks, but the observations do not identify the responsible resource or workload.\n- **Query-plan or index issue:** A suboptimal query plan remains a possibility, but no specific slow query or execution plan was provided. No index recommendations were returned; that does not establish an index-related cause or rule one out.\n- **Other database or infrastructure causes:** The available results provide no measurements for areas such as memory, data-directory space, connections, or thread-pool usage, so these cannot be assessed or attributed as causes."
+        },
+        "final_report_metric_observations": [
+          {
+            "metric": "cpu_usage",
+            "status": "normal",
+            "sample_count": 25,
+            "source": "dbpa_dool",
+            "unit": "percent",
+            "source_column": "total_cpu_usage_usr",
+            "scope": "database_host",
+            "time_basis": "seconds_since_first_source_sample",
+            "storage_key": "cpu_usage",
+            "alert_observations": [],
+            "is_abnormal": false,
+            "detector": "upstream_ks",
+            "statistic": 0.0,
+            "minimum": 0.862,
+            "maximum": 2.674,
+            "mean": 1.8102399999999996
+          },
+          {
+            "metric": "cpu_usage",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.862,
+            "maximum": 2.674,
+            "mean": 1.8102,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_usr",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_system_usage",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.188,
+            "maximum": 0.649,
+            "mean": 0.4402,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_sys",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_idle",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 96.659,
+            "maximum": 98.506,
+            "mean": 97.5018,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_idl",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_iowait",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.065,
+            "maximum": 0.746,
+            "mean": 0.2479,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_wai",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_steal",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_stl",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "node_procs_running",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 19.0,
+            "mean": 2.36,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_procs_blocked",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 4.0,
+            "mean": 0.6,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load1",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 2.33,
+            "mean": 1.472,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load5",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 0.72,
+            "mean": 0.4864,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load15",
+            "status": "available",
+            "sample_count": 25,
+            "minimum": 0.0,
+            "maximum": 0.27,
+            "mean": 0.1724,
+            "unit": "unknown",
+            "source": "recorded_case"
+          }
+        ],
+        "saved_root_cause": "Diagnosis Report:Root-cause analysis<br><br>**No specific root cause is established by the available evidence for the recorded 0–120-second case window.** No alerts were recorded.<br><br>Resource observations<br><br>- **CPU:** Across 25 samples, usage averaged **1.81%** and ranged from **0.862% to 2.674%**. System CPU averaged **0.4402%** (range **0.188–0.649%**), while idle averaged **97.50%** (range **96.659–98.506%**). I/O wait averaged **0.2479%** and peaked at **0.746%**; steal was **0%** throughout. These values do not support CPU saturation, substantial I/O-wait pressure, or CPU contention from other workloads. [1]<br>- **Load averages:** `node_load1` averaged **1.472** and peaked at **2.33**; `node_load5` averaged **0.4864** and peaked at **0.72**; `node_load15` averaged **0.1724** and peaked at **0.27**. The shorter-window load was higher than the longer-window values, suggesting a transient increase in runnable or uninterruptible work. However, units are unspecified, and CPU count/capacity and a baseline are unavailable, so the load values cannot be judged against host capacity or confirmed as saturation.<br>- **Processes:** Running processes averaged **2.36** and peaked at **19**; blocked processes averaged **0.6** and peaked at **4**. These peaks may indicate brief bursts of runnable work or tasks waiting on resources, respectively, but the units, timing of the peaks, and host baseline/capacity are unavailable. They do not establish sustained contention or identify its cause.<br><br>Cause assessment<br><br>- **Confirmed:** The supplied metrics do not support CPU pressure during the observed window. [1]<br>- **Unconfirmed:** A transient workload or resource wait is possible given the load and process peaks, but the observations do not identify the responsible resource or workload.<br>- **Query-plan or index issue:** A suboptimal query plan remains a possibility, but no specific slow query or execution plan was provided. [3] No index recommendations were returned; that does not establish an index-related cause or rule one out.<br>- **Other database or infrastructure causes:** The available results provide no measurements for areas such as memory, data-directory space, connections, or thread-pool usage, so these cannot be assessed or attributed as causes. [2]",
+        "model_task_counts": {
+          "assign_role": 1,
+          "mcts_action": 19,
+          "mcts_reflect": 4,
+          "mcts_vote": 4,
+          "expert_root_cause": 2,
+          "expert_solution": 2,
+          "summary": 2,
+          "review": 2,
+          "refine_root_cause": 1,
+          "label": 1,
+          "refine_solution": 1,
+          "": 2
+        },
+        "diagnosis_tokens": 87543,
+        "elapsed_seconds": 180.488,
+        "action_parse_retries": 0
+      }
+    },
+    {
+      "case_id": "dbpa-32-128-004659",
+      "reference_dbpa_category": "IO_Bottleneck",
+      "input_sha256": "efc56b602385a6f6355730d3ee352ff2dbd2f18a08d1b5fe221337c467fcfeff",
+      "recorded_alert_count": 0,
+      "before": {
+        "run_id": "20261129T193527266148Z",
+        "raw_directory": "results/private/20261129T193527266148Z",
+        "api_log_sha256": "6ce7782a3df966e9493b5de0a775d545130771040467c3648339f054a874d23c",
+        "input_sha256": "efc56b602385a6f6355730d3ee352ff2dbd2f18a08d1b5fe221337c467fcfeff",
+        "recorded_alert_count": 0,
+        "public_report": "cases/dbpa-32-128-004659/diagnosis.md",
+        "measured_metrics_seen": [
+          "cpu_idle",
+          "cpu_iowait",
+          "cpu_steal",
+          "cpu_system_usage",
+          "cpu_usage",
+          "node_load1",
+          "node_load15",
+          "node_load5",
+          "node_procs_blocked",
+          "node_procs_running"
+        ],
+        "recorded_metric_summaries": {
+          "cpu_usage": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_usage",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_usr",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_system_usage": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_system_usage",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 0.264,
+              "maximum": 7.132,
+              "mean": 5.1916,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_sys",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_idle": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_idle",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 49.755,
+              "maximum": 96.82,
+              "mean": 52.9452,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_idl",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_iowait": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_iowait",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 0.05,
+              "maximum": 1.66,
+              "mean": 0.7053,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_wai",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_steal": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_steal",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_stl",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "node_procs_running": {
+            "first_request_line": 17,
+            "value": {
+              "metric": "node_procs_running",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 33.0,
+              "maximum": 74.0,
+              "mean": 51.2083,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_procs_blocked": {
+            "first_request_line": 17,
+            "value": {
+              "metric": "node_procs_blocked",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 0.0,
+              "maximum": 4.0,
+              "mean": 1.0417,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load1": {
+            "first_request_line": 17,
+            "value": {
+              "metric": "node_load1",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 43.78,
+              "maximum": 51.11,
+              "mean": 47.9433,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load5": {
+            "first_request_line": 17,
+            "value": {
+              "metric": "node_load5",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 45.16,
+              "maximum": 47.33,
+              "mean": 46.2308,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load15": {
+            "first_request_line": 17,
+            "value": {
+              "metric": "node_load15",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 43.3,
+              "maximum": 44.3,
+              "mean": 43.7788,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          }
+        },
+        "direct_metric_observations": {
+          "cpu_usage": {
+            "first_request_line": 3,
+            "value": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 24,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-19-36-00/cpu_usage.html"
+            }
+          }
+        },
+        "metric_routes": [
+          {
+            "action_response_line": 2,
+            "role": "ConfigurationExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 32,
+            "observation_request_line": 3,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 24,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-19-36-00/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 8,
+            "role": "ConfigurationExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 93,
+            "observation_request_line": 9,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 24,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-19-36-00/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 15,
+            "role": "QueryExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 154,
+            "observation_request_line": 16,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 24,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-29-19-36-00/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          }
+        ],
+        "expert_window": "start_time is 0 and end_time is 115.",
+        "expert_action_requests": 13,
+        "requests_with_resolved_window": 13,
+        "role_assignment": {
+          "line": 1,
+          "response": "ConfigurationExpert QueryExpert WorkloadExpert"
+        },
+        "knowledge_dispatches": 3,
+        "empty_knowledge_dispatches": 0,
+        "retrieval_queries": 3,
+        "retrievals_with_hits": 3,
+        "retrieval_results": [
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 1.312,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.314,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "QueryExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.634,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.3033196032047272
+              },
+              {
+                "cause_name": "poor_query_plan",
+                "distance": 0.31141602993011475
+              }
+            ]
+          }
+        ],
+        "distinct_knowledge_messages_seen": 2,
+        "label_response": {
+          "line": 32,
+          "response": "None"
+        },
+        "normalized_labels": [
+          [],
+          0
+        ],
+        "refined_root_cause": {
+          "line": 31,
+          "response": "# Root-Cause Analysis\n\n## Observations\n\n- **CPU:** Across 24 samples, user CPU averaged **41.158%** (range **2.813–45.104%**); system CPU averaged **5.192%** (range **0.264–7.132%**). CPU idle averaged **52.945%** (range **49.755–96.82%**), while I/O wait averaged **0.705%** (range **0.05–1.66%**) and steal was **0%** throughout. The CPU detector classified usage as **normal**. These observations do not show sustained CPU saturation or substantial I/O wait. The samples are reported in seconds since the first sample, but no exact timestamps, host CPU capacity, or comparison baseline are provided.\n- **Load average:** `node_load1` averaged **47.94** (range **43.78–51.11**), `node_load5` averaged **46.23** (range **45.16–47.33**), and `node_load15` averaged **43.78** (range **43.3–44.3**). These are high absolute values, with the 1-minute maximum notably above the 5- and 15-minute averages, indicating a possible recent increase in runnable or uninterruptible work. However, load-average units and CPU-core capacity are not supplied, so the values cannot establish whether the host was overloaded.\n- **Processes:** Running processes averaged **51.21** and ranged from **33 to 74**; blocked processes averaged **1.04** and ranged from **0 to 4**. The running-process maximum is a notable peak, while blocked processes remained low in absolute count. Units, timestamps, and a baseline are unavailable, so the impact and timing of these changes cannot be determined.\n\n## Assessment\n\nThe expert findings and CPU detector do not support CPU contention as a confirmed cause. The high load averages and peak of 74 running processes are relevant signs of system activity, but without CPU capacity, units, and time-aligned evidence, they do not establish saturation or explain the anomaly. The low measured I/O wait and limited blocked-process counts likewise do not confirm an I/O bottleneck.\n\nMemory usage, data-directory space, and connection or thread-pool pressure were raised as possibilities, but no measurements for those metrics were provided. A suboptimal query plan is also possible, but no query or execution-plan evidence was provided; no index-related cause was identified.\n\n**Conclusion:** No root cause is confirmed by the available evidence."
+        },
+        "final_report_metric_observations": [
+          {
+            "metric": "cpu_usage",
+            "status": "normal",
+            "sample_count": 24,
+            "source": "dbpa_dool",
+            "unit": "percent",
+            "source_column": "total_cpu_usage_usr",
+            "scope": "database_host",
+            "time_basis": "seconds_since_first_source_sample",
+            "storage_key": "cpu_usage",
+            "alert_observations": [],
+            "is_abnormal": false,
+            "detector": "upstream_ks",
+            "statistic": 0.0,
+            "minimum": 2.813,
+            "maximum": 45.104,
+            "mean": 41.158
+          },
+          {
+            "metric": "cpu_usage",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 2.813,
+            "maximum": 45.104,
+            "mean": 41.158,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_usr",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_system_usage",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 0.264,
+            "maximum": 7.132,
+            "mean": 5.1916,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_sys",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_idle",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 49.755,
+            "maximum": 96.82,
+            "mean": 52.9452,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_idl",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_iowait",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 0.05,
+            "maximum": 1.66,
+            "mean": 0.7053,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_wai",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_steal",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_stl",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "node_procs_running",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 33.0,
+            "maximum": 74.0,
+            "mean": 51.2083,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_procs_blocked",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 0.0,
+            "maximum": 4.0,
+            "mean": 1.0417,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load1",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 43.78,
+            "maximum": 51.11,
+            "mean": 47.9433,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load5",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 45.16,
+            "maximum": 47.33,
+            "mean": 46.2308,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load15",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 43.3,
+            "maximum": 44.3,
+            "mean": 43.7788,
+            "unit": "unknown",
+            "source": "recorded_case"
+          }
+        ],
+        "saved_root_cause": "Root-Cause Analysis<br><br>Observations<br><br>- **CPU:** Across 24 samples, user CPU averaged **41.158%** (range **2.813–45.104%**); system CPU averaged **5.192%** (range **0.264–7.132%**). CPU idle averaged **52.945%** (range **49.755–96.82%**), while I/O wait averaged **0.705%** (range **0.05–1.66%**) and steal was **0%** throughout. The CPU detector classified usage as **normal**. These observations do not show sustained CPU saturation or substantial I/O wait. The samples are reported in seconds since the first sample, but no exact timestamps, host CPU capacity, or comparison baseline are provided. [1]<br><br>- **Load average:** `node_load1` averaged **47.94** (range **43.78–51.11**), `node_load5` averaged **46.23** (range **45.16–47.33**), and `node_load15` averaged **43.78** (range **43.3–44.3**). These are high absolute values, with the 1-minute maximum notably above the 5- and 15-minute averages, indicating a possible recent increase in runnable or uninterruptible work. However, load-average units and CPU-core capacity are not supplied, so the values cannot establish whether the host was overloaded.<br><br>- **Processes:** Running processes averaged **51.21** and ranged from **33 to 74**; blocked processes averaged **1.04** and ranged from **0 to 4**. The running-process maximum is a notable peak, while blocked processes remained low in absolute count. Units, timestamps, and a baseline are unavailable, so the impact and timing of these changes cannot be determined.<br><br>Assessment<br><br>The expert findings and CPU detector do not support CPU contention as a confirmed cause. The high load averages and peak of 74 running processes are relevant signs of system activity, but without CPU capacity, units, and time-aligned evidence, they do not establish saturation or explain the anomaly. The low measured I/O wait and limited blocked-process counts likewise do not confirm an I/O bottleneck. [1]<br><br>Memory usage, data-directory space, and connection or thread-pool pressure were raised as possibilities, but no measurements for those metrics were provided. A suboptimal query plan is also possible, but no query or execution-plan evidence was provided; no index-related cause was identified. [2][3]<br><br>**Conclusion:** No root cause is confirmed by the available evidence. [2]",
+        "model_task_counts": {
+          "assign_role": 1,
+          "mcts_action": 13,
+          "mcts_reflect": 4,
+          "mcts_vote": 4,
+          "expert_root_cause": 2,
+          "expert_solution": 2,
+          "summary": 2,
+          "review": 2,
+          "refine_root_cause": 1,
+          "label": 1,
+          "refine_solution": 1,
+          "": 2
+        },
+        "diagnosis_tokens": 49379,
+        "elapsed_seconds": 142.597,
+        "action_parse_retries": 0
+      },
+      "after": {
+        "run_id": "20261130T061136711913Z",
+        "raw_directory": "results/private/20261130T061136711913Z",
+        "api_log_sha256": "1b7d6edc13d211f471733b90941e857d8c06c0a36dec3101188d7cbdec252dfa",
+        "input_sha256": "efc56b602385a6f6355730d3ee352ff2dbd2f18a08d1b5fe221337c467fcfeff",
+        "recorded_alert_count": 0,
+        "public_report": "cases/dbpa-32-128-004659/diagnosis.md",
+        "measured_metrics_seen": [
+          "cpu_idle",
+          "cpu_iowait",
+          "cpu_steal",
+          "cpu_system_usage",
+          "cpu_usage",
+          "node_load1",
+          "node_load15",
+          "node_load5",
+          "node_procs_blocked",
+          "node_procs_running"
+        ],
+        "recorded_metric_summaries": {
+          "cpu_usage": {
+            "first_request_line": 3,
+            "value": {
+              "metric": "cpu_usage",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_usr",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_system_usage": {
+            "first_request_line": 3,
+            "value": {
+              "metric": "cpu_system_usage",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 0.264,
+              "maximum": 7.132,
+              "mean": 5.1916,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_sys",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_idle": {
+            "first_request_line": 3,
+            "value": {
+              "metric": "cpu_idle",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 49.755,
+              "maximum": 96.82,
+              "mean": 52.9452,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_idl",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_iowait": {
+            "first_request_line": 3,
+            "value": {
+              "metric": "cpu_iowait",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 0.05,
+              "maximum": 1.66,
+              "mean": 0.7053,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_wai",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "cpu_steal": {
+            "first_request_line": 3,
+            "value": {
+              "metric": "cpu_steal",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 0.0,
+              "maximum": 0.0,
+              "mean": 0.0,
+              "unit": "percent",
+              "source": "dbpa_dool",
+              "source_column": "total_cpu_usage_stl",
+              "time_basis": "seconds_since_first_source_sample"
+            }
+          },
+          "node_procs_running": {
+            "first_request_line": 25,
+            "value": {
+              "metric": "node_procs_running",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 33.0,
+              "maximum": 74.0,
+              "mean": 51.2083,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_procs_blocked": {
+            "first_request_line": 25,
+            "value": {
+              "metric": "node_procs_blocked",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 0.0,
+              "maximum": 4.0,
+              "mean": 1.0417,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load1": {
+            "first_request_line": 25,
+            "value": {
+              "metric": "node_load1",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 43.78,
+              "maximum": 51.11,
+              "mean": 47.9433,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load5": {
+            "first_request_line": 25,
+            "value": {
+              "metric": "node_load5",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 45.16,
+              "maximum": 47.33,
+              "mean": 46.2308,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          },
+          "node_load15": {
+            "first_request_line": 25,
+            "value": {
+              "metric": "node_load15",
+              "status": "available",
+              "sample_count": 24,
+              "minimum": 43.3,
+              "maximum": 44.3,
+              "mean": 43.7788,
+              "unit": "unknown",
+              "source": "recorded_case"
+            }
+          }
+        },
+        "direct_metric_observations": {
+          "cpu_usage": {
+            "first_request_line": 4,
+            "value": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 24,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-30-06-12-16/cpu_usage.html"
+            }
+          },
+          "memory_usage": {
+            "first_request_line": 8,
+            "value": {
+              "metric": "memory_usage",
+              "status": "missing_data",
+              "sample_count": 0,
+              "source": "recorded_case",
+              "unit": "unknown",
+              "reason": "The case does not contain a usable time series for this metric.",
+              "is_abnormal": null
+            }
+          },
+          "connection_usage": {
+            "first_request_line": 10,
+            "value": {
+              "metric": "connection_usage",
+              "status": "unknown_metric",
+              "is_abnormal": null
+            }
+          }
+        },
+        "metric_routes": [
+          {
+            "action_response_line": 3,
+            "role": "ConfigurationExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 42,
+            "observation_request_line": 4,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 24,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-30-06-12-16/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 7,
+            "role": "ConfigurationExpert",
+            "requested_metric": "memory_usage",
+            "dispatched_metric": "memory_usage",
+            "console_dispatch_line": 76,
+            "observation_request_line": 8,
+            "observation": {
+              "metric": "memory_usage",
+              "status": "missing_data",
+              "sample_count": 0,
+              "source": "recorded_case",
+              "unit": "unknown",
+              "reason": "The case does not contain a usable time series for this metric.",
+              "is_abnormal": null
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 9,
+            "role": "ConfigurationExpert",
+            "requested_metric": "connection_usage",
+            "dispatched_metric": "connection_usage",
+            "console_dispatch_line": 90,
+            "observation_request_line": 10,
+            "observation": {
+              "metric": "connection_usage",
+              "status": "unknown_metric",
+              "is_abnormal": null
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 13,
+            "role": "ConfigurationExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 109,
+            "observation_request_line": 14,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 24,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-30-06-12-16/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 15,
+            "role": "ConfigurationExpert",
+            "requested_metric": "memory_usage",
+            "dispatched_metric": "memory_usage",
+            "console_dispatch_line": 123,
+            "observation_request_line": 16,
+            "observation": {
+              "metric": "memory_usage",
+              "status": "missing_data",
+              "sample_count": 0,
+              "source": "recorded_case",
+              "unit": "unknown",
+              "reason": "The case does not contain a usable time series for this metric.",
+              "is_abnormal": null
+            },
+            "request_matches_dispatch": true
+          },
+          {
+            "action_response_line": 26,
+            "role": "QueryExpert",
+            "requested_metric": "cpu_usage",
+            "dispatched_metric": "cpu_usage",
+            "console_dispatch_line": 234,
+            "observation_request_line": 27,
+            "observation": {
+              "metric": "cpu_usage",
+              "status": "normal",
+              "sample_count": 24,
+              "source": "dbpa_dool",
+              "unit": "percent",
+              "source_column": "total_cpu_usage_usr",
+              "scope": "database_host",
+              "time_basis": "seconds_since_first_source_sample",
+              "storage_key": "cpu_usage",
+              "alert_observations": [],
+              "is_abnormal": false,
+              "detector": "upstream_ks",
+              "statistic": 0.0,
+              "minimum": 2.813,
+              "maximum": 45.104,
+              "mean": 41.158,
+              "chart": "[chart] /workspace/.runtime/DB-GPT-upstream/alert_results/2026-11-30-06-12-16/cpu_usage.html"
+            },
+            "request_matches_dispatch": true
+          }
+        ],
+        "expert_window": "start_time is 0 and end_time is 115.",
+        "expert_action_requests": 24,
+        "requests_with_resolved_window": 24,
+        "role_assignment": {
+          "line": 1,
+          "response": "QueryExpert WorkloadExpert ConfigurationExpert"
+        },
+        "knowledge_dispatches": 13,
+        "empty_knowledge_dispatches": 0,
+        "retrieval_queries": 13,
+        "retrievals_with_hits": 13,
+        "retrieval_results": [
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 1.538,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.392,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23071593046188354
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28236153721809387
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.268,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.227,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23071593046188354
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28236153721809387
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.246,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.336,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.231,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.293,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.247,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "ConfigurationExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.269,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.23093169927597046
+              },
+              {
+                "cause_name": "workload_contention",
+                "distance": 0.28292611241340637
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "QueryExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.756,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.3033196032047272
+              },
+              {
+                "cause_name": "poor_query_plan",
+                "distance": 0.31141602993011475
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "QueryExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.208,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.3031662106513977
+              },
+              {
+                "cause_name": "poor_query_plan",
+                "distance": 0.3106963336467743
+              }
+            ]
+          },
+          {
+            "query": "['node_procs_running', 'node_procs_blocked', 'node_load1', 'node_load5', 'node_load15', 'cpu_usage', 'cpu_system_usage', 'cpu_idle', 'cpu_iowait', 'cpu_steal']",
+            "expert": "QueryExpert",
+            "top_k": 2,
+            "threshold": 0.4,
+            "seconds": 0.267,
+            "results": [
+              {
+                "cause_name": "cpu_resource_contention",
+                "distance": 0.3033196032047272
+              },
+              {
+                "cause_name": "poor_query_plan",
+                "distance": 0.31141602993011475
+              }
+            ]
+          }
+        ],
+        "distinct_knowledge_messages_seen": 2,
+        "label_response": {
+          "line": 43,
+          "response": "None"
+        },
+        "normalized_labels": [
+          [],
+          0
+        ],
+        "refined_root_cause": {
+          "line": 42,
+          "response": "# Root-Cause Analysis\n\n## Findings\n\nNo alerts were recorded for this case. The available metrics do not establish a confirmed root cause.\n\n- **CPU:** Across 24 samples, user CPU ranged from **2.813% to 45.104%** (mean **41.158%**); system CPU ranged from **0.264% to 7.132%** (mean **5.192%**). CPU idle ranged from **49.755% to 96.82%** (mean **52.945%**), while I/O wait was low at **0.05%–1.66%** (mean **0.705%**). Steal time was **0%** throughout. These observations do not indicate sustained CPU saturation or significant CPU time waiting on I/O. The samples show a wide range in user CPU and idle, but timestamps and finer-grained data are unavailable to characterize the timing or duration of changes. CPU capacity and workload baseline are also not provided.\n- **Load averages:** `node_load1` ranged from **43.78 to 51.11** (mean **47.943**); `node_load5` ranged from **45.16 to 47.33** (mean **46.231**); and `node_load15` ranged from **43.3 to 44.3** (mean **43.779**). The 1-minute maximum is higher than the 5- and 15-minute maxima, suggesting a short-lived increase relative to longer windows. However, the units, CPU/core capacity, and baseline are not provided, so these values cannot be classified as high relative to host capacity or attributed to CPU pressure. Their coexistence with substantial measured CPU idle makes load alone insufficient to establish saturation.\n- **Processes:** `node_procs_running` ranged from **33 to 74** (mean **51.208**), and `node_procs_blocked` from **0 to 4** (mean **1.042**). The running-process maximum and blocked-process peak could reflect increased runnable work or brief waits, respectively, but units/context and sample-level timing are unavailable. These observations do not establish a sustained process or I/O bottleneck.\n- **Memory:** **Missing data**; the case contains no usable memory time series. Memory pressure therefore cannot be assessed.\n- **Connections:** `connection_usage` is an **unknown metric**. This does not provide evidence for or against connection pressure.\n- **Query execution:** A potentially suboptimal query plan was proposed as a possible explanation for slow SQL, but no specific query, execution plan, or case-window query evidence is available to confirm it.\n\n## Conclusion\n\nThe evidence does not identify a confirmed root cause. CPU measurements do not support sustained CPU saturation; the load and process values warrant context but cannot be interpreted against host capacity or baseline. Query-plan inefficiency remains a hypothesis, while memory and connection pressure cannot be determined from the available data."
+        },
+        "final_report_metric_observations": [
+          {
+            "metric": "cpu_usage",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 2.813,
+            "maximum": 45.104,
+            "mean": 41.158,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_usr",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_system_usage",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 0.264,
+            "maximum": 7.132,
+            "mean": 5.1916,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_sys",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_idle",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 49.755,
+            "maximum": 96.82,
+            "mean": 52.9452,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_idl",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_iowait",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 0.05,
+            "maximum": 1.66,
+            "mean": 0.7053,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_wai",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_steal",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 0.0,
+            "maximum": 0.0,
+            "mean": 0.0,
+            "unit": "percent",
+            "source": "dbpa_dool",
+            "source_column": "total_cpu_usage_stl",
+            "time_basis": "seconds_since_first_source_sample"
+          },
+          {
+            "metric": "cpu_usage",
+            "status": "normal",
+            "sample_count": 24,
+            "source": "dbpa_dool",
+            "unit": "percent",
+            "source_column": "total_cpu_usage_usr",
+            "scope": "database_host",
+            "time_basis": "seconds_since_first_source_sample",
+            "storage_key": "cpu_usage",
+            "alert_observations": [],
+            "is_abnormal": false,
+            "detector": "upstream_ks",
+            "statistic": 0.0,
+            "minimum": 2.813,
+            "maximum": 45.104,
+            "mean": 41.158
+          },
+          {
+            "metric": "memory_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "is_abnormal": null
+          },
+          {
+            "metric": "connection_usage",
+            "status": "unknown_metric",
+            "is_abnormal": null
+          },
+          {
+            "metric": "node_procs_running",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 33.0,
+            "maximum": 74.0,
+            "mean": 51.2083,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_procs_blocked",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 0.0,
+            "maximum": 4.0,
+            "mean": 1.0417,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load1",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 43.78,
+            "maximum": 51.11,
+            "mean": 47.9433,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load5",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 45.16,
+            "maximum": 47.33,
+            "mean": 46.2308,
+            "unit": "unknown",
+            "source": "recorded_case"
+          },
+          {
+            "metric": "node_load15",
+            "status": "available",
+            "sample_count": 24,
+            "minimum": 43.3,
+            "maximum": 44.3,
+            "mean": 43.7788,
+            "unit": "unknown",
+            "source": "recorded_case"
+          }
+        ],
+        "saved_root_cause": "Diagnosis Report:Root-Cause Analysis<br><br>Findings<br><br>No alerts were recorded for this case. The available metrics do not establish a confirmed root cause. [2]<br><br>- **CPU:** Across 24 samples, user CPU ranged from **2.813% to 45.104%** (mean **41.158%**); system CPU ranged from **0.264% to 7.132%** (mean **5.192%**). CPU idle ranged from **49.755% to 96.82%** (mean **52.945%**), while I/O wait was low at **0.05%–1.66%** (mean **0.705%**). Steal time was **0%** throughout. These observations do not indicate sustained CPU saturation or significant CPU time waiting on I/O. The samples show a wide range in user CPU and idle, but timestamps and finer-grained data are unavailable to characterize the timing or duration of changes. CPU capacity and workload baseline are also not provided. [1]<br><br>- **Load averages:** `node_load1` ranged from **43.78 to 51.11** (mean **47.943**); `node_load5` ranged from **45.16 to 47.33** (mean **46.231**); and `node_load15` ranged from **43.3 to 44.3** (mean **43.779**). The 1-minute maximum is higher than the 5- and 15-minute maxima, suggesting a short-lived increase relative to longer windows. However, the units, CPU/core capacity, and baseline are not provided, so these values cannot be classified as high relative to host capacity or attributed to CPU pressure. Their coexistence with substantial measured CPU idle makes load alone insufficient to establish saturation.<br><br>- **Processes:** `node_procs_running` ranged from **33 to 74** (mean **51.208**), and `node_procs_blocked` from **0 to 4** (mean **1.042**). The running-process maximum and blocked-process peak could reflect increased runnable work or brief waits, respectively, but units/context and sample-level timing are unavailable. These observations do not establish a sustained process or I/O bottleneck.<br><br>- **Memory:** **Missing data**; the case contains no usable memory time series. Memory pressure therefore cannot be assessed. [2]<br><br>- **Connections:** `connection_usage` is an **unknown metric**. This does not provide evidence for or against connection pressure. [2]<br><br>- **Query execution:** A potentially suboptimal query plan was proposed as a possible explanation for slow SQL, but no specific query, execution plan, or case-window query evidence is available to confirm it. [3]<br><br>Conclusion<br><br>The evidence does not identify a confirmed root cause. CPU measurements do not support sustained CPU saturation; the load and process values warrant context but cannot be interpreted against host capacity or baseline. Query-plan inefficiency remains a hypothesis, while memory and connection pressure cannot be determined from the available data. [1][2][3]",
+        "model_task_counts": {
+          "assign_role": 1,
+          "mcts_action": 24,
+          "mcts_reflect": 4,
+          "mcts_vote": 4,
+          "expert_root_cause": 2,
+          "expert_solution": 2,
+          "summary": 2,
+          "review": 2,
+          "refine_root_cause": 1,
+          "label": 1,
+          "refine_solution": 1,
+          "": 2
+        },
+        "diagnosis_tokens": 126891,
+        "elapsed_seconds": 163.048,
+        "action_parse_retries": 0
+      }
+    }
+  ]
+}

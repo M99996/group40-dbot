@@ -1,0 +1,184 @@
+{
+  "phase": "control_before",
+  "schema": "fw_b0",
+  "window": [
+    1796070385.4478745,
+    1796070385.6693723
+  ],
+  "metrics": {
+    "calls": 768,
+    "index_count": 1,
+    "median_client_ms": 0.207503,
+    "p95_client_ms": 0.286496,
+    "mean_wal_bytes_per_statement": 193.3438
+  },
+  "plan": {
+    "statement_sql": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 50226",
+    "explain_sql": "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 50226",
+    "result": {
+      "Plan": {
+        "Node Type": "ModifyTable",
+        "Operation": "Update",
+        "Parallel Aware": false,
+        "Relation Name": "aa",
+        "Alias": "aa",
+        "Startup Cost": 0.29,
+        "Total Cost": 8.33,
+        "Plan Rows": 1,
+        "Plan Width": 432,
+        "Actual Startup Time": 0.027,
+        "Actual Total Time": 0.027,
+        "Actual Rows": 0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 4,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Parent Relationship": "Member",
+            "Parallel Aware": false,
+            "Scan Direction": "Forward",
+            "Index Name": "i_id",
+            "Relation Name": "aa",
+            "Alias": "aa",
+            "Startup Cost": 0.29,
+            "Total Cost": 8.33,
+            "Plan Rows": 1,
+            "Plan Width": 432,
+            "Actual Startup Time": 0.014,
+            "Actual Total Time": 0.016,
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Index Cond": "(id = 50226)",
+            "Rows Removed by Index Recheck": 0,
+            "Shared Hit Blocks": 3,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning Time": 0.059,
+      "Triggers": [],
+      "Execution Time": 0.044
+    }
+  },
+  "samples": [
+    {
+      "at": 1796070385.4819937,
+      "statement_latency_ms": 0.2085745,
+      "wal_bytes_per_statement": 181.375,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.4976296,
+      "statement_latency_ms": 0.2080835,
+      "wal_bytes_per_statement": 184.125,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.515057,
+      "statement_latency_ms": 0.2326195,
+      "wal_bytes_per_statement": 186.625,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.5311394,
+      "statement_latency_ms": 0.20776850000000002,
+      "wal_bytes_per_statement": 190.875,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.5484033,
+      "statement_latency_ms": 0.2189195,
+      "wal_bytes_per_statement": 191.0,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.5648758,
+      "statement_latency_ms": 0.2256565,
+      "wal_bytes_per_statement": 190.5,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.5817628,
+      "statement_latency_ms": 0.218864,
+      "wal_bytes_per_statement": 197.75,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.5983076,
+      "statement_latency_ms": 0.21111950000000002,
+      "wal_bytes_per_statement": 195.875,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.6112494,
+      "statement_latency_ms": 0.1634555,
+      "wal_bytes_per_statement": 198.625,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.6261082,
+      "statement_latency_ms": 0.20176650000000002,
+      "wal_bytes_per_statement": 200.0,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.642163,
+      "statement_latency_ms": 0.218143,
+      "wal_bytes_per_statement": 200.5,
+      "pg_stat_database_tup_returned": 60046423,
+      "pg_stat_database_tup_updated": 1564
+    },
+    {
+      "at": 1796070385.6670957,
+      "statement_latency_ms": 0.197329,
+      "wal_bytes_per_statement": 202.875,
+      "pg_stat_database_tup_returned": 60119698,
+      "pg_stat_database_tup_updated": 2345
+    }
+  ],
+  "catalog": {
+    "database_evidence_context": {
+      "database": "dbot_index_lab",
+      "schema": "fw_b0",
+      "observed_at": "2026-11-30T20:26:25.445120+00:00",
+      "plan_kind": "estimated",
+      "transaction_read_only": true
+    },
+    "execution_plans": [],
+    "existing_indexes": [
+      {
+        "schema": "fw_b0",
+        "table": "aa",
+        "name": "i_id",
+        "definition": "CREATE INDEX i_id ON fw_b0.aa USING btree (id)"
+      }
+    ]
+  }
+}

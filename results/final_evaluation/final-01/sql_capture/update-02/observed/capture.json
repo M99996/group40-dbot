@@ -1,0 +1,232 @@
+{
+  "phase": "observed",
+  "schema": "fw_a1",
+  "window": [
+    1796070206.0753167,
+    1796070206.345829
+  ],
+  "metrics": {
+    "calls": 768,
+    "index_count": 9,
+    "median_client_ms": 0.276196,
+    "p95_client_ms": 0.405608,
+    "mean_wal_bytes_per_statement": 1330.1458
+  },
+  "plan": {
+    "statement_sql": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 25420",
+    "explain_sql": "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 25420",
+    "result": {
+      "Plan": {
+        "Node Type": "ModifyTable",
+        "Operation": "Update",
+        "Parallel Aware": false,
+        "Relation Name": "aa",
+        "Alias": "aa",
+        "Startup Cost": 0.29,
+        "Total Cost": 8.32,
+        "Plan Rows": 1,
+        "Plan Width": 432,
+        "Actual Startup Time": 0.046,
+        "Actual Total Time": 0.046,
+        "Actual Rows": 0,
+        "Actual Loops": 1,
+        "Shared Hit Blocks": 30,
+        "Shared Read Blocks": 0,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0,
+        "Plans": [
+          {
+            "Node Type": "Index Scan",
+            "Parent Relationship": "Member",
+            "Parallel Aware": false,
+            "Scan Direction": "Forward",
+            "Index Name": "i_id",
+            "Relation Name": "aa",
+            "Alias": "aa",
+            "Startup Cost": 0.29,
+            "Total Cost": 8.32,
+            "Plan Rows": 1,
+            "Plan Width": 432,
+            "Actual Startup Time": 0.006,
+            "Actual Total Time": 0.007,
+            "Actual Rows": 1,
+            "Actual Loops": 1,
+            "Index Cond": "(id = 25420)",
+            "Rows Removed by Index Recheck": 0,
+            "Shared Hit Blocks": 3,
+            "Shared Read Blocks": 0,
+            "Shared Dirtied Blocks": 0,
+            "Shared Written Blocks": 0,
+            "Local Hit Blocks": 0,
+            "Local Read Blocks": 0,
+            "Local Dirtied Blocks": 0,
+            "Local Written Blocks": 0,
+            "Temp Read Blocks": 0,
+            "Temp Written Blocks": 0
+          }
+        ]
+      },
+      "Planning Time": 0.03,
+      "Triggers": [],
+      "Execution Time": 0.056
+    }
+  },
+  "samples": [
+    {
+      "at": 1796070206.118107,
+      "statement_latency_ms": 0.2958925,
+      "wal_bytes_per_statement": 1312.0,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.1392827,
+      "statement_latency_ms": 0.287412,
+      "wal_bytes_per_statement": 1326.0,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.1599479,
+      "statement_latency_ms": 0.2791215,
+      "wal_bytes_per_statement": 1318.0,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.1799326,
+      "statement_latency_ms": 0.270115,
+      "wal_bytes_per_statement": 1337.625,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.2004282,
+      "statement_latency_ms": 0.27115599999999995,
+      "wal_bytes_per_statement": 1318.625,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.221101,
+      "statement_latency_ms": 0.2882085,
+      "wal_bytes_per_statement": 1337.75,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.2402973,
+      "statement_latency_ms": 0.263487,
+      "wal_bytes_per_statement": 1331.25,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.2618086,
+      "statement_latency_ms": 0.28500749999999997,
+      "wal_bytes_per_statement": 1319.75,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.2826583,
+      "statement_latency_ms": 0.29237599999999997,
+      "wal_bytes_per_statement": 1332.875,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.3047285,
+      "statement_latency_ms": 0.312679,
+      "wal_bytes_per_statement": 1336.875,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.3238893,
+      "statement_latency_ms": 0.25601300000000005,
+      "wal_bytes_per_statement": 1344.125,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    },
+    {
+      "at": 1796070206.3438954,
+      "statement_latency_ms": 0.2696985,
+      "wal_bytes_per_statement": 1346.875,
+      "pg_stat_database_tup_returned": 59975279,
+      "pg_stat_database_tup_updated": 783
+    }
+  ],
+  "catalog": {
+    "database_evidence_context": {
+      "database": "dbot_index_lab",
+      "schema": "fw_a1",
+      "observed_at": "2026-11-30T20:23:26.071668+00:00",
+      "plan_kind": "estimated",
+      "transaction_read_only": true
+    },
+    "execution_plans": [],
+    "existing_indexes": [
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_01",
+        "definition": "CREATE INDEX i_01 ON fw_a1.aa USING btree (name0)"
+      },
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_02",
+        "definition": "CREATE INDEX i_02 ON fw_a1.aa USING btree (name0)"
+      },
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_03",
+        "definition": "CREATE INDEX i_03 ON fw_a1.aa USING btree (name0)"
+      },
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_04",
+        "definition": "CREATE INDEX i_04 ON fw_a1.aa USING btree (name0)"
+      },
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_05",
+        "definition": "CREATE INDEX i_05 ON fw_a1.aa USING btree (name0)"
+      },
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_06",
+        "definition": "CREATE INDEX i_06 ON fw_a1.aa USING btree (name0)"
+      },
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_07",
+        "definition": "CREATE INDEX i_07 ON fw_a1.aa USING btree (name0)"
+      },
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_08",
+        "definition": "CREATE INDEX i_08 ON fw_a1.aa USING btree (name0)"
+      },
+      {
+        "schema": "fw_a1",
+        "table": "aa",
+        "name": "i_id",
+        "definition": "CREATE INDEX i_id ON fw_a1.aa USING btree (id)"
+      }
+    ]
+  }
+}

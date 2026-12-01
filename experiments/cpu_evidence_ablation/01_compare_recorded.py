@@ -125,7 +125,8 @@ def compare_case(number, case, hashes, cpu_query, lookup, flatten, format_alert)
                         f"01_inputs/case-{number}-{name}.json")
         files[filename] = payload
         scope = {"anomaly": dict(evidence, exceptions=flatten(evidence)),
-                 "json": json, "lookup_recorded_metric": lookup, "prometheus_metrics": {"cpu_usage": cpu_query}}
+                 "json": json, "lookup_recorded_metric": lookup, "prometheus_metrics": {"cpu_usage": cpu_query},
+                 "record_metric_observations": lambda _: None}
         tool = native_function("multiagents/tools/metric_monitor/api.py", "whether_is_abnormal_metric", scope)
         observation = lookup(evidence, "cpu_usage", cpu_query)
         if observation["status"] != "missing_data":

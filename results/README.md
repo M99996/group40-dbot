@@ -5,6 +5,8 @@ Its three historical diagnoses and supporting records are now together,
 organized by preparation, runs, analysis, and checkpoint.
 See the [experiment scripts guide](../experiments/README.md) for the
 corresponding script directories.
+Use the [historical tests index](affected_tests.md) to find the batches
+affected by each diagnosed issue and the retest associated with each fix.
 
 ## Case 2: three runs of the same input case
 
@@ -32,17 +34,17 @@ and summaries provide entry points in a downloaded checkout.
 | [knowledge_index/](knowledge_index/README.md) | Two saved knowledge builds, grouped by setup, with build records and Chinese result analysis |
 | [cpu_metric_verification/](cpu_metric_verification/README.md) | Separate CPU capture and metric verification, grouped by preparation, capture, verification, and analysis |
 | [cpu_evidence_ablation/](cpu_evidence_ablation/README.md) | Offline CPU evidence and live Luna comparisons for recorded Cases 2 and 5 |
+| [dbpa_cpu_conversion/](dbpa_cpu_conversion/README.md) | DBPA PostgreSQL archive, schema audit, converted CPU windows, and native reader checks |
 | [label_extraction_retest/](label_extraction_retest/README.md) | Reporter prompt comparison, paired replays, and full diagnosis checks for Cases 2 and 5 |
 | [offline-audit-20261126/](offline-audit-20261126/) | Five-case data audit, retrospective case-2 scoring, and scorer checks |
-| [five_case_baseline/](five_case_baseline/) | Numbered five-case workflow; [baseline-01 English analysis](five_case_baseline/baseline-01/analysis.txt) and [scores](five_case_baseline/baseline-01/score.json) |
+| [five_case_baseline/](five_case_baseline/) | [Historical baseline](five_case_baseline/baseline-01/analysis.txt) and [current five-case regression](five_case_baseline/current-regression-01/regression-review.md) |
 | [Action retry retest](../experiments/five_case_baseline/action_retry_retest/README.txt) | New batches under five_case_baseline/ with a separate case-4 smoke check and English before/after comparison |
 | [process_evaluation/](process_evaluation/) | [Per-root-cause scoring rubric](process_evaluation/01_root_cause_rubric.md), [Case 5 annotation](process_evaluation/02_case_5_annotation.md), and [Cases 1–4 annotations](process_evaluation/03_cases_1_to_4_annotations.md) |
 | private/ | Default destination for new raw diagnosis runs; historical case-2 runs have moved into their experiment |
 
 The shared index corpus files are read by current scripts from knowledge_index/.
 Producers and consumers use the grouped paths in experiments/result_paths.py.
-The actual vector stores remain under .runtime/. The results root now contains
-only this guide and grouped directories. The five-case workflow is described in
+The actual vector stores remain under .runtime/. The five-case workflow is described in
 [README.txt](../experiments/five_case_baseline/README.txt).
 
 ## New runs

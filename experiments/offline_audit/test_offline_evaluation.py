@@ -1,20 +1,25 @@
 """Check diagnostic input and scoring boundaries without network."""
 
+import ast
+import bdb
 from contextlib import redirect_stdout
 import copy
 from datetime import datetime, timedelta
+import hashlib
 import io
 import json
+import os
 from pathlib import Path
 import re
 import runpy
+from string import Template
 import subprocess
 import sys
 import tempfile
 import time
 from types import SimpleNamespace
 import unittest
-from unittest.mock import Mock, patch
+from unittest.mock import AsyncMock, Mock, patch
 
 from dateutil import parser, tz
 import numpy as np
@@ -29,6 +34,16 @@ from evaluate_offline import (
 )
 from prepare_runtime import ALLOWED_INPUT_FIELDS, DIAGNOSTIC_INPUT_MODE, prepare_case
 import run_case
+
+
+METRIC_DATA = runpy.run_path(str(SOURCE / "prometheus_service_docker/metric_data.py"))
+CPU_MODE_METRICS = METRIC_DATA["CPU_MODE_METRICS"]
+ALERT_CONTEXT = runpy.run_path(str(SOURCE / "multiagents/prompt_templates/alert_context.py"))
+NO_RECORDED_ALERTS = ALERT_CONTEXT["NO_RECORDED_ALERTS"]
+add_no_alert_notice = ALERT_CONTEXT["add_no_alert_notice"]
+DATABASE_EVIDENCE = runpy.run_path(str(SOURCE / "multiagents/tools/database_evidence.py"))
+format_recorded_database_evidence = DATABASE_EVIDENCE["format_recorded_database_evidence"]
+DATABASE_EVIDENCE_HEADING = DATABASE_EVIDENCE["DATABASE_EVIDENCE_HEADING"]
 
 
 class EvaluationTests(unittest.TestCase):
@@ -222,6 +237,9 @@ class CaseInputBoundaryTests(unittest.TestCase):
                                     .read_text(encoding="utf-8"))
             scope = dict(args=SimpleNamespace(anomaly_file=path), json=json, np=np, copy=copy,
                          anomaly=anomaly, lookup_recorded_metric=lookup, detect_anomalies=detector, LANGUAGE="en",
+                         format_recorded_database_evidence=format_recorded_database_evidence,
+                         CPU_MODE_METRICS=CPU_MODE_METRICS,
+                         record_metric_observations=METRIC_DATA["record_metric_observations"],
                          prometheus_metrics={key: [row["query"] for row in value] if isinstance(value, list)
                                              else value["query"] for key, value in config.items()},
                          fetch_expert_kb_names=lambda: ["CpuExpert"], search_docs=search,
@@ -229,7 +247,8 @@ class CaseInputBoundaryTests(unittest.TestCase):
                          generate_prometheus_chart_content=lambda *args, **kwargs: "")
             for name in ("get_workload_sqls", "get_slow_queries", "obtain_values_of_metrics", "processed_values"):
                 native_function("multiagents/tools/metrics.py", name, scope)
-            for name in ("metric_analysis_results", "workload_analysis_results", "slow_query_analysis_results"):
+            for name in ("_recorded_metric_summaries", "_match_metric_knowledge", "metric_analysis_results",
+                         "workload_analysis_results", "slow_query_analysis_results"):
                 native_function("multiagents/tools/metric_monitor/anomaly_analysis.py", name, scope)
             api = "multiagents/tools/metric_monitor/api.py"
             monitor = native_function(api, "whether_is_abnormal_metric", scope)
@@ -266,6 +285,313 @@ class CaseInputBoundaryTests(unittest.TestCase):
 
 
 class NativeAuditTests(unittest.TestCase):
+    def test_slow_sql_survives_empty_knowledge_retrieval(self):
+        source = "multiagents/tools/metric_monitor/anomaly_analysis.py"
+        search = Mock(return_value=[])
+        summarize = native_function(source, "slow_query_analysis_results", dict(
+            LANGUAGE="en", get_slow_queries=lambda _: ["SELECT 42"], search_docs=search,
+        ))
+        evidence, knowledge = summarize("query", "QueryExpert", "0")
+        self.assertIn("SELECT 42", evidence)
+        self.assertEqual(knowledge, [])
+        search.assert_called_once_with("slow query", knowledge_base_name="QueryExpert", top_k=2, score_threshold=0.4)
+
+    def test_recorded_database_evidence_distinguishes_missing_invalid_and_empty(self):
+        def parsed(case):
+            return json.loads(format_recorded_database_evidence(case).splitlines()[1])
+
+        absent = parsed({})
+        for field in ("execution_plans", "existing_indexes"):
+            self.assertEqual(absent[field]["status"], "missing_data")
+        case = {"execution_plans": [{"sql": "SELECT 42", "plan": {"Node Type": "Result"}}], "existing_indexes": [],
+                "database_evidence_context": {"plan_kind": "estimated", "source_label": "__WITHHELD_REFERENCE__"}}
+        evidence = parsed(case)
+        self.assertEqual(evidence["execution_plans"]["entries"], case["execution_plans"])
+        self.assertEqual(evidence["existing_indexes"], {"status": "available", "entries": []})
+        self.assertEqual(evidence["context"], {"plan_kind": "estimated"})
+        self.assertEqual(parsed({"existing_indexes": ["not a catalog row"]})["existing_indexes"]["status"], "invalid_data")
+
+    def test_index_advisor_reports_missing_workload_and_uses_a_read_only_connection(self):
+        source = "multiagents/tools/index_advisor/api.py"
+        connector, connect = Mock(), Mock()
+        connect.return_value = connector
+        settings = {"dbname": "configured"}
+        workload = Mock(return_value=[])
+        scope = dict(ast=ast, json=json, get_workload_statistics=workload, POSTGRESQL_CONFIG=settings,
+                     PostgresDatabaseConnector=connect, advisor="db2advis",
+                     selec_com=SimpleNamespace(get_columns_from_db=Mock(return_value=([], [], {}))),
+                     get_index_result=Mock(return_value=(["table#column"], 20, 10)))
+        advise = native_function(source, "optimize_index_selection", scope)
+        self.assertEqual(json.loads(advise(0, 5))["status"], "missing_data")
+        connect.assert_not_called()
+        workload.return_value = [{"dbname": "recorded", "sql": "SELECT 42", "calls": 1}]
+        result = json.loads(advise(0, 5))
+        connect.assert_called_once_with({"postgresql": {"dbname": "recorded"}}, autocommit=True, readonly=True)
+        connector.close.assert_called_once()
+        self.assertEqual(result["recommended_indexes"][0]["indexes"], ["table#column"])
+        self.assertEqual(settings, {"dbname": "configured"})
+
+    def test_index_evaluation_only_cleans_up_hypothetical_indexes(self):
+        base = "multiagents/tools/index_advisor/index_selection"
+        constructor = native_function(f"{base}/selection_algorithms/selection_algorithm.py", "__init__",
+                                      dict(logging=Mock(), CostEvaluation=Mock()), owner="SelectionAlgorithm")
+        instance, connector = SimpleNamespace(), Mock()
+        constructor(instance, connector, {})
+        self.assertEqual(connector.mock_calls, [])
+
+        make_plan = native_function(f"{base}/selection_utils/postgres_dbms.py", "get_ind_plan", {},
+                                    owner="PostgresDatabaseConnector")
+        connector.exec_fetch.return_value = ([{"Plan": {"Total Cost": 10}}],)
+        with self.assertRaisesRegex(ValueError, "hypothetical"):
+            make_plan(connector, "SELECT 42", [], mode="real")
+        self.assertEqual(connector.mock_calls, [])
+        self.assertEqual(make_plan(connector, "SELECT 42", []), {"Total Cost": 10})
+        connector.drop_hypo_indexes.assert_called_once()
+        connector.drop_indexes.assert_not_called()
+
+    def test_alert_free_retrieval_uses_recorded_metric_names_and_exposes_measurements(self):
+        _, lookup, _ = native_helpers()
+        search = Mock(return_value=[SimpleNamespace(metadata={"desc": "A possible mechanism."})])
+        case = {
+            "alerts": [], "workload": {}, "exceptions": {"cpu": {"node_load1": [2.0, 3.0]}},
+            "metric_series": {"cpu_iowait": {"values": [0.05, 1.66], "timestamps": [0, 5],
+                                             "time_basis": "seconds_since_first_source_sample", "unit": "percent"}},
+        }
+        scope = dict(anomaly=case, lookup_recorded_metric=lookup, search_docs=search, LANGUAGE="en",
+                     json=json, copy=copy, CPU_MODE_METRICS=CPU_MODE_METRICS,
+                     record_metric_observations=METRIC_DATA["record_metric_observations"],
+                     prometheus_metrics={"cpu_metrics": ['node_load1{instance="local"}']},
+                     get_workload_sqls=lambda _: {})
+        path = "multiagents/tools/metric_monitor/anomaly_analysis.py"
+        for name in ("_recorded_metric_summaries", "_match_metric_knowledge", "metric_analysis_results",
+                     "workload_analysis_results"):
+            native_function(path, name, scope)
+        evidence, charts, knowledge = scope["metric_analysis_results"]("cpu", "CpuExpert", "", "0", False, "0", "5")
+        evidence_line = evidence.splitlines()[0].removeprefix("Recorded metric summaries: ")
+        metrics = {row["metric"]: row for row in json.loads(evidence_line)}
+        self.assertEqual(set(metrics), {"node_load1", "cpu_iowait"})
+        self.assertEqual(metrics["cpu_iowait"]["maximum"], 1.66)
+        self.assertEqual(metrics["cpu_iowait"]["unit"], "percent")
+        self.assertEqual(metrics["node_load1"]["sample_count"], 2)
+        self.assertIn("General diagnostic knowledge", evidence)
+        self.assertEqual(charts, [])
+        self.assertEqual(len(knowledge), 1)
+        workload, knowledge = scope["workload_analysis_results"]("cpu", "CpuExpert", "0")
+        self.assertIn("No SQL workload was recorded", workload)
+        self.assertEqual(knowledge, [])
+        search.assert_called_once_with("['node_load1', 'cpu_iowait']", knowledge_base_name="CpuExpert",
+                                       top_k=2, score_threshold=0.4)
+        self.assertEqual(case["alerts"], [])
+
+    def test_solver_prompt_fills_zero_based_window_in_role_and_action_example(self):
+        render = native_function("multiagents/agents/solver.py", "_fill_prompt_template",
+                                 dict(Template=Template, json=json, List=list, NO_RECORDED_ALERTS=NO_RECORDED_ALERTS),
+                                 owner="SolverAgent")
+        agent = SimpleNamespace(start_time=0, end_time=115, alert_str="", name="CpuExpert", language="en", tools={},
+                                alert_dict=[],
+                                role_description="Inspect ${start_time} through ${end_time}.",
+                                prompt_template='Action Input: {"start_time": ${start_time}, "end_time": ${end_time}}',
+                                tool_matcher=Mock(**{"query.return_value": {}}), memory=Mock())
+        self.assertEqual(render(agent), 'Action Input: {"start_time": 0, "end_time": 115}')
+        self.assertEqual(agent.role_description, "Inspect 0 through 115.")
+
+    def test_role_assignment_uses_case_metrics_and_preserves_model_priority(self):
+        config = yaml.safe_load((SOURCE / "multiagents/agent_conf/config.yaml").read_text(encoding="utf-8"))
+        role_config = next(agent for agent in config["agents"] if agent["agent_type"] == "role_assigner")
+        self.assertNotIn("given alert", role_config["role_description"])
+        with patch.object(sys, "argv", ["run_diagnose.py", "--anomaly_file", "input.json"]):
+            cli = runpy.run_path(str(SOURCE / "multiagents/our_argparse.py"))
+        default_limit = cli["args"].max_hired_experts
+        self.assertEqual(default_limit, 3)
+        role_assign = native_function(
+            "multiagents/environments/dba.py", "role_assign",
+            dict(List=list, BaseAgent=object, DEFAULT_MAX_HIRED_EXPERTS=default_limit,
+                 AGENT_TYPES=SimpleNamespace(ROLE_ASSIGNMENT="role", SOLVER="solver")),
+            owner="DBAEnvironment")
+        forward_role = native_function(
+            "multiagents/environments/role_assigner/role_description.py", "step",
+            dict(List=list, RoleAssignerAgent=object, CriticAgent=object, NO_RECORDED_ALERTS=NO_RECORDED_ALERTS,
+                 DEFAULT_MAX_HIRED_EXPERTS=default_limit),
+            owner="DescriptionAssigner")
+        role_source = "multiagents/agents/role_assigner.py"
+        route = native_function(role_source, "step",
+                                dict(bdb=bdb, json=json, RoleAssignerMessage=object,
+                                     DEFAULT_MAX_HIRED_EXPERTS=default_limit), owner="RoleAssignerAgent")
+        parse_experts = native_function(role_source, "parse_expert_names", dict(re=re), owner="RoleAssignerAgent")
+        render_role = native_function("multiagents/agents/base.py", "get_all_prompts", dict(Template=Template),
+                                      owner="BaseAgent")
+        render_expert = native_function(
+            "multiagents/agents/solver.py", "_fill_prompt_template",
+            dict(Template=Template, json=json, List=list, NO_RECORDED_ALERTS=NO_RECORDED_ALERTS),
+            owner="SolverAgent")
+        extract_alert = native_function(
+            "multiagents/environments/dba.py", "extract_alert_info",
+            dict(re=re, json=json, parser=parser, datetime=datetime, tz=tz, timedelta=timedelta, time=time))
+        original = json.loads((SOURCE / "test_cases/testing_cases_2.json").read_bytes())
+        recorded_text, recorded_alert = extract_alert(original["alerts"][0])
+        case = {
+            "description": "__WITHHELD_ROLE_DESCRIPTION__", "labels": ["__WITHHELD_ROLE_LABEL__"],
+            "exceptions": {"cpu": {"node_load1": [2.0, 51.11]}},
+            "metric_series": {
+                "cpu_usage": {"unit": "percent", "values": [40.0, 85.67], "timestamps": [0, 5],
+                              "source_column": "__WITHHELD_METRIC_METADATA__"},
+                "cpu_iowait": {"unit": "percent", "values": []},
+            },
+        }
+        for alerts, alert_text, evidence, limit in (([], "", case, default_limit),
+                                                    ([recorded_alert], recorded_text, case, 2),
+                                                    ([], "", {}, default_limit)):
+            with self.subTest(has_alerts=bool(alerts), has_metrics=bool(evidence), limit=limit):
+                metric_scope = dict(anomaly=dict(evidence, alerts=alerts),
+                                    lookup_recorded_metric=METRIC_DATA["lookup_recorded_metric"],
+                                    flatten_metric_values=METRIC_DATA["flatten_metric_values"])
+                analysis_source = "multiagents/tools/metric_monitor/anomaly_analysis.py"
+                native_function(analysis_source, "_recorded_metric_summaries", metric_scope)
+                summarize_metrics = native_function(analysis_source, "role_assignment_metric_summaries", metric_scope)
+
+                assigner = SimpleNamespace(alert_dict=alerts, alert_str=alert_text)
+                assigner.step = lambda **kwargs: forward_role(assigner, **kwargs)
+                llm = Mock()
+                llm._construct_messages.side_effect = lambda prompt: [{"role": "user", "content": prompt}]
+                llm.parse.return_value = {"content": "1. WorkloadExpert\n2. queryexpert\n3. IoExpert\n"
+                                                     "4. WorkloadExpert\n5. FakeCpuExpert\n6. DiskExpert"}
+                role_agent = SimpleNamespace(name=role_config["name"], llm=llm, max_retry=1,
+                                             role_description=role_config["role_description"],
+                                             prompt_template=role_config["prompt_template"],
+                                             user_select_experts=lambda names, _: names)
+                role_agent.step = lambda *args, **kwargs: route(role_agent, *args, **kwargs)
+                role_agent.get_all_prompts = lambda **kwargs: render_role(role_agent, **kwargs)
+                role_agent.parse_expert_names = lambda *args, **kwargs: parse_experts(role_agent, *args, **kwargs)
+                expert_names = ["DiskExpert", "IoExpert", "WorkloadExpert", "CpuExpert", "QueryExpert"]
+                environment = SimpleNamespace(
+                    role_assigner=assigner,
+                    agents={"role": [role_agent], "solver": [SimpleNamespace(name=name) for name in expert_names]})
+                with patch.dict(sys.modules, {"multiagents.tools.metric_monitor.anomaly_analysis":
+                                              SimpleNamespace(role_assignment_metric_summaries=summarize_metrics)}):
+                    selected = role_assign(environment, alert_info=alert_text, max_hired_experts=limit)
+                self.assertEqual([expert.name for expert in selected], ["WorkloadExpert", "QueryExpert", "IoExpert"][:limit])
+                rendered_role = llm.change_messages.call_args.args[1][0]["content"]
+                self.assertIn(f"select 1 to {limit} experts", rendered_role)
+                self.assertIn("most relevant first", rendered_role)
+                self.assertNotIn("__WITHHELD_", rendered_role)
+                metric_text = rendered_role.split("## Recorded metrics for this case\n", 1)[1].split("\n\n", 1)[0]
+                if evidence:
+                    metrics = {row["metric"]: row for row in json.loads(metric_text)}
+                    self.assertEqual(set(metrics), {"cpu_usage", "node_load1"})
+                    self.assertEqual(metrics["cpu_usage"]["maximum"], 85.67)
+                    self.assertEqual(metrics["cpu_usage"]["unit"], "percent")
+                    self.assertEqual(metrics["node_load1"]["maximum"], 51.11)
+                else:
+                    self.assertEqual(metric_text, "No usable recorded metric samples were available.")
+                solver = SimpleNamespace(
+                    alert_dict=alerts, alert_str=alert_text, start_time=0, end_time=115, name="CpuExpert",
+                    language="en", tools={}, role_description="", tool_matcher=Mock(**{"query.return_value": {}}),
+                    memory=Mock(), prompt_template=config["prompts"]["expert_agent_format_prompt"])
+                for prompt in (rendered_role, render_expert(solver)):
+                    self.assertNotIn("The anomaly alert is:", prompt)
+                    if alerts:
+                        self.assertIn(recorded_text, prompt)
+                        self.assertNotIn(NO_RECORDED_ALERTS, prompt)
+                    else:
+                        self.assertIn(NO_RECORDED_ALERTS, prompt)
+                self.assertEqual((solver.alert_dict, solver.alert_str), (alerts, alert_text))
+
+    def test_report_prompts_only_add_missing_alert_notice_to_empty_cases(self):
+        for task, name in (("refine_root_cause", "update_diagnosis"), ("refine_solution", "update_solutions")):
+            render = native_function(
+                "multiagents/agents/reporter.py", name, dict(time=time, json=json, add_no_alert_notice=add_no_alert_notice),
+                owner="ReporterAgent")
+            for alerts in ([], [{"alert_name": "existing"}]):
+                with self.subTest(task=task, has_alerts=bool(alerts)):
+                    llm = Mock()
+                    llm.parse.return_value = {"content": "Reviewed."}
+                    reporter = SimpleNamespace(
+                        language="en", alert_dict=alerts, llm=llm, name="ChiefDBA", role_description="", messages=[],
+                        report={"root cause": "Expert evidence.", "solutions": "Suggested checks."},
+                        enable_feedback=lambda: False)
+                    render(reporter)
+                    prompt = llm.change_messages.call_args.args[1][-1]["content"]
+                    self.assertEqual(prompt.startswith(NO_RECORDED_ALERTS), not alerts)
+                    llm.parse.assert_called_once_with(role="ChiefDBA", task=task)
+
+    def test_final_analysis_receives_tool_observations_even_when_summaries_omit_them(self):
+        detector, lookup, _ = native_helpers()
+        fixture = {
+            "alerts": [], "exceptions": {"node_load1": [43.78, 51.11], "node_procs_running": [33.0, 74.0]},
+            "metric_series": {"cpu_usage": {"values": [2.813, 45.104], "timestamps": [0, 5], "unit": "percent"}},
+        }
+        with tempfile.TemporaryDirectory(dir=ROOT / "results/private") as temporary:
+            scope = dict(anomaly=fixture, lookup_recorded_metric=lookup, LANGUAGE="en",
+                         json=json, copy=copy, np=np, os=os, re=re, hashlib=hashlib,
+                         CPU_MODE_METRICS=CPU_MODE_METRICS, search_docs=Mock(return_value=[]),
+                         prometheus_metrics={"cpu_metrics": ["node_load1", "node_procs_running"],
+                                             "cpu_usage": "cpu_usage", "memory_usage": "memory_usage"},
+                         detect_anomalies=detector, DIAGNOSTIC_RESULTS_PATH=temporary, current_diag_time="charts",
+                         record_metric_observations=METRIC_DATA["record_metric_observations"],
+                         generate_prometheus_chart_content=lambda *args, **kwargs: "")
+            path = "multiagents/tools/metric_monitor/anomaly_analysis.py"
+            for name in ("_recorded_metric_summaries", "_match_metric_knowledge", "metric_analysis_results"):
+                native_function(path, name, scope)
+            monitor = native_function("multiagents/tools/metric_monitor/api.py", "whether_is_abnormal_metric", scope)
+            with METRIC_DATA["capture_metric_observations"]() as facts:
+                for _ in range(2):
+                    scope["metric_analysis_results"]("cpu", "CpuExpert", "", "0", False, "0", "5")
+                self.assertEqual(json.loads(monitor(0, 5, "cpu_usage"))["metric"], "cpu_usage")
+                self.assertEqual(json.loads(monitor(0, 5, "memory_usage"))["status"], "missing_data")
+            self.assertEqual(len(facts), 5)
+            with METRIC_DATA["capture_metric_observations"]() as next_facts:
+                self.assertEqual(json.loads(monitor(0, 5, "unknown_probe"))["status"], "unknown_metric")
+                self.assertEqual(json.loads(monitor(0, 5, ["cpu_usage"]))["status"], "invalid_metric_name")
+                self.assertEqual([entry["metric"] for entry in next_facts], ["unknown_probe", None])
+            self.assertEqual(len(facts), 5)
+
+        llm = Mock()
+        llm._construct_messages.side_effect = lambda prompt: [{"role": "user", "content": prompt}]
+        llm.parse.side_effect = [{"content": "The expert summary omitted the load and process figures."},
+                                 {"content": "Root cause undetermined."}]
+        reporter = SimpleNamespace(language="en", role_description="", name="ChiefDBA", llm=llm,
+                                   alert_dict=[],
+                                   enable_feedback=lambda: False,
+                                   record={"topMetrics": [], "anomalyAnalysis": {}, "brainstorming": {"messages": []}},
+                                   report={"root cause": "", "solutions": "", "diagnosis process": ""},
+                                   add_diagnosis_labels=Mock(), update_solutions=Mock())
+        refine = native_function("multiagents/agents/reporter.py", "update_diagnosis",
+                                 dict(time=time, json=json, add_no_alert_notice=add_no_alert_notice),
+                                 owner="ReporterAgent")
+        reporter.update_diagnosis = lambda observations, evidence: refine(reporter, observations, evidence)
+        expert = SimpleNamespace(name="QueryExpert", metric_observations=facts,
+                                 review_step=AsyncMock(return_value={"content": "CPU missing.", "role": "assistant"}))
+        environment = SimpleNamespace(
+            reporter=reporter, task_description="Diagnose.",
+            decision_maker=SimpleNamespace(astep=AsyncMock(return_value=[
+                {"root cause": "Cause undetermined.", "solutions": "", "diagnosis process": [],
+                 "sender": expert.name, "topMetrics": []}
+            ])))
+        diagnose = native_function(
+            "multiagents/environments/dba.py", "decision_making",
+            dict(List=list, BaseAgent=object, SolverMessage=object, re=re, time=time, json=json, set_cur_task=Mock(),
+                 add_no_alert_notice=add_no_alert_notice, format_recorded_database_evidence=format_recorded_database_evidence,
+                 anomaly={"execution_plans": [{"sql": "SELECT 42", "plan": {"Node Type": "Result"}}]},
+                 DIAGNOSIS_SUMMARY_PROMPT="Summarize {diagnosis_messages}."), owner="DBAEnvironment")
+        # The mocked awaits finish immediately, without opening an event loop.
+        with redirect_stdout(io.StringIO()), self.assertRaises(StopIteration):
+            diagnose(environment, [expert], [], "", None).send(None)
+        llm.parse.assert_called_with(role="ChiefDBA", task="refine_root_cause")
+        message = llm.change_messages.call_args.args[1][-1]["content"]
+        self.assertTrue(message.startswith(NO_RECORDED_ALERTS))
+        self.assertTrue(llm.change_messages.call_args_list[0].args[1][-1]["content"].startswith(NO_RECORDED_ALERTS))
+        observations = json.loads(message.split("## Metric tool observations\n", 1)[1].splitlines()[0])
+        self.assertEqual(observations, facts)
+        database = json.loads(message.split(DATABASE_EVIDENCE_HEADING + "\n", 1)[1].splitlines()[0])
+        self.assertEqual(database["execution_plans"]["entries"][0]["sql"], "SELECT 42")
+        self.assertEqual(database["existing_indexes"]["status"], "missing_data")
+        maximums = {row["metric"]: row["maximum"] for row in observations if "maximum" in row}
+        self.assertEqual(maximums["node_load1"], 51.11)
+        self.assertEqual(maximums["node_procs_running"], 74.0)
+        self.assertIn("Review every key metric", message)
+        self.assertIn("even when the root cause remains uncertain", message)
+        self.assertIn("Attribute missing data only to the metric named", message)
+
     def test_native_defects_are_reproduced_without_modification(self):
         detector, _, _ = native_helpers()
         result = detector_audit(detector)

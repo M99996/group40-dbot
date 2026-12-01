@@ -29,6 +29,8 @@ def get_index_result(algo, work_list, connector, columns, column_sampled_values,
 
     config = selec_com.find_parameter_list(exp_config["algorithms"][0],
                                            params=sel_params)[0]
+    if config["parameters"].get("cost_estimation", "whatif") != "whatif":
+        raise RuntimeError("Diagnosis supports hypothetical index evaluation only.")
     
     queries = selec_com.read_row_query(work_list, exp_config,
                                                  columns, column_sampled_values, _type="")

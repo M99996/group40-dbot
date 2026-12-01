@@ -471,6 +471,25 @@ class UCT_vote_function(base_search_method):
         print(f"[{self.name}] Action step failed after {ACTION_ATTEMPTS} attempts: {failure}.")
         return None, None
 
+    def _knowledge_tool_parameters(self):
+        parameters = {
+            "start_time": self.start_time,
+            "end_time": self.end_time,
+            "metric_name": self.name,
+            "diag_id": str(self.diag_id),
+            "enable_prometheus": self.enable_prometheus,
+        }
+        if not self.alert_dict:
+            return parameters
+
+        alert_parameters = []
+        for alert in self.alert_dict:
+            metric_name = alert["alert_desc"].split("[", 1)[0]
+            host = alert["alert_exporter"]
+            alert_metric = f'{metric_name}{{instance="{host}"}}'
+            alert_parameters.append({**parameters, "alert_metric": alert_metric})
+        return alert_parameters
+
     def default_policy(self,now_node,this_simulation,single_chain_max_step):
         assert not now_node.is_terminal
         assert now_node.messages != []
@@ -549,34 +568,18 @@ class UCT_vote_function(base_search_method):
                     parameters = []
                     knowledge_list = []
                     if "whether_is_abnormal_metric" in parsed_response.tool:
+                        action_input = json.loads(parsed_response.tool_input)
+                        default_metric = "memory_usage" if "memory" in self.name.lower() else "cpu_usage"
+                        parameters = {
+                            "start_time": self.start_time,
+                            "end_time": self.end_time,
+                            "metric_name": action_input.get("metric_name", default_metric),
+                            "diag_id": str(self.diag_id),
+                            "enable_prometheus": self.enable_prometheus,
+                        }
                         
-                        metric_name = self.name.lower()
-                        metric_name = metric_name.replace("expert","")
-                        metric_name = metric_name.strip()
-
-                        if "cpu" not in metric_name and "memory" not in metric_name:
-                            # random select metric_name as cpu or memory
-                            metric_name = np.random.choice(["cpu","memory"])
-                            
-                        metric_name = metric_name + "_" + "usage"
-
-                        parameters = {"start_time": self.start_time,      
-                                    "end_time": self.end_time,
-                                    "metric_name": metric_name, 
-                                    "diag_id": str(self.diag_id),
-                                    "enable_prometheus": self.enable_prometheus}
-                        
-                    elif "match_diagnose_knowledge" in parsed_response.tool and self.alert_dict != None:
-                        # node_load1{instance="$instance"}
-                        for alert in self.alert_dict:
-                            metric_name = alert["alert_desc"].split('[')[0]
-                            host = alert["alert_exporter"]
-                            alert_metric = f"{metric_name}{{instance=\"{host}\"}}"
-
-                            metric_name = self.name.lower()
-                            metric_name = metric_name.replace("expert","") + "_" + "usage"
-
-                            parameters.append({"start_time": self.start_time, "end_time": self.end_time, "metric_name": self.name, "alert_metric": alert_metric, "diag_id": str(self.diag_id), "enable_prometheus": self.enable_prometheus})
+                    elif "match_diagnose_knowledge" in parsed_response.tool:
+                        parameters = self._knowledge_tool_parameters()
                     else:
                         
                         try:
@@ -587,7 +590,7 @@ class UCT_vote_function(base_search_method):
 
                     tmp_start_time = time.time()  # capture starting time
                     observation = None
-                    if "obtain_start_and_end_time_of_anomaly" in parsed_response.tool and self.alert_dict != [] and self.alert_dict != None:
+                    if "obtain_start_and_end_time_of_anomaly" in parsed_response.tool:
                         observation = f"The start time is {self.start_time}, and the end time is {self.end_time}."
                     else:
                         tool_calling_message = f"- 使用工具API ...\n  Name: {parsed_response.tool}\n  Parameters: {parameters}"

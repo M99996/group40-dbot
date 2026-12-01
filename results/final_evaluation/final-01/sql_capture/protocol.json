@@ -1,0 +1,69 @@
+{
+  "postgresql": "PostgreSQL 12.5 (Debian 12.5-1.pgdg100+1) on x86_64-pc-linux-gnu, compiled by gcc (Debian 8.3.0-6) 8.3.0, 64-bit",
+  "cases": {
+    "lookup-02": {
+      "input": "results/final_evaluation/final-01/sql_capture/lookup-02/lookup-02.json",
+      "sha256": "0e8407415d82ec1bf77989499f21a4407f577bcf345701117126f3beee6d69e5",
+      "table_rows": 120000,
+      "reference_labels": [
+        "missing indexes"
+      ]
+    },
+    "lookup-03": {
+      "input": "results/final_evaluation/final-01/sql_capture/lookup-03/lookup-03.json",
+      "sha256": "49d7cd11d5070356cfcc4a3f5e62f77b240e3b7a8bcf6aa00ca82df3ee8b48d2",
+      "table_rows": 320000,
+      "reference_labels": [
+        "missing indexes"
+      ]
+    },
+    "update-02": {
+      "input": "results/final_evaluation/final-01/sql_capture/update-02/update-02.json",
+      "sha256": "effd7cbec427e51385a105834bc993d90e8983efcdbe0d7abbe93f62489d79f2",
+      "table_rows": 60000,
+      "reference_labels": [
+        "too many indexes"
+      ]
+    },
+    "update-03": {
+      "input": "results/final_evaluation/final-01/sql_capture/update-03/update-03.json",
+      "sha256": "fce9afffb59a1a718c48ae962a91bbb5f8603f5eabd738e6d9aaf20e164fe9e0",
+      "table_rows": 90000,
+      "reference_labels": [
+        "too many indexes"
+      ]
+    }
+  },
+  "design": "Separate controlled fixture with fresh tables and before/observed/after windows.",
+  "dbpa_template_reference": "plan/dbpa-sql-reference.md",
+  "capture_specifications": {
+    "lookup-02": {
+      "lookup": true,
+      "rows": 120000,
+      "seed": 331,
+      "extra_indexes": 0,
+      "schema_prefix": "fr_a"
+    },
+    "lookup-03": {
+      "lookup": true,
+      "rows": 320000,
+      "seed": 197,
+      "extra_indexes": 0,
+      "schema_prefix": "fr_b"
+    },
+    "update-02": {
+      "lookup": false,
+      "rows": 60000,
+      "seed": 714,
+      "extra_indexes": 8,
+      "schema_prefix": "fw_a"
+    },
+    "update-03": {
+      "lookup": false,
+      "rows": 90000,
+      "seed": 108,
+      "extra_indexes": 16,
+      "schema_prefix": "fw_b"
+    }
+  }
+}

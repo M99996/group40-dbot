@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import bdb
+import json
 import re
 from string import Template
 from typing import TYPE_CHECKING, List
@@ -9,6 +10,7 @@ from multiagents.message import RoleAssignerMessage, Message
 
 from multiagents.agents import agent_registry
 from multiagents.agents.base import BaseAgent
+from multiagents.our_argparse import DEFAULT_MAX_HIRED_EXPERTS
 from multiagents.utils.interact import add_select_message, finish_select_edit_message, user_input, add_display_message
 
 import time
@@ -18,15 +20,13 @@ import time
 @agent_registry.register("role_assigner")
 class RoleAssignerAgent(BaseAgent):
     def parse_expert_names(self, reply: str, expert_names: list) -> list:
-        selected_names = []
-        cleaned_output = reply.strip()
-        cleaned_output = re.sub(r"\n+", "\n", cleaned_output)
-        cleaned_output = cleaned_output.replace("\n", " ")
+        names_by_lowercase = {name.lower(): name for name in expert_names}
+        if not names_by_lowercase:
+            return []
 
-        for name in expert_names:
-            if name.lower() in cleaned_output.lower():
-                selected_names.append(name)
-        return selected_names
+        alternatives = "|".join(re.escape(name) for name in sorted(names_by_lowercase, key=len, reverse=True))
+        matches = re.findall(rf"(?<!\w)(?:{alternatives})(?!\w)", reply.lower())
+        return [names_by_lowercase[name] for name in dict.fromkeys(matches)]
     
     def parse_strict_expert_names(self, reply: str) -> list:
         selected_names = eval(reply)
@@ -63,7 +63,9 @@ class RoleAssignerAgent(BaseAgent):
         return selected_names
 
     def step(
-        self, advice: str, expert_names: list, alert_info: str
+        self, advice: str, expert_names: list, alert_info: str, *,
+        metric_summaries: list[dict] | None = None,
+        max_hired_experts: int = DEFAULT_MAX_HIRED_EXPERTS,
     ) -> RoleAssignerMessage:
         # logger.debug("", self.name, Fore.MAGENTA)
         # prompt = self._fill_prompt_template(advice, task_description, cnt_critic_agents)
@@ -73,6 +75,13 @@ class RoleAssignerAgent(BaseAgent):
             advice=advice,
             task_description=str(expert_names),
             alert_info=alert_info,
+        )
+        metric_context = (json.dumps(metric_summaries, ensure_ascii=False) if metric_summaries
+                          else "No usable recorded metric samples were available.")
+        prompt += (
+            f"\n\n## Recorded metrics for this case\n{metric_context}\n\n"
+            f"Use the available measurements and recorded alerts to select 1 to {max_hired_experts} experts. "
+            "List their names in priority order, most relevant first."
         )
 
         selected_names = []

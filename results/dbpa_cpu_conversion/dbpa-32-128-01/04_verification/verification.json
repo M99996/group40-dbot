@@ -1,0 +1,35 @@
+{
+  "verified_cases": 4718,
+  "verified_samples": 103716,
+  "duplicate_time_rows_preserved": 6,
+  "bundle_case_counts": {
+    "compound": 928,
+    "single": 3790
+  },
+  "verified_order_and_source_labels": true,
+  "evidence_only_projection_preserved_cases": true,
+  "native_examples": {
+    "dbpa-32-128-001793": {
+      "native_reader_status": "available",
+      "sample_count": 25,
+      "max_user_cpu_percent": 2.674,
+      "detector_statistic": 0.0,
+      "detector_is_abnormal": false
+    },
+    "dbpa-32-128-003923": {
+      "native_reader_status": "available",
+      "sample_count": 12,
+      "max_user_cpu_percent": 1.291,
+      "detector_statistic": 0.0,
+      "detector_is_abnormal": false
+    },
+    "dbpa-32-128-004659": {
+      "native_reader_status": "available",
+      "sample_count": 24,
+      "max_user_cpu_percent": 45.104,
+      "detector_statistic": 0.0,
+      "detector_is_abnormal": false
+    }
+  },
+  "model_calls": 0
+}

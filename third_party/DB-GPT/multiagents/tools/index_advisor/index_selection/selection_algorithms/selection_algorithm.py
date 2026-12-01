@@ -27,7 +27,6 @@ class SelectionAlgorithm:
                 self.parameters[key] = value
 
         self.database_connector = database_connector
-        self.database_connector.drop_indexes()
         self.cost_evaluation = CostEvaluation(database_connector)
         if "cost_estimation" in self.parameters:
             estimation = self.parameters["cost_estimation"]

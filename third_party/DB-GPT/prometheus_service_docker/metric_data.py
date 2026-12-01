@@ -1,7 +1,31 @@
 """Resolve recorded metrics without confusing absent observations with normality."""
 
+from contextlib import contextmanager
+from contextvars import ContextVar
 import math
 import re
+
+
+CPU_MODE_METRICS = ("cpu_usage", "cpu_system_usage", "cpu_idle", "cpu_iowait", "cpu_steal")
+_metric_observations = ContextVar("metric_observations", default=None)
+
+
+@contextmanager
+def capture_metric_observations():
+    observations = []
+    token = _metric_observations.set(observations)
+    try:
+        yield observations
+    finally:
+        _metric_observations.reset(token)
+
+
+def record_metric_observations(observations):
+    captured = _metric_observations.get()
+    if captured is not None:
+        for observation in observations:
+            if observation not in captured:
+                captured.append(dict(observation))
 
 
 def flatten_metric_values(case):

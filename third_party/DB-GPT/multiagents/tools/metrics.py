@@ -43,13 +43,13 @@ def get_workload_statistics():
 def get_slow_queries(diag_id):
     with open(args.anomaly_file, 'r') as f:
         info = json.load(f)
-    return info["slow_queries"]
+    return info.get("slow_queries", [])
 
 
 def get_workload_sqls(diag_id):
     with open(args.anomaly_file, 'r') as f:
         info = json.load(f)
-    return info["workload"]
+    return info.get("workload", {})
 
 
 # [functions]

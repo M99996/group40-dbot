@@ -14,7 +14,10 @@ from multiagents.utils.utils import AGENT_TYPES
 from multiagents.utils.markdown_format import generate_quote_content
 from multiagents.agents.conversation_agent import BaseAgent
 from multiagents.message import Message, SolverMessage
-from multiagents.tools.metrics import current_diag_time
+from multiagents.our_argparse import DEFAULT_MAX_HIRED_EXPERTS
+from multiagents.tools.database_evidence import format_recorded_database_evidence
+from multiagents.tools.metrics import anomaly, current_diag_time
+from multiagents.prompt_templates.alert_context import add_no_alert_notice
 from multiagents.prompt_templates.diagnosis_summary_prompts import (
     DIAGNOSIS_SUMMARY_PROMPT, DIAGNOSIS_SUMMARY_PROMPT_zh
 )
@@ -255,13 +258,9 @@ class DBAEnvironment(BaseModel):
 
         #with tqdm(total=1, bar_format='{l_bar}{bar}| {n_fmt}/{total_fmt}') as pbar:
         selected_experts = self.role_assign(
-            advice=advice, alert_info=self.role_assigner.alert_str)
+            advice=advice, alert_info=self.role_assigner.alert_str,
+            max_hired_experts=args.max_hired_experts)
         #    pbar.update(1)
-
-        # append the names of selected_experts (e.g., selected_experts[0].name)
-        # to the task description by \n
-        if len(selected_experts) > args.max_hired_experts:
-            selected_experts = selected_experts[:args.max_hired_experts]
 
         selected_expert_names = [expert.name for expert in selected_experts]
         add_experts(selected_expert_names)
@@ -424,14 +423,20 @@ class DBAEnvironment(BaseModel):
     def role_assign(
             self,
             advice: str = "",
-            alert_info: str = "") -> List[BaseAgent]:
+            alert_info: str = "",
+            *,
+            max_hired_experts: int = DEFAULT_MAX_HIRED_EXPERTS) -> List[BaseAgent]:
         """Assign roles to agents"""
+        # Metric analysis depends on initialization, which imports the environments.
+        from multiagents.tools.metric_monitor.anomaly_analysis import role_assignment_metric_summaries
 
         agents = self.role_assigner.step(
             role_assigner=self.agents[AGENT_TYPES.ROLE_ASSIGNMENT][0],
             group_members=self.agents[AGENT_TYPES.SOLVER],
             advice=advice,
-            alert_info=alert_info
+            alert_info=alert_info,
+            metric_summaries=role_assignment_metric_summaries(),
+            max_hired_experts=max_hired_experts,
         )
 
         # random a value from 0 to len(self.agents[AGENT_TYPES.SOLVER]) - 1
@@ -439,7 +444,7 @@ class DBAEnvironment(BaseModel):
         # solver_idx = random.randint(0, len(self.agents[AGENT_TYPES.SOLVER]) - 1)
         # agents= [self.agents[AGENT_TYPES.SOLVER][0]]
 
-        return agents
+        return agents[:max_hired_experts]
 
     async def decision_making(
         self,
@@ -623,6 +628,7 @@ class DBAEnvironment(BaseModel):
                     pre_content = diag["content"]
 
             prompt = prompt.replace("{diagnosis_messages}", diag_process)
+            prompt = add_no_alert_notice(prompt, self.reporter.alert_dict)
             message = self.reporter.llm._construct_messages(prompt)
             self.reporter.llm.change_messages(
                 self.reporter.role_description, message)
@@ -693,7 +699,12 @@ class DBAEnvironment(BaseModel):
         print(
             '<flow>{"title": "报告生成", "content": "", "isCompleted": 0, "isRuning": 1}</flow>')
         set_cur_task("reportGeneration")
-        self.reporter.update_diagnosis()
+        metric_observations = []
+        for agent in agents:
+            for observation in getattr(agent, "metric_observations", ()):
+                if observation not in metric_observations:
+                    metric_observations.append(observation)
+        self.reporter.update_diagnosis(metric_observations, format_recorded_database_evidence(anomaly))
         self.reporter.add_diagnosis_labels()
         self.reporter.update_solutions()
         print(

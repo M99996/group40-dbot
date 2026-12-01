@@ -1,7 +1,10 @@
+import hashlib
 import logging
 import os
+import re
 
 from configs import DIAGNOSTIC_RESULTS_PATH
+from multiagents.tools.database_evidence import format_recorded_database_evidence
 from multiagents.tools.metric_monitor.anomaly_detection import detect_anomalies
 from multiagents.tools.metrics import *
 from multiagents.tools.metric_monitor.anomaly_analysis import (
@@ -13,7 +16,7 @@ from multiagents.utils.markdown_format import generate_prometheus_chart_content
 from prometheus_service_docker.prometheus_abnormal_metric import prometheus_metrics
 from server.knowledge_base.kb_doc_api import search_docs, fetch_expert_kb_names
 from multiagents.initialization import LANGUAGE
-from prometheus_service_docker.metric_data import lookup_recorded_metric
+from prometheus_service_docker.metric_data import lookup_recorded_metric, record_metric_observations
 
 FUNCTION_DEFINITION = {
     "whether_is_abnormal_metric": {
@@ -38,14 +41,20 @@ def whether_is_abnormal_metric(
         metric_name: str = "cpu_usage",
         diag_id: str = "",
         enable_prometheus: bool = True):
+    if not isinstance(metric_name, str) or not metric_name.strip():
+        observation = {"metric": None, "status": "invalid_metric_name", "is_abnormal": None}
+        record_metric_observations([observation])
+        return json.dumps(observation, ensure_ascii=False)
+    metric_name = metric_name.strip()
     if metric_name in prometheus_metrics and isinstance(prometheus_metrics[metric_name], str):
         metric_query = prometheus_metrics[metric_name]
     elif metric_name in anomaly["exceptions"] or metric_name in anomaly.get("metric_series", {}):
         # Recorded cases also expose raw metric names without a PromQL alias.
         metric_query = metric_name
     else:
-        return json.dumps({"metric": metric_name, "status": "unknown_metric",
-                           "is_abnormal": None}, ensure_ascii=False)
+        observation = {"metric": metric_name, "status": "unknown_metric", "is_abnormal": None}
+        record_metric_observations([observation])
+        return json.dumps(observation, ensure_ascii=False)
 
     # read metric values from the anomaly file
     observation = lookup_recorded_metric(anomaly, metric_name, metric_query)
@@ -53,10 +62,12 @@ def whether_is_abnormal_metric(
     timestamps = observation.pop("timestamps", [])
     observation["is_abnormal"] = None
     if observation["status"] != "available":
+        record_metric_observations([observation])
         return json.dumps(observation, ensure_ascii=False)
     if len(metric_values) < 2:
         observation.update(status="insufficient_data",
                            reason="At least two observations are required by the detector.")
+        record_metric_observations([observation])
         return json.dumps(observation, ensure_ascii=False)
     statistic, is_abnormal = detect_anomalies(np.array(metric_values))
     observation.update(status="abnormal" if bool(is_abnormal) else "normal",
@@ -71,11 +82,16 @@ def whether_is_abnormal_metric(
     chart_content = generate_prometheus_chart_content(metric_name, chart_metric_values, x_label_format="%H:%M",
                                                       size=(400, 225))
 
+    chart_name = metric_name
+    if not re.fullmatch(r"[A-Za-z0-9_-]{1,100}", metric_name):
+        chart_name = "metric-" + hashlib.sha256(metric_name.encode("utf-8")).hexdigest()[:16]
+    chart_path = f"{DIAGNOSTIC_RESULTS_PATH}/{current_diag_time}/{chart_name}.html"
     os.makedirs(f"{DIAGNOSTIC_RESULTS_PATH}/{current_diag_time}", exist_ok=True)
-    with open(f"{DIAGNOSTIC_RESULTS_PATH}/{current_diag_time}/{metric_name}.html", "w") as f:
+    with open(chart_path, "w") as f:
         f.write(chart_content)
 
-    observation["chart"] = f"[chart] {DIAGNOSTIC_RESULTS_PATH}/{current_diag_time}/{metric_name}.html"
+    record_metric_observations([observation])
+    observation["chart"] = f"[chart] {chart_path}"
     return json.dumps(observation, ensure_ascii=False)
 
 
@@ -113,7 +129,7 @@ def match_diagnose_knowledge(
     # workload
     workload_str, workload_knowledge_list = workload_analysis_results(agent_name, kb_name, diag_id)
 
-    knowledge_str = alert_and_metric_str + workload_str + slow_queries_str
+    knowledge_str = alert_and_metric_str + workload_str + slow_queries_str + format_recorded_database_evidence(anomaly)
     knowledge_list = metrc_knowledge_list + workload_knowledge_list + slow_query_knowledge_list
 
     # print(" == knowledge_str == ", knowledge_str)

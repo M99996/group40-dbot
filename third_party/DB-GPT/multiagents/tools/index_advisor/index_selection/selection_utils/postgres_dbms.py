@@ -8,8 +8,9 @@ import pdb
 
 class PostgresDatabaseConnector(DatabaseConnector):
     def __init__(self, config, autocommit=False, host=None,
-                 port=None, db_name=None, user=None, password=None):
+                 port=None, db_name=None, user=None, password=None, *, readonly=False):
         DatabaseConnector.__init__(self, config, autocommit=autocommit)
+        self.readonly = readonly
 
         self.db_system = "postgres"
         self._connection = None
@@ -54,7 +55,10 @@ class PostgresDatabaseConnector(DatabaseConnector):
                                             port=self.port,
                                             user=self.user,
                                             password=self.password)
-        self._connection.autocommit = self.autocommit
+        if self.readonly:
+            self._connection.set_session(readonly=True, autocommit=self.autocommit)
+        else:
+            self._connection.autocommit = self.autocommit
         self._cursor = self._connection.cursor()
         logging.debug("Database connector created: {} on {}".format(self.db_name, self.host))
 
@@ -63,17 +67,9 @@ class PostgresDatabaseConnector(DatabaseConnector):
         self.exec_only(f"SELECT setseed({value})")
 
     def enable_simulation(self):
-        self.exec_only("""DO $$ 
-BEGIN 
-  IF NOT EXISTS (
-     SELECT 
-     FROM pg_extension 
-     WHERE extname = 'hypopg') 
-  THEN 
-     CREATE EXTENSION hypopg; 
-  END IF; 
-END $$;""")
-        self.commit()
+        (available,) = self.exec_fetch("SELECT EXISTS (SELECT 1 FROM pg_catalog.pg_extension WHERE extname = 'hypopg')")
+        if not available:
+            raise RuntimeError("HypoPG is required for read-only index recommendations and is unavailable on this database.")
 
     def database_names(self):
         result = self.exec_fetch("select datname from pg_database", False)
@@ -191,74 +187,33 @@ END $$;""")
         index.estimated_size = size * 8 * 1024
 
     def create_indexes(self, indexes, mode="hypo"):
-        """
-        :param mode: 'hypo' or not
-        :param indexes: table#col1,col2#col1,col2,col3
-        :return:
-        """
-        try:
-            for index in indexes:
-                index_def = index.split("#")
-                index_name = index.replace("#", "_").replace(",", "_")
-                stmt = f"create index on {index_def[0]} ({index_def[1]})"
-                if len(index_def) == 3:
-                    stmt += f" include ({index_def[2]})"
-                if mode == "hypo":
-                    stmt = f"select * from hypopg_create_index('{stmt}')"
-                self.exec_only(stmt)
-        except Exception as e:
-            print(e)
-            print(stmt)
+        """Create session-local hypothetical indexes from table and column names."""
+        if mode != "hypo":
+            raise ValueError("Only hypothetical indexes can be evaluated by the advisor.")
+        for index in indexes:
+            index_def = index.split("#")
+            statement = f"create index on {index_def[0]} ({index_def[1]})"
+            if len(index_def) == 3:
+                statement += f" include ({index_def[2]})"
+            self._cursor.execute("SELECT * FROM hypopg_create_index(%s)", (statement,))
 
     def get_ind_cost(self, query, indexes, mode="hypo"):
-        self.create_indexes(indexes, mode)
-
-        stmt = f"explain (format json) {query}"
-        query_plan = self.exec_fetch(stmt)[0][0]["Plan"]
-        # drop view
-        # self._cleanup_query(query)
-        total_cost = query_plan["Total Cost"]
-
-        if mode == "hypo":
-            self.drop_hypo_indexes()
-        else:
-            self.drop_indexes()
-
-        return total_cost
+        return self.get_ind_plan(query, indexes, mode)["Total Cost"]
 
     def get_ind_plan(self, query, indexes, mode="hypo"):
-        self.create_indexes(indexes, mode)
-
-        stmt = f"explain (format json) {query}"
-        query_plan = self.exec_fetch(stmt)[0][0]["Plan"]
-        # drop view
-        # self._cleanup_query(query)
-        total_cost = query_plan["Total Cost"]
-
-        if mode == "hypo":
+        if mode != "hypo":
+            raise ValueError("Only hypothetical indexes can be evaluated by the advisor.")
+        try:
+            self.create_indexes(indexes)
+            return self.exec_fetch(f"explain (format json) {query}")[0][0]["Plan"]
+        finally:
             self.drop_hypo_indexes()
-        else:
-            self.drop_indexes()
-
-        return query_plan
 
     def drop_hypo_indexes(self):
         logging.info("Dropping hypo indexes")
 
         stmt = "SELECT * FROM hypopg_reset();"
         self.exec_only(stmt)
-
-    def drop_indexes(self):
-        logging.info("Dropping indexes")
-        stmt = "select indexname from pg_indexes where schemaname='public'"
-        indexes = self.exec_fetch(stmt, one=False)
-        for index in indexes:
-            index_name = index[0]
-            # todo(0408): newly added for real.
-            if "pkey" not in index_name and "primary" not in index_name:
-                drop_stmt = "drop index {}".format(index_name)
-                logging.debug("Dropping index {}".format(index_name))
-                self.exec_only(drop_stmt)
 
     # PostgreSQL expects the timeout in milliseconds
     def exec_query(self, query, timeout=None, cost_evaluation=False):

@@ -45,10 +45,26 @@ def validate_public_corpus(corpus):
     return proofs, metric_names
 
 
+def configured_metric_names():
+    from prometheus_service_docker.metric_data import CPU_MODE_METRICS
+    import yaml
+
+    path = ROOT / "third_party/DB-GPT/prometheus_service_docker/prometheus_metrics.yaml"
+    config = yaml.safe_load(path.read_text(encoding="utf-8"))
+    names = {item["query"].split("{", 1)[0] for name, queries in config.items()
+             if name.endswith("_metrics") for item in queries}
+    if os.environ.get("DBOT_DBPA_EVALUATION") == "1":
+        from dbpa_cpu_conversion.recorded_metrics import verified_dbpa_metric_names
+
+        names.update(verified_dbpa_metric_names())
+    return names | set(CPU_MODE_METRICS)
+
+
 class AuditedAdaAPI:
     def __init__(self, resource, provider, corpus, journal):
         import tiktoken
         _, self.metric_names = validate_public_corpus(corpus)
+        self.metric_names.update(configured_metric_names())
         self.encoding = tiktoken.encoding_for_model(ADA)
         self.allowed = {tuple(self.encoding.encode(text, allowed_special=provider.allowed_special,
                                                    disallowed_special=provider.disallowed_special))

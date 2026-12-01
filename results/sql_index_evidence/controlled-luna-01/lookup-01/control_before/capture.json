@@ -1,0 +1,156 @@
+{
+  "phase": "control_before",
+  "schema": "r0",
+  "window": [
+    1796068106.2271068,
+    1796068106.279466
+  ],
+  "metrics": {
+    "calls": 120,
+    "index_count": 1,
+    "median_client_ms": 0.17101,
+    "p95_client_ms": 0.267951,
+    "mean_wal_bytes_per_statement": 0.0
+  },
+  "plan": {
+    "statement_sql": "SELECT * FROM aa WHERE id = 213757",
+    "explain_sql": "EXPLAIN (ANALYZE, BUFFERS, FORMAT JSON) SELECT * FROM aa WHERE id = 213757",
+    "result": {
+      "Plan": {
+        "Node Type": "Index Scan",
+        "Parallel Aware": false,
+        "Scan Direction": "Forward",
+        "Index Name": "i_id",
+        "Relation Name": "aa",
+        "Alias": "aa",
+        "Startup Cost": 0.42,
+        "Total Cost": 8.44,
+        "Plan Rows": 1,
+        "Plan Width": 81,
+        "Actual Startup Time": 0.015,
+        "Actual Total Time": 0.016,
+        "Actual Rows": 1,
+        "Actual Loops": 1,
+        "Index Cond": "(id = 213757)",
+        "Rows Removed by Index Recheck": 0,
+        "Shared Hit Blocks": 3,
+        "Shared Read Blocks": 1,
+        "Shared Dirtied Blocks": 0,
+        "Shared Written Blocks": 0,
+        "Local Hit Blocks": 0,
+        "Local Read Blocks": 0,
+        "Local Dirtied Blocks": 0,
+        "Local Written Blocks": 0,
+        "Temp Read Blocks": 0,
+        "Temp Written Blocks": 0
+      },
+      "Planning Time": 0.013,
+      "Triggers": [],
+      "Execution Time": 0.02
+    }
+  },
+  "samples": [
+    {
+      "at": 1796068106.2485933,
+      "statement_latency_ms": 0.162258,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2516394,
+      "statement_latency_ms": 0.2107235,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2539358,
+      "statement_latency_ms": 0.16201300000000002,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2560923,
+      "statement_latency_ms": 0.156111,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.258934,
+      "statement_latency_ms": 0.2003,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2615526,
+      "statement_latency_ms": 0.1539625,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2643993,
+      "statement_latency_ms": 0.2133735,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2674923,
+      "statement_latency_ms": 0.22017150000000002,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2702007,
+      "statement_latency_ms": 0.19867600000000002,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2724419,
+      "statement_latency_ms": 0.158466,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2752042,
+      "statement_latency_ms": 0.19715300000000002,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    },
+    {
+      "at": 1796068106.2777028,
+      "statement_latency_ms": 0.1552,
+      "wal_bytes_per_statement": 0.0,
+      "pg_stat_database_tup_returned": 110666,
+      "pg_stat_database_tup_updated": 0
+    }
+  ],
+  "catalog": {
+    "database_evidence_context": {
+      "database": "dbot_index_lab",
+      "schema": "r0",
+      "observed_at": "2026-11-30T19:48:26.223382+00:00",
+      "plan_kind": "estimated",
+      "transaction_read_only": true
+    },
+    "execution_plans": [],
+    "existing_indexes": [
+      {
+        "schema": "r0",
+        "table": "aa",
+        "name": "i_id",
+        "definition": "CREATE INDEX i_id ON r0.aa USING btree (id)"
+      }
+    ]
+  }
+}

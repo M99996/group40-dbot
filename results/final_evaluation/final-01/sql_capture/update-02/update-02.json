@@ -1,0 +1,588 @@
+{
+  "start_time": "1796070206",
+  "end_time": "1796070207",
+  "start_timestamp": "2026-11-30T20:23:26.075317+00:00",
+  "end_timestamp": "2026-11-30T20:23:26.345829+00:00",
+  "alerts": [],
+  "workload": {
+    "query": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 25420",
+    "comparison": {
+      "control_before": {
+        "schema": "fw_a0",
+        "calls": 768,
+        "index_count": 1,
+        "median_client_ms": 0.197989,
+        "p95_client_ms": 0.274793,
+        "mean_wal_bytes_per_statement": 199.5,
+        "indexes": [
+          {
+            "schema": "fw_a0",
+            "table": "aa",
+            "name": "i_id",
+            "definition": "CREATE INDEX i_id ON fw_a0.aa USING btree (id)"
+          }
+        ]
+      },
+      "observed": {
+        "schema": "fw_a1",
+        "calls": 768,
+        "index_count": 9,
+        "median_client_ms": 0.276196,
+        "p95_client_ms": 0.405608,
+        "mean_wal_bytes_per_statement": 1330.1458,
+        "indexes": [
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_01",
+            "definition": "CREATE INDEX i_01 ON fw_a1.aa USING btree (name0)"
+          },
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_02",
+            "definition": "CREATE INDEX i_02 ON fw_a1.aa USING btree (name0)"
+          },
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_03",
+            "definition": "CREATE INDEX i_03 ON fw_a1.aa USING btree (name0)"
+          },
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_04",
+            "definition": "CREATE INDEX i_04 ON fw_a1.aa USING btree (name0)"
+          },
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_05",
+            "definition": "CREATE INDEX i_05 ON fw_a1.aa USING btree (name0)"
+          },
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_06",
+            "definition": "CREATE INDEX i_06 ON fw_a1.aa USING btree (name0)"
+          },
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_07",
+            "definition": "CREATE INDEX i_07 ON fw_a1.aa USING btree (name0)"
+          },
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_08",
+            "definition": "CREATE INDEX i_08 ON fw_a1.aa USING btree (name0)"
+          },
+          {
+            "schema": "fw_a1",
+            "table": "aa",
+            "name": "i_id",
+            "definition": "CREATE INDEX i_id ON fw_a1.aa USING btree (id)"
+          }
+        ]
+      },
+      "control_after": {
+        "schema": "fw_a2",
+        "calls": 768,
+        "index_count": 1,
+        "median_client_ms": 0.200761,
+        "p95_client_ms": 0.280274,
+        "mean_wal_bytes_per_statement": 199.5312,
+        "indexes": [
+          {
+            "schema": "fw_a2",
+            "table": "aa",
+            "name": "i_id",
+            "definition": "CREATE INDEX i_id ON fw_a2.aa USING btree (id)"
+          }
+        ]
+      }
+    },
+    "conditions": "Same table data, matched row IDs, one client, one statement per commit, fresh table per window.",
+    "measurements": "Client latency excludes warmup and plan probes. WAL bytes use the isolated cluster's insert LSN.",
+    "slow_query_criterion": "The observed median is higher than both control medians."
+  },
+  "slow_queries": [
+    "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 25420"
+  ],
+  "metric_series": {
+    "statement_latency_ms": {
+      "values": [
+        0.2958925,
+        0.287412,
+        0.2791215,
+        0.270115,
+        0.27115599999999995,
+        0.2882085,
+        0.263487,
+        0.28500749999999997,
+        0.29237599999999997,
+        0.312679,
+        0.25601300000000005,
+        0.2696985
+      ],
+      "timestamps": [
+        1796070206.118107,
+        1796070206.1392827,
+        1796070206.1599479,
+        1796070206.1799326,
+        1796070206.2004282,
+        1796070206.221101,
+        1796070206.2402973,
+        1796070206.2618086,
+        1796070206.2826583,
+        1796070206.3047285,
+        1796070206.3238893,
+        1796070206.3438954
+      ],
+      "unit": "milliseconds",
+      "source": "workload_client"
+    },
+    "wal_bytes_per_statement": {
+      "values": [
+        1312.0,
+        1326.0,
+        1318.0,
+        1337.625,
+        1318.625,
+        1337.75,
+        1331.25,
+        1319.75,
+        1332.875,
+        1336.875,
+        1344.125,
+        1346.875
+      ],
+      "timestamps": [
+        1796070206.118107,
+        1796070206.1392827,
+        1796070206.1599479,
+        1796070206.1799326,
+        1796070206.2004282,
+        1796070206.221101,
+        1796070206.2402973,
+        1796070206.2618086,
+        1796070206.2826583,
+        1796070206.3047285,
+        1796070206.3238893,
+        1796070206.3438954
+      ],
+      "unit": "bytes",
+      "source": "postgresql_cluster_lsn_difference"
+    },
+    "pg_stat_database_tup_returned": {
+      "values": [
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279
+      ],
+      "timestamps": [
+        1796070206.118107,
+        1796070206.1392827,
+        1796070206.1599479,
+        1796070206.1799326,
+        1796070206.2004282,
+        1796070206.221101,
+        1796070206.2402973,
+        1796070206.2618086,
+        1796070206.2826583,
+        1796070206.3047285,
+        1796070206.3238893,
+        1796070206.3438954
+      ],
+      "unit": "rows",
+      "source": "postgresql_database_cumulative_counter"
+    },
+    "pg_stat_database_tup_updated": {
+      "values": [
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783
+      ],
+      "timestamps": [
+        1796070206.118107,
+        1796070206.1392827,
+        1796070206.1599479,
+        1796070206.1799326,
+        1796070206.2004282,
+        1796070206.221101,
+        1796070206.2402973,
+        1796070206.2618086,
+        1796070206.2826583,
+        1796070206.3047285,
+        1796070206.3238893,
+        1796070206.3438954
+      ],
+      "unit": "rows",
+      "source": "postgresql_database_cumulative_counter"
+    }
+  },
+  "exceptions": {
+    "workload": {
+      "statement_latency_ms": [
+        0.2958925,
+        0.287412,
+        0.2791215,
+        0.270115,
+        0.27115599999999995,
+        0.2882085,
+        0.263487,
+        0.28500749999999997,
+        0.29237599999999997,
+        0.312679,
+        0.25601300000000005,
+        0.2696985
+      ],
+      "wal_bytes_per_statement": [
+        1312.0,
+        1326.0,
+        1318.0,
+        1337.625,
+        1318.625,
+        1337.75,
+        1331.25,
+        1319.75,
+        1332.875,
+        1336.875,
+        1344.125,
+        1346.875
+      ],
+      "pg_stat_database_tup_returned": [
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279,
+        59975279
+      ],
+      "pg_stat_database_tup_updated": [
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783,
+        783
+      ]
+    }
+  },
+  "database_evidence_context": {
+    "database": "dbot_index_lab",
+    "schema": "fw_a1",
+    "observed_at": "2026-11-30T20:23:26.071668+00:00",
+    "plan_kind": "actual",
+    "transaction_read_only": true
+  },
+  "execution_plans": [
+    {
+      "sql": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 25420",
+      "plan": {
+        "window": "control_before",
+        "schema": "fw_a0",
+        "matched_workload_measurements": {
+          "calls": 768,
+          "index_count": 1,
+          "median_client_ms": 0.197989,
+          "p95_client_ms": 0.274793,
+          "mean_wal_bytes_per_statement": 199.5
+        },
+        "Plan": {
+          "Node Type": "ModifyTable",
+          "Operation": "Update",
+          "Parallel Aware": false,
+          "Relation Name": "aa",
+          "Alias": "aa",
+          "Startup Cost": 0.29,
+          "Total Cost": 8.32,
+          "Plan Rows": 1,
+          "Plan Width": 432,
+          "Actual Startup Time": 0.011,
+          "Actual Total Time": 0.012,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 4,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Member",
+              "Parallel Aware": false,
+              "Scan Direction": "Forward",
+              "Index Name": "i_id",
+              "Relation Name": "aa",
+              "Alias": "aa",
+              "Startup Cost": 0.29,
+              "Total Cost": 8.32,
+              "Plan Rows": 1,
+              "Plan Width": 432,
+              "Actual Startup Time": 0.006,
+              "Actual Total Time": 0.007,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Index Cond": "(id = 25420)",
+              "Rows Removed by Index Recheck": 0,
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning Time": 0.023,
+        "Triggers": [],
+        "Execution Time": 0.02
+      }
+    },
+    {
+      "sql": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 25420",
+      "plan": {
+        "window": "observed",
+        "schema": "fw_a1",
+        "matched_workload_measurements": {
+          "calls": 768,
+          "index_count": 9,
+          "median_client_ms": 0.276196,
+          "p95_client_ms": 0.405608,
+          "mean_wal_bytes_per_statement": 1330.1458
+        },
+        "Plan": {
+          "Node Type": "ModifyTable",
+          "Operation": "Update",
+          "Parallel Aware": false,
+          "Relation Name": "aa",
+          "Alias": "aa",
+          "Startup Cost": 0.29,
+          "Total Cost": 8.32,
+          "Plan Rows": 1,
+          "Plan Width": 432,
+          "Actual Startup Time": 0.046,
+          "Actual Total Time": 0.046,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 30,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Member",
+              "Parallel Aware": false,
+              "Scan Direction": "Forward",
+              "Index Name": "i_id",
+              "Relation Name": "aa",
+              "Alias": "aa",
+              "Startup Cost": 0.29,
+              "Total Cost": 8.32,
+              "Plan Rows": 1,
+              "Plan Width": 432,
+              "Actual Startup Time": 0.006,
+              "Actual Total Time": 0.007,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Index Cond": "(id = 25420)",
+              "Rows Removed by Index Recheck": 0,
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning Time": 0.03,
+        "Triggers": [],
+        "Execution Time": 0.056
+      }
+    },
+    {
+      "sql": "UPDATE aa SET name0 = repeat(round(random() * 999)::text, 24) WHERE id = 25420",
+      "plan": {
+        "window": "control_after",
+        "schema": "fw_a2",
+        "matched_workload_measurements": {
+          "calls": 768,
+          "index_count": 1,
+          "median_client_ms": 0.200761,
+          "p95_client_ms": 0.280274,
+          "mean_wal_bytes_per_statement": 199.5312
+        },
+        "Plan": {
+          "Node Type": "ModifyTable",
+          "Operation": "Update",
+          "Parallel Aware": false,
+          "Relation Name": "aa",
+          "Alias": "aa",
+          "Startup Cost": 0.29,
+          "Total Cost": 8.32,
+          "Plan Rows": 1,
+          "Plan Width": 432,
+          "Actual Startup Time": 0.009,
+          "Actual Total Time": 0.009,
+          "Actual Rows": 0,
+          "Actual Loops": 1,
+          "Shared Hit Blocks": 4,
+          "Shared Read Blocks": 0,
+          "Shared Dirtied Blocks": 0,
+          "Shared Written Blocks": 0,
+          "Local Hit Blocks": 0,
+          "Local Read Blocks": 0,
+          "Local Dirtied Blocks": 0,
+          "Local Written Blocks": 0,
+          "Temp Read Blocks": 0,
+          "Temp Written Blocks": 0,
+          "Plans": [
+            {
+              "Node Type": "Index Scan",
+              "Parent Relationship": "Member",
+              "Parallel Aware": false,
+              "Scan Direction": "Forward",
+              "Index Name": "i_id",
+              "Relation Name": "aa",
+              "Alias": "aa",
+              "Startup Cost": 0.29,
+              "Total Cost": 8.32,
+              "Plan Rows": 1,
+              "Plan Width": 432,
+              "Actual Startup Time": 0.005,
+              "Actual Total Time": 0.005,
+              "Actual Rows": 1,
+              "Actual Loops": 1,
+              "Index Cond": "(id = 25420)",
+              "Rows Removed by Index Recheck": 0,
+              "Shared Hit Blocks": 3,
+              "Shared Read Blocks": 0,
+              "Shared Dirtied Blocks": 0,
+              "Shared Written Blocks": 0,
+              "Local Hit Blocks": 0,
+              "Local Read Blocks": 0,
+              "Local Dirtied Blocks": 0,
+              "Local Written Blocks": 0,
+              "Temp Read Blocks": 0,
+              "Temp Written Blocks": 0
+            }
+          ]
+        },
+        "Planning Time": 0.019,
+        "Triggers": [],
+        "Execution Time": 0.015
+      }
+    }
+  ],
+  "existing_indexes": [
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_01",
+      "definition": "CREATE INDEX i_01 ON fw_a1.aa USING btree (name0)"
+    },
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_02",
+      "definition": "CREATE INDEX i_02 ON fw_a1.aa USING btree (name0)"
+    },
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_03",
+      "definition": "CREATE INDEX i_03 ON fw_a1.aa USING btree (name0)"
+    },
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_04",
+      "definition": "CREATE INDEX i_04 ON fw_a1.aa USING btree (name0)"
+    },
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_05",
+      "definition": "CREATE INDEX i_05 ON fw_a1.aa USING btree (name0)"
+    },
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_06",
+      "definition": "CREATE INDEX i_06 ON fw_a1.aa USING btree (name0)"
+    },
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_07",
+      "definition": "CREATE INDEX i_07 ON fw_a1.aa USING btree (name0)"
+    },
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_08",
+      "definition": "CREATE INDEX i_08 ON fw_a1.aa USING btree (name0)"
+    },
+    {
+      "schema": "fw_a1",
+      "table": "aa",
+      "name": "i_id",
+      "definition": "CREATE INDEX i_id ON fw_a1.aa USING btree (id)"
+    }
+  ]
+}
