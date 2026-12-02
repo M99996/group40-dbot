@@ -1,0 +1,413 @@
+{
+  "batch": "final-02",
+  "stage": "smoke",
+  "runner_exit_code": 0,
+  "trace_audit": "passed",
+  "protocol": "results/final_evaluation/final-02/01_prepared/protocol.json",
+  "protocol_sha256": "9faa8adb5ccab2b797c0334267156fa0688433b0368f7edc13f8747de2489a2f",
+  "runtime": {
+    "model": "gpt-6.2-sol",
+    "reasoning_effort": "low",
+    "asserted_in_each_chat_request": true,
+    "embedding_model": "text-embedding-ada-002",
+    "retrieval_distance_threshold": 0.4,
+    "launch_jobs": 1
+  },
+  "complete": 10,
+  "historical_complete": 6,
+  "sql_complete": 4,
+  "valid_label_outputs": 10,
+  "empty_label_sets": 8,
+  "historical_faults": {
+    "scored": 4,
+    "exact": 0
+  },
+  "remaining_cases": 22,
+  "remaining_cases_started": 0,
+  "cases": {
+    "dbpa-32-128-003924": {
+      "track": "dbpa",
+      "group": "normal",
+      "arm": null,
+      "status": "completed",
+      "input_sha256": "166810b8777ff8b729076e61d8c9561a98782220848a5e44f01de4b60cf4d288",
+      "labels_raw": "None",
+      "labels_normalized": [],
+      "reference_labels": [],
+      "exact_reference_match": null,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "IoExpert",
+        "DiskExpert",
+        "WorkloadExpert"
+      ],
+      "raw_run": "results/private/20261201T044917072306Z",
+      "report": "results/final_evaluation/final-02/02_runs/dbpa/normal/dbpa-32-128-003924/diagnosis.md",
+      "trace": "results/private/20261201T044917072306Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/dbpa/normal/dbpa-32-128-003924/attempt-02-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 54,
+      "label_response_line": 55,
+      "chat_calls": 58,
+      "elapsed_seconds": 358.501,
+      "planned_metric_coverage": {
+        "role_assignment": 24,
+        "experts": 24,
+        "reporter": 24
+      }
+    },
+    "dbpa-32-128-003818": {
+      "track": "dbpa",
+      "group": "high_cpu",
+      "arm": null,
+      "status": "completed",
+      "input_sha256": "1166f5343206296e43e43d15cffe6f7736f62e01cd996aee7d4488eae6beb882",
+      "labels_raw": "None",
+      "labels_normalized": [],
+      "reference_labels": null,
+      "exact_reference_match": null,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "CpuExpert",
+        "WorkloadExpert",
+        "QueryExpert"
+      ],
+      "raw_run": "results/private/20261201T045517444064Z",
+      "report": "results/final_evaluation/final-02/02_runs/dbpa/high_cpu/dbpa-32-128-003818/diagnosis.md",
+      "trace": "results/private/20261201T045517444064Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/dbpa/high_cpu/dbpa-32-128-003818/attempt-02-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 43,
+      "label_response_line": 44,
+      "chat_calls": 47,
+      "elapsed_seconds": 336.554,
+      "planned_metric_coverage": {
+        "role_assignment": 24,
+        "experts": 24,
+        "reporter": 24
+      },
+      "verified_cpu_measurements": {
+        "cpu_user_and_system_percent": 86.539,
+        "cpu_high_usage_streak_seconds": 55.0
+      }
+    },
+    "dbpa-32-128-004662": {
+      "track": "dbpa",
+      "group": "io_bottleneck",
+      "arm": null,
+      "status": "completed",
+      "input_sha256": "f066a5a17e5157866ba8a96320a300450fc759a56f69d56ae8a1c70c458524a5",
+      "labels_raw": "None",
+      "labels_normalized": [],
+      "reference_labels": [
+        "IO_CONTENTION"
+      ],
+      "exact_reference_match": false,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "WorkloadExpert",
+        "IoExpert",
+        "CpuExpert"
+      ],
+      "raw_run": "results/private/20261201T050055814243Z",
+      "report": "results/final_evaluation/final-02/02_runs/dbpa/io_bottleneck/dbpa-32-128-004662/diagnosis.md",
+      "trace": "results/private/20261201T050055814243Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/dbpa/io_bottleneck/dbpa-32-128-004662/attempt-01-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 46,
+      "label_response_line": 47,
+      "chat_calls": 50,
+      "elapsed_seconds": 371.117,
+      "planned_metric_coverage": {
+        "role_assignment": 24,
+        "experts": 24,
+        "reporter": 24
+      }
+    },
+    "dbpa-32-128-001507": {
+      "track": "dbpa",
+      "group": "missing_indexes",
+      "arm": null,
+      "status": "completed",
+      "input_sha256": "c97b07855007b4c2032092d0c493bfaf176366218d4b72ad57fbd2060feebb33",
+      "labels_raw": "None",
+      "labels_normalized": [],
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "exact_reference_match": false,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "IoExpert",
+        "WorkloadExpert",
+        "DiskExpert"
+      ],
+      "raw_run": "results/private/20261201T050708744692Z",
+      "report": "results/final_evaluation/final-02/02_runs/dbpa/missing_indexes/dbpa-32-128-001507/diagnosis.md",
+      "trace": "results/private/20261201T050708744692Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/dbpa/missing_indexes/dbpa-32-128-001507/attempt-01-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 55,
+      "label_response_line": 56,
+      "chat_calls": 59,
+      "elapsed_seconds": 370.697,
+      "planned_metric_coverage": {
+        "role_assignment": 24,
+        "experts": 24,
+        "reporter": 24
+      }
+    },
+    "dbpa-32-128-003156": {
+      "track": "dbpa",
+      "group": "too_many_indexes",
+      "arm": null,
+      "status": "completed",
+      "input_sha256": "7b7e01e92f95a9fce65ff5803c9fd53c87c342125cc4e7c939a3fc7ea71d9e22",
+      "labels_raw": "None",
+      "labels_normalized": [],
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "exact_reference_match": false,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "WorkloadExpert",
+        "IoExpert",
+        "CpuExpert"
+      ],
+      "raw_run": "results/private/20261201T051321490066Z",
+      "report": "results/final_evaluation/final-02/02_runs/dbpa/too_many_indexes/dbpa-32-128-003156/diagnosis.md",
+      "trace": "results/private/20261201T051321490066Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/dbpa/too_many_indexes/dbpa-32-128-003156/attempt-01-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 42,
+      "label_response_line": 43,
+      "chat_calls": 46,
+      "elapsed_seconds": 377.305,
+      "planned_metric_coverage": {
+        "role_assignment": 24,
+        "experts": 24,
+        "reporter": 24
+      }
+    },
+    "dbpa-32-128-000931": {
+      "track": "dbpa",
+      "group": "concurrent_writes",
+      "arm": null,
+      "status": "completed",
+      "input_sha256": "a4d22e2472a49b9df828747015fabfa23792dcd385ada0eaeed7b307274ecf31",
+      "labels_raw": "None",
+      "labels_normalized": [],
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ],
+      "exact_reference_match": false,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "WorkloadExpert",
+        "IoExpert",
+        "DiskExpert"
+      ],
+      "raw_run": "results/private/20261201T051940939676Z",
+      "report": "results/final_evaluation/final-02/02_runs/dbpa/concurrent_writes/dbpa-32-128-000931/diagnosis.md",
+      "trace": "results/private/20261201T051940939676Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/dbpa/concurrent_writes/dbpa-32-128-000931/attempt-01-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 51,
+      "label_response_line": 52,
+      "chat_calls": 55,
+      "elapsed_seconds": 376.355,
+      "planned_metric_coverage": {
+        "role_assignment": 24,
+        "experts": 24,
+        "reporter": 24
+      }
+    },
+    "sql-01-a": {
+      "track": "sql_pairs",
+      "group": "missing_indexes",
+      "arm": "metrics_only",
+      "status": "completed",
+      "input_sha256": "bce47e7d9c811e1c2dbeade99e8d1aa0bdd9c805632e8144e848f983a11cfe0c",
+      "labels_raw": "None",
+      "labels_normalized": [],
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "exact_reference_match": false,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "QueryExpert",
+        "IndexExpert",
+        "WorkloadExpert"
+      ],
+      "raw_run": "results/private/20261201T052559294104Z",
+      "report": "results/final_evaluation/final-02/02_runs/sql_pairs/missing_indexes/sql-01-a/diagnosis.md",
+      "trace": "results/private/20261201T052559294104Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/sql_pairs/missing_indexes/sql-01-a/attempt-01-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 45,
+      "label_response_line": 46,
+      "chat_calls": 49,
+      "elapsed_seconds": 299.186,
+      "database_evidence_at_reporter": {
+        "execution_plans": {
+          "status": "missing_data",
+          "entries": 0
+        },
+        "existing_indexes": {
+          "status": "missing_data",
+          "entries": 0
+        }
+      },
+      "expert_evidence_request_lines": {
+        "QueryExpert": 4,
+        "IndexExpert": 16,
+        "WorkloadExpert": 27
+      }
+    },
+    "sql-01-b": {
+      "track": "sql_pairs",
+      "group": "missing_indexes",
+      "arm": "full_evidence",
+      "status": "completed",
+      "input_sha256": "12d6d18406643938546f750373efe2547786f7110f18b95b03973b2da61ed072",
+      "labels_raw": "[\"missing indexes\"]",
+      "labels_normalized": [
+        "missing indexes"
+      ],
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "exact_reference_match": true,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "QueryExpert",
+        "WorkloadExpert",
+        "IndexExpert"
+      ],
+      "raw_run": "results/private/20261201T053100450148Z",
+      "report": "results/final_evaluation/final-02/02_runs/sql_pairs/missing_indexes/sql-01-b/diagnosis.md",
+      "trace": "results/private/20261201T053100450148Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/sql_pairs/missing_indexes/sql-01-b/attempt-01-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 43,
+      "label_response_line": 44,
+      "chat_calls": 47,
+      "elapsed_seconds": 319.966,
+      "database_evidence_at_reporter": {
+        "execution_plans": {
+          "status": "available",
+          "entries": 3
+        },
+        "existing_indexes": {
+          "status": "available",
+          "entries": 0
+        }
+      },
+      "expert_evidence_request_lines": {
+        "QueryExpert": 4,
+        "WorkloadExpert": 17,
+        "IndexExpert": 28
+      }
+    },
+    "sql-03-a": {
+      "track": "sql_pairs",
+      "group": "too_many_indexes",
+      "arm": "metrics_only",
+      "status": "completed",
+      "input_sha256": "f65c78941117fe2d9889a4f5a32f09e1fc7a33a54189a22fb1e4daa1a44d9cb2",
+      "labels_raw": "None",
+      "labels_normalized": [],
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "exact_reference_match": false,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "WorkloadExpert",
+        "QueryExpert",
+        "IoExpert"
+      ],
+      "raw_run": "results/private/20261201T053622589888Z",
+      "report": "results/final_evaluation/final-02/02_runs/sql_pairs/too_many_indexes/sql-03-a/diagnosis.md",
+      "trace": "results/private/20261201T053622589888Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/sql_pairs/too_many_indexes/sql-03-a/attempt-01-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 46,
+      "label_response_line": 47,
+      "chat_calls": 50,
+      "elapsed_seconds": 310.099,
+      "database_evidence_at_reporter": {
+        "execution_plans": {
+          "status": "missing_data",
+          "entries": 0
+        },
+        "existing_indexes": {
+          "status": "missing_data",
+          "entries": 0
+        }
+      },
+      "expert_evidence_request_lines": {
+        "WorkloadExpert": 4,
+        "QueryExpert": 18,
+        "IoExpert": 30
+      }
+    },
+    "sql-03-b": {
+      "track": "sql_pairs",
+      "group": "too_many_indexes",
+      "arm": "full_evidence",
+      "status": "completed",
+      "input_sha256": "d826d86153a6ec2bc3d3105675d5c35fa35da398a6d351f1b813b32b2f70c71d",
+      "labels_raw": "[\"too many indexes\"]",
+      "labels_normalized": [
+        "too many indexes"
+      ],
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "exact_reference_match": true,
+      "label_format_valid": true,
+      "empty_model_responses": 0,
+      "assigned_experts": [
+        "WorkloadExpert",
+        "QueryExpert",
+        "IoExpert"
+      ],
+      "raw_run": "results/private/20261201T054134859474Z",
+      "report": "results/final_evaluation/final-02/02_runs/sql_pairs/too_many_indexes/sql-03-b/diagnosis.md",
+      "trace": "results/private/20261201T054134859474Z/api_calls.jsonl",
+      "attempt_status": "results/final_evaluation/final-02/02_runs/sql_pairs/too_many_indexes/sql-03-b/attempt-01-status.json",
+      "role_request_line": 1,
+      "final_report_request_line": 41,
+      "label_response_line": 42,
+      "chat_calls": 45,
+      "elapsed_seconds": 365.788,
+      "database_evidence_at_reporter": {
+        "execution_plans": {
+          "status": "available",
+          "entries": 3
+        },
+        "existing_indexes": {
+          "status": "available",
+          "entries": 9
+        }
+      },
+      "expert_evidence_request_lines": {
+        "WorkloadExpert": 4,
+        "QueryExpert": 15,
+        "IoExpert": 26
+      }
+    }
+  }
+}

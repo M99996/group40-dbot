@@ -1,0 +1,70 @@
+{
+  "packets_sha256": "7292f3d2dc3a89d7ffc0322051fee5741ab8731d8af8f1b99b7d21065e679ede",
+  "reviewer_model": "gpt-6-luna",
+  "cases": [
+    {
+      "review_id": "34850033d3cb",
+      "verdicts": [
+        {
+          "label": "too many indexes",
+          "verdict": "supported",
+          "evidence_ids": [
+            "catalog:observed",
+            "sql:observed",
+            "sql:control_before",
+            "sql:control_after"
+          ],
+          "reason": "The observed table has 16 duplicate indexes on name0 plus i_id, while the matched UPDATE changes name0 and locates rows through i_id. With 17 indexes, latency and WAL per statement were higher than in both one-index controls, and returned to near-control levels afterward. The report adopts redundant index maintenance as the incident-specific cause."
+        }
+      ]
+    },
+    {
+      "review_id": "b8a79c1618aa",
+      "verdicts": [
+        {
+          "label": "too many indexes",
+          "verdict": "supported",
+          "evidence_ids": [
+            "catalog:observed",
+            "sql:observed",
+            "sql:control_before",
+            "sql:control_after"
+          ],
+          "reason": "The observed table has eight duplicate indexes on name0 in addition to i_id. Matched controls with only i_id show lower WAL, latency, and update-node buffer work, while the report attributes the extra work to maintaining indexes on the changed column. The comparison does not isolate duplicate-index maintenance from loss of HOT eligibility, but supports the reported too-many-indexes cause."
+        }
+      ]
+    },
+    {
+      "review_id": "d6dbaf7d3cdb",
+      "verdicts": [
+        {
+          "label": "missing indexes",
+          "verdict": "supported",
+          "evidence_ids": [
+            "catalog:observed",
+            "sql:observed",
+            "sql:control_before",
+            "sql:control_after"
+          ],
+          "reason": "The observed index inventory is empty, and the lookup used a sequential scan that filtered 119,999 rows. Matched controls used the i_id index and had much lower latency; the report identifies the missing index as the cause."
+        }
+      ]
+    },
+    {
+      "review_id": "db95311cbba7",
+      "verdicts": [
+        {
+          "label": "missing indexes",
+          "verdict": "supported",
+          "evidence_ids": [
+            "sql:observed",
+            "sql:control_before",
+            "sql:control_after",
+            "catalog:observed"
+          ],
+          "reason": "The observed schema has an empty index inventory, and the lookup uses a sequential scan that filters 319,999 rows; matched controls use the i_id index and are much faster. The report identifies the missing index as the cause."
+        }
+      ]
+    }
+  ]
+}

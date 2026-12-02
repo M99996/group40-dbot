@@ -1,5 +1,10 @@
 # Environment and configuration
 
+These notes describe the archived environment. References to `experiments/`
+and `results/` follow the original layout documented in the
+[archive guide](../old_tests/README.md). See the [active test guide](../tests/runner/README.md)
+for the current runner and Docker commands.
+
 Documentation updated: 2026-11-16. Runtime settings below describe the saved
 baseline validated on 2026-11-13. Package versions come from the Docker build
 and dependency lock; no new model requests are needed to read this document.

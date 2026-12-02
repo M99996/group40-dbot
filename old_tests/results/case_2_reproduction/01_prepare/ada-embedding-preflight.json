@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "requested_model": "text-embedding-ada-002",
+  "response_model": "text-embedding-ada-002-v2",
+  "dimension": 1536,
+  "usage": {
+    "prompt_tokens": 2,
+    "total_tokens": 2
+  }
+}

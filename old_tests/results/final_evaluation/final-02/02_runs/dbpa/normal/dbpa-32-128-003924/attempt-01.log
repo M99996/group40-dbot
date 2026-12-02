@@ -1,0 +1,6 @@
+ Container group40-dbot-runner-run-edd92e83cf6d Creating 
+ Container group40-dbot-runner-run-edd92e83cf6d Created 
+{"ok": false, "http_status": 400, "error": "unsupported_value", "error_type": "invalid_request_error", "model": "gpt-6.2-sol"}
+Run artifacts: results/private/20261201T044649055084Z
+Status: blocked_api_access
+

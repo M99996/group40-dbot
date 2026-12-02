@@ -1,0 +1,106 @@
+{
+  "name": "sql-full-evidence",
+  "purpose": "Evaluate D-Bot on the controlled missing-index and excessive-index cases with recorded SQL, execution plans, index inventories, and matched workload measurements.",
+  "kind": "diagnosis",
+  "run_id": "20261202T064315041361Z",
+  "started_utc": "2026-12-02T06:43:15.041361+00:00",
+  "items": [
+    {
+      "id": "sql-01-b",
+      "condition": "Missing indexes with full SQL evidence",
+      "status": "completed",
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "source_sha256": "12d6d18406643938546f750373efe2547786f7110f18b95b03973b2da61ed072",
+      "evidence_sha256": "de3842d3c8d11d09927b01c8549b9357d31d188b9858153a19625cb74c46a52e",
+      "exit_code": 0,
+      "report": "private/sql-01-b/diagnosis.md",
+      "label_status": "match",
+      "predicted_labels": [
+        "missing indexes"
+      ],
+      "retrievals": 18,
+      "retrievals_with_hits": 18,
+      "root_cause_excerpt": "Diagnosis Report:Root-cause analysis<br><br>Confirmed query cause<br><br>For `SELECT * FROM aa WHERE id = 26341`, the recorded actual plan in `fr_a1` is a sequential scan. It returns one row after removing **119,999 rows** by the filter, touching **2,308 shared-hit blocks**. Its execution time is **5.687 ms**.[1]<br><br>Both control plans use an index scan on `aa.id`: `fr_a0` completes in **0.029 ms**, and `fr_a2` in **0.041 ms**. Their matched workload measurements show median client latencies of **0.182 ms** and **0.172 ms**, respectively, versus **5.613 ms** in `fr_a1`. This evidence supports the sequential scan and its additional row-examination work as the cause of the query’s higher latency.[1]<br><br>The index inventory returned no entries, while the control plans explicitly name index `i_id`. Thus, the evidence supports an index-availability difference in the affected schema; it does not provide an inventory entry confirming the index definition or its absence by specific column. The `fr_a1` plan is an actual plan, not merely a planner estimate.<br><br>Metrics and evidence limits<br><br>- **CPU:** The recorded case contains no usable CPU time series (**0 samples; unit unknown**). CPU behavior and any contribution to the slowdown cannot be determined.[2]<br>- **Rows returned:** `pg_stat_database_tup_returned` is available as a cumulative counter in rows, with **12 samples**, a minimum of **53,177**, maximum of **5,764,316**, and mean of **582,209.75**. These figures show a wide range in cumulative values, but no time interval, rate, baseline, or capacity is provided; they do not establish a sharp rate increase or connect the counter to this query.<br>- No load-average, running-process, or blocked-process measurements are provided, so those conditions cannot be as",
+      "seconds": 188.513,
+      "log": "private/sql-01-b/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/sql-01-b/trace-review.json"
+    },
+    {
+      "id": "sql-03-b",
+      "condition": "Too many indexes with full SQL evidence",
+      "status": "completed",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "source_sha256": "d826d86153a6ec2bc3d3105675d5c35fa35da398a6d351f1b813b32b2f70c71d",
+      "evidence_sha256": "3f68cf57640f1201e016faeb94de6b33db2b5ea0bad10552b5a3244dcb7fe076",
+      "exit_code": 0,
+      "report": "private/sql-03-b/diagnosis.md",
+      "label_status": "match",
+      "predicted_labels": [
+        "too many indexes"
+      ],
+      "retrievals": 15,
+      "retrievals_with_hits": 15,
+      "root_cause_excerpt": "Diagnosis Report:Root-cause analysis<br><br>Observations<br><br>- **The `UPDATE` was slower in the observed window.** Across 768 calls, median client latency was **0.283 ms** and p95 was **0.425 ms**, versus medians of **0.216 ms** and **0.204 ms**, and p95s of **0.320 ms** and **0.299 ms**, in the before and after controls. The recorded actual plan execution time was **0.092 ms**, compared with **0.015 ms** in each control.<br>- **WAL per statement was higher:** mean **1,330 bytes** in the observed window versus **200 bytes** in both controls. The observed plan also reported **30 shared-buffer hits**, versus **4** in the controls; all windows reported zero shared reads and writes. These differences are consistent with additional write work, but do not by themselves identify its cause.<br>- **The plan’s row lookup did not change.** In all three windows, the planner estimated one row and used an index scan on `i_id` for `id = 25420`; the scan returned one row. The estimated costs were identical (**0.29–8.32**). This is evidence against a scan-plan regression, not proof that all other execution conditions were equivalent.<br>- **The observed index inventory differs from the controls:** `fw_a1.aa` has eight B-tree indexes on `name0` (`i_01`–`i_08`) plus `i_id`; the controls report an index count of one. The UPDATE changes `name0`, so those indexes are a plausible source of extra maintenance work.<br><br>Likely cause and limits<br><br>The duplicate `name0` indexes are the **most likely contributor** to the observed write overhead: their presence aligns with higher latency, WAL, and buffer hits, while the `id` lookup plan remains unchanged. The evidence does not isolate how much of the difference each index caused or establish that the indexes explain the entire regression.<",
+      "seconds": 222.916,
+      "log": "private/sql-03-b/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/sql-03-b/trace-review.json"
+    }
+  ],
+  "knowledge_corpus_sha256": "7e6ec305b921807eae5bc531d99b77f9b07e608b52ba0f31c8ae9836ae8b0c09",
+  "status": "completed",
+  "summary": "Both controlled D-Bot cases completed, and both predicted labels matched the reference labels. In the missing-index case, the report found that the affected query used a sequential scan, while control plans used an index scan; the affected query also examined many rows and had higher recorded latency than the controls. The index inventory was empty, but it did not confirm an index definition or its absence for a specific column. CPU evidence was unavailable, and the cumulative row-returned counter could not establish a rate or link the change to this query.\n\nIn the excessive-index case, the report found higher UPDATE latency, WAL per statement, and buffer hits in the observed window than in controls. The lookup plan was unchanged, while the observed inventory showed eight indexes on the updated column compared with a control index count of one. The report considered extra index maintenance the most likely contributor, but the evidence did not isolate the effect of those indexes or show they explained the entire difference. Label matches alone do not verify the diagnosis process.",
+  "summary_source": "gpt-6-luna",
+  "usage": {
+    "diagnosis": {
+      "calls": 103,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 299125,
+      "output_tokens": 15046,
+      "total_tokens": 314171
+    },
+    "embedding": {
+      "calls": 33,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 143,
+      "output_tokens": 0,
+      "total_tokens": 143
+    },
+    "summary": {
+      "calls": 1,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 1149,
+      "output_tokens": 203,
+      "total_tokens": 1352
+    }
+  },
+  "usage_total": {
+    "calls": 137,
+    "unknown": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "input_tokens": 300417,
+    "output_tokens": 15249,
+    "total_tokens": 315666
+  },
+  "elapsed_seconds": 523.767
+}

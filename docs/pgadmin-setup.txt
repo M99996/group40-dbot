@@ -11,19 +11,19 @@ Follow the Docker Desktop installer instructions to enable WSL 2 on Windows.
 Start Docker Desktop and wait until its engine is running.
 
 Download the project from GitHub and extract the ZIP, or clone it with Git.
-Open the project folder that contains README.md and the experiments folder.
+Open the project folder that contains README.md and the tests folder.
 Open PowerShell in that folder. Run all commands below from that folder.
 
 2. Start the experiment database
 
 Run this command in PowerShell.
 
-    docker compose -f experiments/compose.yaml up -d --wait postgres
+    docker compose -f tests/runner/compose.yaml up -d --wait postgres
 
 Docker may download the PostgreSQL image the first time. Wait for the command
 to finish, then check the service.
 
-    docker compose -f experiments/compose.yaml ps postgres
+    docker compose -f tests/runner/compose.yaml ps postgres
 
 The STATUS column should show that the database is running and healthy.
 The PORTS column should include 127.0.0.1:15432->5432/tcp.
@@ -75,7 +75,7 @@ recorded diagnosis cases are JSON files in third_party/DB-GPT/test_cases/.
 
 Run this command in the project folder.
 
-    docker compose -f experiments/compose.yaml stop postgres
+    docker compose -f tests/runner/compose.yaml stop postgres
 
 Docker keeps the database files in the project's postgres-data volume.
 To use the database again, start Docker Desktop and repeat the command in step 2.
@@ -87,7 +87,7 @@ If you have trouble connecting
   database is healthy before connecting in pgAdmin.
 
 - Port 15432 is already in use
-  In experiments/compose.yaml, change the postgres port mapping to
+  In tests/runner/compose.yaml, change the postgres port mapping to
   "127.0.0.1:15433:5432". Repeat step 2 and use port 15433 in pgAdmin.
 
 - Password authentication failed

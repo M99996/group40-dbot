@@ -1,0 +1,55 @@
+{
+  "name": "db-gpt-original",
+  "purpose": "Run the five built-in DB-GPT cases through D-Bot and compare the emitted labels with the supplied references.",
+  "kind": "diagnosis",
+  "cases": [
+    {
+      "id": "db-gpt-01",
+      "condition": "Original DB-GPT case 1",
+      "input": "third_party/DB-GPT/test_cases/testing_cases_1.json",
+      "reference_labels": [
+        "FETCH_LARGE_DATA",
+        "CORRELATED SUBQUERY"
+      ]
+    },
+    {
+      "id": "db-gpt-02",
+      "condition": "Original DB-GPT case 2",
+      "input": "third_party/DB-GPT/test_cases/testing_cases_2.json",
+      "reference_labels": [
+        "highly deletes"
+      ]
+    },
+    {
+      "id": "db-gpt-03",
+      "condition": "Original DB-GPT case 3",
+      "input": "third_party/DB-GPT/test_cases/testing_cases_3.json",
+      "reference_labels": [
+        "too many indexes"
+      ]
+    },
+    {
+      "id": "db-gpt-04",
+      "condition": "Original DB-GPT case 4",
+      "input": "third_party/DB-GPT/test_cases/testing_cases_4.json",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ]
+    },
+    {
+      "id": "db-gpt-05",
+      "condition": "Original DB-GPT case 5",
+      "input": "third_party/DB-GPT/test_cases/testing_cases_5.json",
+      "reference_labels": [
+        "POOR JOIN PERFORMANCE",
+        "CPU CONTENTION"
+      ]
+    }
+  ],
+  "timeout_seconds": 1800,
+  "spec_sha256": "436ac2996808a50176f8e5860929f366611b7cf01b0618f32db955d08083d269",
+  "requested_model": "gpt-6-luna",
+  "embedding_model": "text-embedding-ada-002",
+  "reasoning_effort": "none",
+  "process_review": true
+}

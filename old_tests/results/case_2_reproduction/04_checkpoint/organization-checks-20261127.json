@@ -1,0 +1,44 @@
+{
+  "checked_on": "2026-11-27",
+  "purpose": "Case-2 directory organization and evidence integrity",
+  "moved_artifacts": 78,
+  "byte_identical_artifacts": 69,
+  "public_json_path_updates": 9,
+  "private_files_preserved_and_ignored": 40,
+  "completed_diagnoses": [
+    {
+      "run_id": "20261105T201559128404Z",
+      "api_calls": 36,
+      "labels": "['highly deletes']"
+    },
+    {
+      "run_id": "20261113T065744957684Z",
+      "api_calls": 38,
+      "labels": "['highly deletes', 'CPU CONTENTION']"
+    },
+    {
+      "run_id": "20261113T073708312842Z",
+      "api_calls": 42,
+      "labels": "['highly deletes', 'CPU CONTENTION']"
+    }
+  ],
+  "checkpoint_report_hashes_match": true,
+  "checkpoint_hash_note": "Two public report copies already had CRLF checkout line endings; recorded LF hashes match after newline normalization. All pre-move bytes were preserved.",
+  "document_links_checked": 118,
+  "missing_links": [],
+  "offline_scoring_tests": {
+    "passed": 18
+  },
+  "mocked_five_case_workflow_tests": {
+    "passed": 18
+  },
+  "relocated_saved_run_audit_integration": "passed without network or model calls",
+  "reproduction_tests_on_host": {
+    "passed": 7,
+    "sdk_serialization_not_verified": true,
+    "reason": "Host Python has no httpx; Docker Linux engine was not running for the container fallback."
+  },
+  "network_guard_active": true,
+  "diagnostic_model_calls": 0,
+  "embedding_calls": 0
+}

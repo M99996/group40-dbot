@@ -1,0 +1,29 @@
+{
+  "name": "sql-full-evidence",
+  "purpose": "Evaluate D-Bot on the controlled missing-index and excessive-index cases with recorded SQL, execution plans, index inventories, and matched workload measurements.",
+  "kind": "diagnosis",
+  "cases": [
+    {
+      "id": "sql-01-b",
+      "condition": "Missing indexes with full SQL evidence",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/sql_pairs/missing_indexes/sql-01-b/sql-01-b.json",
+      "reference_labels": [
+        "missing indexes"
+      ]
+    },
+    {
+      "id": "sql-03-b",
+      "condition": "Too many indexes with full SQL evidence",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/sql_pairs/too_many_indexes/sql-03-b/sql-03-b.json",
+      "reference_labels": [
+        "too many indexes"
+      ]
+    }
+  ],
+  "timeout_seconds": 1800,
+  "spec_sha256": "c3289a7e1a2a54529d35a04f2d3b0209b3645034b314c0465af8de31bd389980",
+  "requested_model": "gpt-6-luna",
+  "embedding_model": "text-embedding-ada-002",
+  "reasoning_effort": "none",
+  "process_review": true
+}

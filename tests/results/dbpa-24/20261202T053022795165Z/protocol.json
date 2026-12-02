@@ -1,0 +1,208 @@
+{
+  "name": "dbpa-24",
+  "purpose": "Evaluate D-Bot on the 24 historical DBPA windows frozen for final-02 and review the evidence available in each diagnosis.",
+  "kind": "diagnosis",
+  "cases": [
+    {
+      "id": "dbpa-32-128-003924",
+      "condition": "Normal",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/normal/dbpa-32-128-003924/dbpa-32-128-003924.json",
+      "reference_labels": [],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-004166",
+      "condition": "Normal",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/normal/dbpa-32-128-004166/dbpa-32-128-004166.json",
+      "reference_labels": [],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-004408",
+      "condition": "Normal",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/normal/dbpa-32-128-004408/dbpa-32-128-004408.json",
+      "reference_labels": [],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-004462",
+      "condition": "Normal",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/normal/dbpa-32-128-004462/dbpa-32-128-004462.json",
+      "reference_labels": [],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003818",
+      "condition": "High CPU",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/high_cpu/dbpa-32-128-003818/dbpa-32-128-003818.json",
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003840",
+      "condition": "High CPU",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/high_cpu/dbpa-32-128-003840/dbpa-32-128-003840.json",
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003853",
+      "condition": "High CPU",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/high_cpu/dbpa-32-128-003853/dbpa-32-128-003853.json",
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003865",
+      "condition": "High CPU",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/high_cpu/dbpa-32-128-003865/dbpa-32-128-003865.json",
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-004662",
+      "condition": "I/O bottleneck",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/io_bottleneck/dbpa-32-128-004662/dbpa-32-128-004662.json",
+      "reference_labels": [
+        "IO_CONTENTION"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-004681",
+      "condition": "I/O bottleneck",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/io_bottleneck/dbpa-32-128-004681/dbpa-32-128-004681.json",
+      "reference_labels": [
+        "IO_CONTENTION"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-004697",
+      "condition": "I/O bottleneck",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/io_bottleneck/dbpa-32-128-004697/dbpa-32-128-004697.json",
+      "reference_labels": [
+        "IO_CONTENTION"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-004716",
+      "condition": "I/O bottleneck",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/io_bottleneck/dbpa-32-128-004716/dbpa-32-128-004716.json",
+      "reference_labels": [
+        "IO_CONTENTION"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-001507",
+      "condition": "Missing indexes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/missing_indexes/dbpa-32-128-001507/dbpa-32-128-001507.json",
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-001600",
+      "condition": "Missing indexes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/missing_indexes/dbpa-32-128-001600/dbpa-32-128-001600.json",
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-001697",
+      "condition": "Missing indexes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/missing_indexes/dbpa-32-128-001697/dbpa-32-128-001697.json",
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-001790",
+      "condition": "Missing indexes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/missing_indexes/dbpa-32-128-001790/dbpa-32-128-001790.json",
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003156",
+      "condition": "Too many indexes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/too_many_indexes/dbpa-32-128-003156/dbpa-32-128-003156.json",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003397",
+      "condition": "Too many indexes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/too_many_indexes/dbpa-32-128-003397/dbpa-32-128-003397.json",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003641",
+      "condition": "Too many indexes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/too_many_indexes/dbpa-32-128-003641/dbpa-32-128-003641.json",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003921",
+      "condition": "Too many indexes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/too_many_indexes/dbpa-32-128-003921/dbpa-32-128-003921.json",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-000931",
+      "condition": "Concurrent writes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/concurrent_writes/dbpa-32-128-000931/dbpa-32-128-000931.json",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-001502",
+      "condition": "Concurrent writes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/concurrent_writes/dbpa-32-128-001502/dbpa-32-128-001502.json",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-002551",
+      "condition": "Concurrent writes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/concurrent_writes/dbpa-32-128-002551/dbpa-32-128-002551.json",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ],
+      "dbpa_metrics": true
+    },
+    {
+      "id": "dbpa-32-128-003122",
+      "condition": "Concurrent writes",
+      "input": "old_tests/results/final_evaluation/final-02/01_prepared/dbpa/concurrent_writes/dbpa-32-128-003122/dbpa-32-128-003122.json",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ],
+      "dbpa_metrics": true
+    }
+  ],
+  "timeout_seconds": 1800,
+  "spec_sha256": "1c9162a17b1d70e359fc0215c271e2a70fc587bf361603f09dd5a683e1257d67",
+  "requested_model": "gpt-6-luna",
+  "embedding_model": "text-embedding-ada-002",
+  "reasoning_effort": "none"
+}

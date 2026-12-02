@@ -1,0 +1,35 @@
+{
+  "review": {
+    "review_id": "db95311cbba7",
+    "verdicts": [
+      {
+        "label": "missing indexes",
+        "verdict": "supported",
+        "evidence_ids": [
+          "sql:observed",
+          "sql:control_before",
+          "sql:control_after",
+          "catalog:observed"
+        ],
+        "reason": "The observed schema has an empty index inventory, and the lookup uses a sequential scan that filters 319,999 rows; matched controls use the i_id index and are much faster. The report identifies the missing index as the cause."
+      }
+    ]
+  },
+  "model": "gpt-6-luna",
+  "usage": {
+    "completion_tokens": 94,
+    "prompt_tokens": 2217,
+    "total_tokens": 2311,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 2214
+    }
+  }
+}

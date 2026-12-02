@@ -1,0 +1,23 @@
+{
+  "metric": "cpu_usage",
+  "status": "normal",
+  "sample_count": 33,
+  "source": "prometheus",
+  "unit": "percent",
+  "query": "(avg(irate(node_cpu_seconds_total{instance=~\"node:9100\",mode=\"user\"}[1m]))) * 100",
+  "start_time": 1794548032,
+  "end_time": 1794548130,
+  "step_seconds": 3,
+  "labels": {},
+  "scope": "docker_desktop_linux_vm",
+  "definition": "Mean user-mode CPU utilization across the Linux VM logical CPUs.",
+  "storage_key": "cpu_usage",
+  "alert_observations": [],
+  "is_abnormal": false,
+  "detector": "upstream_ks",
+  "statistic": 0.030303030303030276,
+  "minimum": 0.08333333333325754,
+  "maximum": 4.895833333333142,
+  "mean": 2.988146581532021,
+  "chart": "[chart] /workspace/.runtime/DB-GPT/alert_results/2026-11-13-05-38-08/cpu_usage.html"
+}

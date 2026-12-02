@@ -1,0 +1,35 @@
+{
+  "review": {
+    "review_id": "b8a79c1618aa",
+    "verdicts": [
+      {
+        "label": "too many indexes",
+        "verdict": "supported",
+        "evidence_ids": [
+          "catalog:observed",
+          "sql:observed",
+          "sql:control_before",
+          "sql:control_after"
+        ],
+        "reason": "The observed table has eight duplicate indexes on name0 in addition to i_id. Matched controls with only i_id show lower WAL, latency, and update-node buffer work, while the report attributes the extra work to maintaining indexes on the changed column. The comparison does not isolate duplicate-index maintenance from loss of HOT eligibility, but supports the reported too-many-indexes cause."
+      }
+    ]
+  },
+  "model": "gpt-6-luna",
+  "usage": {
+    "completion_tokens": 123,
+    "prompt_tokens": 3395,
+    "total_tokens": 3518,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 3392
+    }
+  }
+}

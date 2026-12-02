@@ -1,0 +1,253 @@
+Five-case baseline action-retry-01: results and analysis
+=================================================================
+Protocol: dbot-five-case-dev-v1
+Scored at: 2026-11-28T05:01:18.548397+00:00
+Report generator: five-case-analysis-v1 (English, offline)
+
+1. Purpose and scope
+
+This baseline replays all five bundled cases once using saved historical evidence.
+It does not inject database anomalies or execute repairs. These are development
+cases, not an independent test set or a claim of reproducing paper accuracy.
+This report reuses the existing collector and evaluate_offline scorer. Tables
+are generated from saved artifacts. No model or embedding requests are made.
+Editorial review notes, when supplied, are identified separately below.
+
+2. Frozen configuration
+
+Diagnosis model: gpt-6-luna; reasoning effort: none.
+Embedding: text-embedding-ada-002; retrieval distance threshold: 0.4.
+PostgreSQL: 12.5; agent temperatures: {"chief_and_solver": 0.7, "role_assigner": 0}.
+
+3. Label results
+
+testing_cases_1: completed
+  Reference: ["FETCH_LARGE_DATA", "CORRELATED SUBQUERY"]
+  Raw label response: ['CORRELATED SUBQUERY']
+  Exact match: False; F1: 0.666667; valid label format: True.
+testing_cases_2: completed
+  Reference: ["highly deletes"]
+  Raw label response: ['highly deletes', 'CPU CONTENTION']
+  Exact match: False; F1: 0.666667; valid label format: True.
+testing_cases_3: completed
+  Reference: ["too many indexes"]
+  Raw label response: ['highly concurrent updates', 'INSERT_LARGE_DATA']
+  Exact match: False; F1: 0.000000; valid label format: True.
+testing_cases_4: completed
+  Reference: ["highly concurrent commits or highly concurrent inserts"]
+  Raw label response: ['INSERT_LARGE_DATA']
+  Exact match: False; F1: 0.000000; valid label format: True.
+testing_cases_5: completed
+  Reference: ["POOR JOIN PERFORMANCE", "CPU CONTENTION"]
+  Raw label response: ['POOR JOIN PERFORMANCE', 'CPU CONTENTION']
+  Exact match: True; F1: 1.000000; valid label format: True.
+
+4. Aggregate scoring
+
+Planned runs: 5; statuses: {"completed": 5}.
+Completion: 100.0%; scoreable: 100.0%.
+Exact-set accuracy: 20.0%; macro case F1: 0.466667.
+Micro precision: 0.500000; recall: 0.571429; F1: 0.533333.
+TP=4; FP=4; FN=3.
+A literal None is a valid empty prediction under this protocol, not a collector
+format error. It receives no credit for reference labels. Label agreement and
+evidence-supported causal diagnosis are separate outcomes. No fuzzy remapping,
+answer-dependent aliases, or independent model judge is used.
+
+5. Retrieval and intermediate actions
+
+Case | retrieval hits per call | MCTS actions | prefix failures | empty actions | parse retries
+testing_cases_1 | [2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2] | 16 | 0 | 0 | 0
+testing_cases_2 | [2, 2, 2, 2, 2, 2] | 13 | 0 | 0 | 0
+testing_cases_3 | [2, 2, 2, 2, 2, 2, 2, 2] | 17 | 0 | 0 | 0
+testing_cases_4 | [0, 2, 1, 2] | 11 | 0 | 0 | 0
+testing_cases_5 | [2, 1, 2, 2, 1, 2, 2, 1, 2] | 12 | 0 | 0 | 0
+Logged retrievals: 39; nonempty: 38; records including repeats: 68.
+A retrieval hit provides general knowledge, not confirmation of a cause.
+Prefix diagnostics check the baseline Thought/Action/Action Input pattern;
+they do not execute the full parser or measure complete tool-call success.
+The baseline UCT loop requests another action after a None parse result.
+Empty/whitespace action responses: 0; their logged tokens: 0.
+Inspect raw responses and retry logs before attributing cost or low quality to
+one component. This report does not establish why a model returned empty content
+or ignored the required format.
+
+6. Recorded usage and time
+
+Case | diagnosis responses | diagnosis tokens | elapsed seconds
+testing_cases_1 | 41 | 82,335 | 182.797
+testing_cases_2 | 37 | 66,772 | 173.970
+testing_cases_3 | 42 | 84,507 | 153.671
+testing_cases_4 | 35 | 56,955 | 163.395
+testing_cases_5 | 37 | 68,500 | 160.183
+Total diagnosis responses: 192; diagnosis tokens: 359,069.
+Recorded elapsed time summed across cases: 834.016 seconds.
+Logged embedding requests: 39; embedding tokens: 342.
+Saved probe records: 5; probe tokens: 65.
+Counts describe available logs, not an invoice or every possible failed request.
+Diagnosis, embedding, and probe tokens are separate; no prices are assumed.
+
+7. Recorded root-cause text and editorial review notes
+
+No editorial notes supplied. Review evidence support separately.
+
+testing_cases_1
+----------------------------------------
+Recorded model analysis (not independently validated):
+Diagnosis Report:Root-cause analysis
+
+- **Elevated system load:** The reported `node_load1` value was **1.75**, above the configured **1.0** threshold. This confirms elevated load at the time of the alert, but does not identify its source. A separate reported peak of **3.28** conflicts with this value and should be reconciled against the original timestamps and metric data.
+
+- **Runnable processes:** `node_procs_running` peaked at **9**, indicating multiple runnable processes. This is consistent with increased workload or contention, but does not confirm CPU saturation; CPU utilization data is missing.
+
+- **Blocked processes:** `node_procs_blocked` peaked at **4**, indicating processes were waiting on resources. The evidence does not establish whether the waits involved storage I/O, database locks, or another dependency.
+
+- **Slow SQL query as a possible contributor:** A slow query was identified that filters `orders` by date, checks matching `lineitem` rows using `EXISTS`, and groups and orders results by priority. Its execution plan was described as potentially non-optimal, but plan details and operation-level costs are unavailable. The query is therefore a plausible contributor, not a confirmed cause of the elevated load or process counts. [5]
+
+- **Causality and alert status remain uncertain:** The observations are consistent with elevated workload and resource waiting, but do not establish a specific bottleneck or link the query to the load spike. Conflicting load values and reports of both abnormal and resolved alert status also require verification against the original timestamps and thresholds.
+
+testing_cases_2
+----------------------------------------
+Recorded model analysis (not independently validated):
+Diagnosis Report:Root-Cause Analysis
+
+1. Repeated range DELETE — leading suspected database workload
+
+The workload data reports 176 executions of:
+
+```sql
+DELETE FROM table1
+WHERE id < 2534245;
+```
+
+Repeatedly deleting a range of rows could generate substantial database work, especially if many rows match or the statement requires extensive scanning. However, the available evidence does not show the number of rows affected, execution duration, or whether the executions overlapped. The DELETE is therefore a plausible contributor, not a confirmed cause. [1][2]
+
+2. System contention coincided with the incident
+
+Diagnosis data shows a peak of 194 runnable processes and a `load1` peak of 131.02, with some processes blocked. These metrics indicate substantial system pressure during the incident, but they do not identify which processes or workloads caused it or establish that the DELETE was responsible. [3][5]
+
+3. Execution-plan contribution is unverified
+
+A costly execution plan could amplify the impact of repeated DELETE executions. However, no plan details were provided, so the plan’s efficiency and contribution to the incident cannot be confirmed. [4]
+
+4. CPU attribution is unverified
+
+The alert reported CPU usage of 99% (also represented as 0.99), but usable CPU time-series data was unavailable. Consequently, the reported utilization cannot be independently verified, and the evidence does not establish how much CPU was attributable to the database or to the DELETE. [1][3]
+
+Overall assessment
+
+The repeated range DELETE is the leading suspected database workload, and the process and load metrics confirm concurrent system pressure. A costly plan is another possibility, but it is not substantiated by plan details. The available evidence does not establish definitive causality or quantify the DELETE’s contribution to CPU usage. [1][2][4]
+
+testing_cases_3
+----------------------------------------
+Recorded model analysis (not independently validated):
+Diagnosis Report:Root-Cause Analysis
+
+Elevated workload contention is supported by the available metrics
+
+Process activity was elevated during the incident:
+
+- **Running processes:** maximum of 17; mean of 5.59.
+- **Blocked processes:** maximum of 7; mean of 0.82.
+
+These figures support periods of concurrent database activity and waiting. They do not identify the sessions, statements, or resources responsible, so contention is a contributing condition rather than a fully established underlying cause. [6]
+
+CPU saturation is undetermined
+
+The CPU-usage time series is missing. Elevated node load and process counts do not, by themselves, confirm CPU saturation or establish that CPU pressure caused the incident. [1][4]
+
+The workload may have contributed, but its impact is unquantified
+
+The matched workload included multiple `CREATE INDEX` statements, a bulk `INSERT`, and repeated `UPDATE` statements. These operations may have contributed to database activity, but the available evidence does not quantify their impact or establish that any specific operation drove the elevated load.
+
+Query-plan inefficiency is unconfirmed
+
+An inefficient query plan is a possible explanation for the contention, but no specific problematic query, execution plan, or runtime statistics were provided. It therefore remains a hypothesis, not an established root cause. [2][5]
+
+No specific index-related cause is established
+
+Although index-creation statements appeared in the workload, the index-selection analysis returned no recommendations. The evidence does not support identifying a missing or inefficient index as the cause. [3]
+
+Overall assessment
+
+Elevated workload contention is the only condition directly supported by the reported process metrics. Its underlying cause remains undetermined: CPU saturation, query-plan inefficiency, and the impact of individual workload operations cannot be confirmed from the available evidence. [1][2][5][6]
+
+testing_cases_4
+----------------------------------------
+Recorded model analysis (not independently validated):
+Diagnosis Report:Root-Cause Analysis
+
+Confirmed observations
+
+- The alert recorded elevated node load, with a load value of **1.59**.
+- CPU time-series data was missing, so CPU saturation cannot be confirmed. [1]
+- The workload included **98 executions** of an `INSERT` statement that generated **66 rows** per execution using `generate_series`, `random()`, `md5()`, and `substr()`.
+- Blocked processes were reported. However, the available evidence does not identify the affected sessions, lock types, duration, or timing relative to the load alert.
+- A potentially non-optimal query plan and changes in available entropy were also noted, but no supporting details establish their relevance to the alert.
+
+Potential contributors
+
+Repeated random-string-generating INSERT workload
+
+Repeated row generation, random-value generation, computation, and writes could have contributed to database activity. However, execution timings, resource measurements, and correlation with the load increase are unavailable, so the workload’s contribution is unquantified.
+
+Process blocking
+
+The reported blocked processes indicate a condition worth investigating, but do not establish the cause or severity of contention. It is unknown whether blocking overlapped with the elevated load or involved the INSERT workload.
+
+Suspected query-plan issue
+
+A potentially non-optimal plan could affect query efficiency, but no plan details or query-level measurements were provided to confirm an issue or assess its impact. [2]
+
+Changing available entropy
+
+Entropy changes were noted, but the evidence does not link them to the INSERT’s random-value generation or to the elevated load.
+
+Overall assessment
+
+Elevated node load is observed, but its cause is **not established**. The repeated INSERT workload is a plausible contributor; blocking and the suspected plan issue are unconfirmed as causal factors. Missing CPU data and the absence of query-level measurements and event correlation prevent a definitive root-cause determination. [1]
+
+testing_cases_5
+----------------------------------------
+Recorded model analysis (not independently validated):
+Diagnosis Report:Refined root-cause analysis
+
+Elevated node load and runnable-process activity
+
+The observed increase in `node_load1` and abnormal `node_procs_running` indicate elevated system-level pressure during the incident. These metrics do not identify which workload caused the pressure, and by themselves do not confirm CPU saturation. [4]
+
+Frequently executed slow query as a possible contributor
+
+A slow query joining `company_type`, `info_type`, `movie_companies`, `movie_info_idx`, and `title` was executed 103 times. Its repeated execution makes it a plausible contributor to database and node load, but the available evidence does not quantify its resource consumption or establish that it caused the observed load increase. [1][2]
+
+Query-plan inefficiency is unconfirmed
+
+A potentially inefficient query plan was suggested as one possible explanation for the query’s latency. However, no execution plan or operation-level measurements are available to confirm a specific inefficiency. [5]
+
+CPU causation is unconfirmed
+
+The CPU time series is missing, so CPU usage cannot be correlated with the incident or the query’s executions. The evidence therefore does not establish CPU pressure as a root cause or determine whether CPU activity was a cause or consequence of the elevated load. [1][4]
+
+No index-related cause established
+
+The index-selection analysis produced no specific recommendations. This neither confirms nor rules out an index-related issue. [3]
+
+8. Reproducibility and limits
+
+Protocol, input bytes, raw predictions, usage, and frozen scores verified offline.
+The saved batch, inputs, responses, predictions, and scores were not rewritten.
+Run-source fingerprints remain historical records; reporting tools may change.
+Current files differing from the frozen snapshot: 0.
+No independent human evidence rating is produced by this generator.
+Missing measurements, time-field issues, and detector limitations remain relevant.
+A completed report is not proof that every intermediate action was valid.
+
+9. Evidence entry points
+
+protocol.json, batch.json, case-*-status.json, predictions.json, score.json.
+analysis-summary.json contains the statistics and source artifact hashes.
+testing_cases_1: results/private/20261128T044539564795Z; label response lines: [38].
+testing_cases_2: results/private/20261128T044843979931Z; label response lines: [34].
+testing_cases_3: results/private/20261128T045139371217Z; label response lines: [39].
+testing_cases_4: results/private/20261128T045414551633Z; label response lines: [32].
+testing_cases_5: results/private/20261128T045659394835Z; label response lines: [34].

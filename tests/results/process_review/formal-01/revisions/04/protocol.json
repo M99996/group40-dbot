@@ -1,0 +1,31 @@
+{
+  "schema_version": 4,
+  "rubric_version": "0.2",
+  "inputs": [
+    {
+      "run_directory": "tests/results/db-gpt-original/20261202T042737028308Z",
+      "packets_sha256": "cead80c7af593da6b5533f1ed047d883d44adb180e246c0d506d6187ecd4c6b6",
+      "index_sha256": "c466c57c3ed4e47312d130cb3185ffd9a11b75ed2e8f4202cfa58d36278f9951"
+    },
+    {
+      "run_directory": "tests/results/dbpa-24/20261202T053022795165Z",
+      "packets_sha256": "ee510b0d5a5ff3586d1319f6f44f4dcaf2ffdb49737530ccfd27fd5854f75706",
+      "index_sha256": "a2c1cf9a6c5391404c4e65e12cfc188d2e3a0c662270c9d4e72643f3f69a2e54"
+    },
+    {
+      "run_directory": "tests/results/sql-full-evidence/20261202T064315041361Z",
+      "packets_sha256": "0c50b97ae7fb0ab72e96554bd192937b462f38f601e69364f2ad94989d3ce7b5",
+      "index_sha256": "a0e788ae54d172e0f45b57ed42c4451f72305f67ca2a4720169fb9326c4bf73a"
+    }
+  ],
+  "instruction_sha256": "9e0a19c7c181dbdffed31f2a2357d3882c9519030ea1d1436f68098477a32f08",
+  "request": {
+    "model": "gpt-6-luna",
+    "temperature": 0,
+    "max_completion_tokens": 2200,
+    "extra_body": {
+      "reasoning_effort": "none"
+    }
+  },
+  "abstention_instruction_sha256": "1cdfd1a665ae53e174d4fe4ec741dadd7bc8f5b6fe7ed7b8c6449f226bc5aa4d"
+}

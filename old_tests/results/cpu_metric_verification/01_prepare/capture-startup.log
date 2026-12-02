@@ -1,0 +1,190 @@
+ Image prom/prometheus:v2.54.1 Pulling 
+ Image prom/node-exporter:v1.8.2 Pulling 
+ b09316e948c6 Pulling fs layer 0B
+ 02203e3d6934 Pulling fs layer 0B
+ 9fa9226be034 Pulling fs layer 0B
+ 1617e25568b2 Pulling fs layer 0B
+ 8becc689631f Pulling fs layer 0B
+ 8be4b7271108 Pulling fs layer 0B
+ ceaeea15c1bf Pulling fs layer 0B
+ 1fd5d47e09da Pulling fs layer 0B
+ 1afe4a0d7329 Pulling fs layer 0B
+ 564720d6ed13 Pulling fs layer 0B
+ bd55ccfa5aad Pulling fs layer 0B
+ 54f884861fc1 Pulling fs layer 0B
+ a7193bcb1fb2 Pulling fs layer 0B
+ 9fa9226be034 Pulling fs layer 0B
+ 1617e25568b2 Pulling fs layer 0B
+ 1afe4a0d7329 Downloading 1.438kB
+ 1afe4a0d7329 Download complete 0B
+ 54f884861fc1 Download complete 0B
+ b09316e948c6 Download complete 0B
+ 02203e3d6934 Downloading 1.049MB
+ 9fa9226be034 Download complete 0B
+ 9fa9226be034 Download complete 0B
+ 1617e25568b2 Downloading 278.5kB
+ 9fa9226be034 Extracting 1B
+ 9fa9226be034 Extracting 1B
+ 02203e3d6934 Downloading 3.146MB
+ 1617e25568b2 Download complete 0B
+ 1617e25568b2 Download complete 0B
+ 9fa9226be034 Extracting 1B
+ 9fa9226be034 Pull complete 0B
+ 8be4b7271108 Downloading 1.049MB
+ 02203e3d6934 Downloading 5.243MB
+ 1617e25568b2 Extracting 1B
+ 1617e25568b2 Extracting 1B
+ 1617e25568b2 Extracting 1B
+ 02203e3d6934 Downloading 7.34MB
+ 8becc689631f Download complete 0B
+ 8be4b7271108 Downloading 2.097MB
+ 1617e25568b2 Extracting 1B
+ 1617e25568b2 Extracting 1B
+ 8be4b7271108 Downloading 2.097MB
+ 02203e3d6934 Downloading 9.437MB
+ bd55ccfa5aad Download complete 0B
+ 1617e25568b2 Extracting 1B
+ 02203e3d6934 Downloading 11.53MB
+ 8be4b7271108 Downloading 3.146MB
+ 1617e25568b2 Extracting 1B
+ 1617e25568b2 Pull complete 0B
+ 02203e3d6934 Downloading 13.63MB
+ 8be4b7271108 Downloading 4.194MB
+ 564720d6ed13 Download complete 0B
+ 1617e25568b2 Extracting 1B
+ 8be4b7271108 Downloading 4.194MB
+ 02203e3d6934 Downloading 16.78MB
+ 02203e3d6934 Downloading 18.87MB
+ 8be4b7271108 Downloading 5.243MB
+ 1fd5d47e09da Download complete 0B
+ 8be4b7271108 Downloading 6.291MB
+ 02203e3d6934 Downloading 20.97MB
+ ceaeea15c1bf Downloading 2.678kB
+ 8be4b7271108 Downloading 7.34MB
+ 02203e3d6934 Downloading 23.07MB
+ ceaeea15c1bf Download complete 0B
+ 8be4b7271108 Downloading 8.389MB
+ 02203e3d6934 Downloading 26.21MB
+ 02203e3d6934 Downloading 28.31MB
+ 8be4b7271108 Downloading 9.437MB
+ 02203e3d6934 Downloading 30.41MB
+ 8be4b7271108 Downloading 10.49MB
+ 8be4b7271108 Downloading 11.53MB
+ 02203e3d6934 Downloading 33.55MB
+ 8be4b7271108 Downloading 12.58MB
+ 02203e3d6934 Downloading 35.65MB
+ 8be4b7271108 Downloading 13.63MB
+ 02203e3d6934 Downloading 37.75MB
+ 8be4b7271108 Downloading 14.68MB
+ 02203e3d6934 Downloading 39.85MB
+ 8be4b7271108 Downloading 14.68MB
+ 02203e3d6934 Downloading 41.94MB
+ 8be4b7271108 Downloading 15.73MB
+ 02203e3d6934 Downloading 44.04MB
+ 02203e3d6934 Downloading 46.14MB
+ 8be4b7271108 Downloading 16.78MB
+ 8be4b7271108 Downloading 17.83MB
+ 02203e3d6934 Downloading 48.23MB
+ 8be4b7271108 Downloading 18.87MB
+ 02203e3d6934 Downloading 51.38MB
+ 8be4b7271108 Downloading 19.92MB
+ 02203e3d6934 Downloading 53.48MB
+ 02203e3d6934 Downloading 56.02MB
+ 8be4b7271108 Downloading 21.85MB
+ 8be4b7271108 Downloading 23.07MB
+ 02203e3d6934 Download complete 0B
+ 02203e3d6934 Extracting 1B
+ 8be4b7271108 Downloading 24.12MB
+ 02203e3d6934 Extracting 1B
+ 8be4b7271108 Downloading 26.21MB
+ 02203e3d6934 Extracting 1B
+ 8be4b7271108 Downloading 27.26MB
+ 02203e3d6934 Extracting 1B
+ 8be4b7271108 Downloading 29.36MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 02203e3d6934 Extracting 1B
+ 8be4b7271108 Downloading 31.46MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 02203e3d6934 Extracting 1B
+ 8be4b7271108 Downloading 33.32MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 02203e3d6934 Extracting 1B
+ 8be4b7271108 Downloading 35.5MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 02203e3d6934 Extracting 1B
+ 8be4b7271108 Downloading 37.75MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 02203e3d6934 Pull complete 0B
+ 8be4b7271108 Downloading 39.85MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 8be4b7271108 Downloading 41.94MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 8be4b7271108 Downloading 45.09MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 8be4b7271108 Downloading 47.19MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 8be4b7271108 Downloading 50.82MB
+ a7193bcb1fb2 Downloading 1.049MB
+ 8be4b7271108 Download complete 0B
+ a7193bcb1fb2 Downloading 1.049MB
+ 8be4b7271108 Extracting 1B
+ a7193bcb1fb2 Downloading 2.097MB
+ 8be4b7271108 Extracting 1B
+ a7193bcb1fb2 Downloading 2.097MB
+ 8be4b7271108 Extracting 1B
+ a7193bcb1fb2 Downloading 2.097MB
+ 8be4b7271108 Extracting 1B
+ a7193bcb1fb2 Downloading 2.097MB
+ 8be4b7271108 Extracting 1B
+ a7193bcb1fb2 Downloading 2.097MB
+ 8be4b7271108 Extracting 1B
+ a7193bcb1fb2 Downloading 3.146MB
+ 8be4b7271108 Extracting 1B
+ a7193bcb1fb2 Downloading 3.146MB
+ 8becc689631f Pull complete 0B
+ ceaeea15c1bf Pull complete 0B
+ 8be4b7271108 Pull complete 0B
+ 1afe4a0d7329 Pull complete 0B
+ a7193bcb1fb2 Downloading 3.146MB
+ 564720d6ed13 Pull complete 0B
+ 1fd5d47e09da Pull complete 0B
+ 54f884861fc1 Pull complete 0B
+ a7193bcb1fb2 Downloading 3.146MB
+ b09316e948c6 Pull complete 0B
+ bd55ccfa5aad Pull complete 0B
+ Image prom/prometheus:v2.54.1 Pulled 
+ a7193bcb1fb2 Downloading 4.194MB
+ a7193bcb1fb2 Downloading 4.194MB
+ a7193bcb1fb2 Downloading 5.153MB
+ a7193bcb1fb2 Downloading 5.243MB
+ a7193bcb1fb2 Downloading 5.243MB
+ a7193bcb1fb2 Downloading 6.291MB
+ a7193bcb1fb2 Downloading 7.34MB
+ a7193bcb1fb2 Downloading 7.34MB
+ a7193bcb1fb2 Downloading 8.389MB
+ a7193bcb1fb2 Downloading 9.437MB
+ a7193bcb1fb2 Downloading 10.77MB
+ a7193bcb1fb2 Download complete 0B
+ a7193bcb1fb2 Extracting 1B
+ a7193bcb1fb2 Pull complete 0B
+ Image prom/node-exporter:v1.8.2 Pulled 
+ Network group40-dbot-capture_default Creating 
+ Volume group40-dbot-capture_capture-metrics Creating 
+ Volume group40-dbot-capture_capture-metrics Creating 
+ Network group40-dbot-capture_default Creating 
+ Volume group40-dbot-capture_capture-metrics Created 
+ Volume group40-dbot-capture_capture-metrics Created 
+ Network group40-dbot-capture_default Created 
+ Network group40-dbot-capture_default Created 
+ Container group40-dbot-capture-prometheus-1 Creating 
+ Container group40-dbot-capture-node-1 Creating 
+ Container group40-dbot-capture-database-1 Creating 
+ Container group40-dbot-capture-database-1 Created 
+ Container group40-dbot-capture-prometheus-1 Created 
+ Container group40-dbot-capture-node-1 Created 
+ Container group40-dbot-capture-node-1 Starting 
+ Container group40-dbot-capture-database-1 Starting 
+ Container group40-dbot-capture-prometheus-1 Starting 
+ Container group40-dbot-capture-node-1 Started 
+ Container group40-dbot-capture-database-1 Started 
+ Container group40-dbot-capture-prometheus-1 Started 

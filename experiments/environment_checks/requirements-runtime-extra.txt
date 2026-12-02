@@ -1,9 +1,0 @@
-# These packages are imported by the native diagnosis and knowledge-base paths.
-chardet==5.2.0
-cachetools==5.3.2
-numexpr==2.8.7
-strsimpy==0.2.1
-sqlparse==0.4.4
-sql-metadata==2.10.0
-markdownify==0.11.6
-posthog==3.5.0

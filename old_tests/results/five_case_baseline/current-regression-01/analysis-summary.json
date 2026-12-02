@@ -1,0 +1,342 @@
+{
+  "generator_version": "five-case-analysis-v1",
+  "language": "en",
+  "batch_name": "current-regression-01",
+  "protocol_id": "dbot-five-case-dev-v2",
+  "scored_at": "2026-11-30T07:56:36.256203+00:00",
+  "configuration": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "none",
+    "embedding": "text-embedding-ada-002",
+    "tool_distance_threshold": 0.4,
+    "postgresql": "12.5",
+    "agent_temperatures": {
+      "chief_and_solver": 0.7,
+      "role_assigner": 0
+    },
+    "baseline": "Current diagnosis implementation remains unchanged, including documented detector and selection limitations."
+  },
+  "summaries": {
+    "full_dbot": {
+      "planned_runs": 5,
+      "supplied_runs": 5,
+      "statuses": {
+        "completed": 5
+      },
+      "completion_rate": 1.0,
+      "scoreable_rate": 1.0,
+      "exact_set_accuracy": 0.0,
+      "macro_case_f1": 0.0,
+      "micro_precision": 0.0,
+      "micro_recall": 0.0,
+      "micro_f1": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 7
+    }
+  },
+  "cases": [
+    {
+      "case_id": "testing_cases_1",
+      "run_id": "20261130T074136861374Z",
+      "status": "completed",
+      "reference_labels": [
+        "FETCH_LARGE_DATA",
+        "CORRELATED SUBQUERY"
+      ],
+      "raw_label_response": "None",
+      "label_response_lines": [
+        36
+      ],
+      "parsed_labels": [],
+      "exact_match": false,
+      "f1": 0.0,
+      "label_format_valid": true,
+      "root_cause_text": "Diagnosis Report:Root-Cause Analysis\n\nObserved metrics\n\nThe case contains 50 samples each for running processes, blocked processes, available entropy, and one-minute load. Units, host capacity, and a normal-period baseline are not provided, limiting how precisely these values can be interpreted.\n\n- **One-minute load (`node_load1`)** ranged from **2.26 to 3.28**, with a mean of **2.7852**. This supports elevated workload pressure during the observed period. The peak could indicate substantial demand relative to capacity, but the number of CPU cores and baseline load are unavailable, so it cannot establish overload or a sharp increase.\n- **Running processes (`node_procs_running`)** ranged from **1 to 9**, with a mean of **2.3**. The peak of **9** indicates a period of increased runnable activity that could contribute to contention. The samples do not show when the peak occurred or whether it coincided with the load maximum.\n- **Blocked processes (`node_procs_blocked`)** ranged from **0 to 4**, with a mean of **2.76**. This indicates processes spent time waiting rather than progressing, consistent with resource contention. The metric does not identify the resource or cause of the waits.\n- **Available entropy (`node_entropy_available_bits`)** ranged from **3519 to 3754**, with a mean of **3722.32**. No baseline, capacity, or abnormality assessment is provided, so these values do not establish a contribution to the incident.\n- **CPU usage (`cpu_usage`)** has **no usable time series**: sample count is **0**. CPU saturation therefore cannot be confirmed or ruled out from this metric.\n\nAssessment\n\n**Confirmed by the observations:** The system experienced workload pressure and periods of process blocking. The load, runnable-process, and blocked-process measurements are consistent with contention, but do not identify its source.\n\n**Plausible contributor, not confirmed:** An `EXISTS` query involving `orders` and `lineitem` was identified as a slow-query candidate. Its execution plan, query-level resource consumption, frequency, and timing relative to the metric observations are unavailable, so its contribution to the incident remains uncertain. [4]\n\n**Not established:** The evidence does not determine whether blocking arose from I/O, locks, CPU demand, or another resource. It also does not confirm CPU saturation or an index-related cause; index selection returned no recommendations.",
+      "diagnosis_responses": 39,
+      "diagnosis_tokens": 74416,
+      "elapsed_seconds": 199.986,
+      "mcts_actions": 15,
+      "prefix_failures": 0,
+      "empty_actions": 0,
+      "empty_action_tokens": 0,
+      "console_parse_retries": 0,
+      "finish_reasons": {
+        "stop": 39
+      },
+      "retrieval_log_present": true,
+      "retrieval_hit_counts": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "retrieval_thresholds": [
+        0.4
+      ],
+      "embedding_log_present": true,
+      "embedding_requests": 12,
+      "embedding_tokens": 100,
+      "probe_record_present": true,
+      "probe_tokens": 13,
+      "raw_directory": "results/private/20261130T074136861374Z"
+    },
+    {
+      "case_id": "testing_cases_2",
+      "run_id": "20261130T074458706245Z",
+      "status": "completed",
+      "reference_labels": [
+        "highly deletes"
+      ],
+      "raw_label_response": "None",
+      "label_response_lines": [
+        34
+      ],
+      "parsed_labels": [],
+      "exact_match": false,
+      "f1": 0.0,
+      "label_format_valid": true,
+      "root_cause_text": "Diagnosis Report:Root-Cause Analysis\n\nObserved metrics\n\nThe recorded case contains 60 samples for load, running processes, blocked processes, and available entropy. Units are reported as unknown, and no baseline, host capacity, or exact incident-window alignment is provided. This limits interpretation of severity and prevents direct comparison with normal operating levels.\n\n- **One-minute load (`node_load1`):** ranged from **1.56 to 131.02**, with a mean of **41.84**. The peak is a sharp, substantial load signal and is consistent with heavy system pressure. Without CPU-core capacity or a baseline, it cannot be determined how far load exceeded capacity.\n- **Running processes (`node_procs_running`):** ranged from **1 to 194**, with a mean of **83.48**. The peak indicates a pronounced surge in runnable processes, which can reflect intense concurrent activity and contribute to scheduling pressure. Its impact relative to system capacity is unknown.\n- **Blocked processes (`node_procs_blocked`):** ranged from **0 to 4**, with a mean of **0.92**. Blocking was present but modest in absolute count; these samples do not establish widespread blocking or identify its cause.\n- **Available entropy (`node_entropy_available_bits`):** ranged from **3501 to 3754**, with a mean of **3720.35**. No baseline or capacity context is available, so these values do not establish whether entropy was abnormal or contributed to the incident.\n- **CPU usage:** the time series has **0 samples**, so CPU usage cannot be assessed from recorded metrics. An alert annotation reports **99%**, but it is unverified and cannot establish the timing or duration of CPU saturation.\n\nWorkload evidence and hypotheses\n\nThe workload included **176 executions** of:\n\n```sql\nDELETE FROM table1 WHERE id < 2534245;\n```\n\nRepeated range deletes can generate substantial work, depending on the number of matching rows and the work required to maintain table and index entries and record changes. This makes the DELETE a **plausible workload contributor** to the observed load and process surge, but the evidence does not show how many rows each execution affected or prove that the query caused those metric changes. [1][2]\n\nA potentially inefficient execution plan was also proposed as a contributor. However, no execution plan or query-level timing evidence is provided, so plan inefficiency and its impact remain unverified. Index-selection output contained no recommendations; that does not establish whether the DELETE used an efficient plan. [5]\n\nAssessment\n\nThe confirmed observations are elevated load and a high peak in running processes, alongside a smaller number of blocked processes. The repeated DELETE workload is temporally associated and is a plausible contributor, but **the available evidence does not establish a definitive root cause or causal chain**. In particular, CPU saturation is not confirmed by time-series data, and the metrics lack baseline and capacity context. [1][2]",
+      "diagnosis_responses": 37,
+      "diagnosis_tokens": 69277,
+      "elapsed_seconds": 181.23,
+      "mcts_actions": 13,
+      "prefix_failures": 0,
+      "empty_actions": 0,
+      "empty_action_tokens": 0,
+      "console_parse_retries": 0,
+      "finish_reasons": {
+        "stop": 37
+      },
+      "retrieval_log_present": true,
+      "retrieval_hit_counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "retrieval_thresholds": [
+        0.4
+      ],
+      "embedding_log_present": true,
+      "embedding_requests": 6,
+      "embedding_tokens": 69,
+      "probe_record_present": true,
+      "probe_tokens": 13,
+      "raw_directory": "results/private/20261130T074458706245Z"
+    },
+    {
+      "case_id": "testing_cases_3",
+      "run_id": "20261130T074801602186Z",
+      "status": "completed",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "raw_label_response": "None",
+      "label_response_lines": [
+        35
+      ],
+      "parsed_labels": [],
+      "exact_match": false,
+      "f1": 0.0,
+      "label_format_valid": true,
+      "root_cause_text": "Diagnosis Report:Root-Cause Analysis\n\nObservations\n\n- **CPU usage:** No usable time series is available (`sample_count = 0`; unit unknown). CPU utilization during the incident therefore cannot be assessed or confirmed as saturated. [1]\n- **Load indicator:** The expert findings report `stdload1 = 1.50`, above the stated 100% threshold. This indicates elevated load, but the available context does not define the metric\u2019s units, the threshold\u2019s capacity basis, or host capacity. Load is not direct evidence of CPU saturation.\n- **Running processes:** Across 39 samples, `node_procs_running` ranged from **1 to 17**, with a mean of **5.59** (unit unknown). The maximum is a notable high value and is consistent with increased workload or contention; without a baseline or capacity context, its severity cannot be quantified.\n- **Blocked processes:** Across 39 samples, `node_procs_blocked` ranged from **0 to 7**, with a mean of **0.82** (unit unknown). The maximum of **7** indicates a period of blocked activity that could reflect waits or contention. The samples do not identify what was blocked or what resource it awaited.\n- **Available entropy:** `node_entropy_available_bits` ranged from **3,500 to 3,754**, with a mean of **3,699.18** across 39 samples (unit unknown). No threshold, baseline, or capacity context is provided, so these values cannot be classified as abnormal or linked to the incident.\n- The workload included a **bulk insert** and **nine UPDATE statements**. A potentially inefficient query plan was also noted by an expert, but no statement, plan details, resource consumption, or timing is provided to connect these observations to the incident. [2, 5]\n\nAssessment\n\nThe elevated load indicator and peaks in running and blocked processes support **possible workload-related pressure or process contention**. They do not establish what caused it or whether it was the primary source of the incident. The SQL workload and potentially inefficient plan are plausible contributors, not confirmed causes. [2, 5] With CPU usage unavailable and no process-level, query-level, or capacity context tying the observations together, the primary root cause remains **inconclusive**. [1]",
+      "diagnosis_responses": 38,
+      "diagnosis_tokens": 66417,
+      "elapsed_seconds": 173.955,
+      "mcts_actions": 14,
+      "prefix_failures": 0,
+      "empty_actions": 0,
+      "empty_action_tokens": 0,
+      "console_parse_retries": 0,
+      "finish_reasons": {
+        "stop": 38
+      },
+      "retrieval_log_present": true,
+      "retrieval_hit_counts": [
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2,
+        2
+      ],
+      "retrieval_thresholds": [
+        0.4
+      ],
+      "embedding_log_present": true,
+      "embedding_requests": 8,
+      "embedding_tokens": 72,
+      "probe_record_present": true,
+      "probe_tokens": 13,
+      "raw_directory": "results/private/20261130T074801602186Z"
+    },
+    {
+      "case_id": "testing_cases_4",
+      "run_id": "20261130T075057093304Z",
+      "status": "completed",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ],
+      "raw_label_response": "None",
+      "label_response_lines": [
+        33
+      ],
+      "parsed_labels": [],
+      "exact_match": false,
+      "f1": 0.0,
+      "label_format_valid": true,
+      "root_cause_text": "Diagnosis Report:Root-cause analysis\n\nObservations\n\n- **CPU usage:** No usable CPU time series is available (`sample_count: 0`; unit unknown). CPU utilization, its duration, and whether it was abnormal therefore cannot be determined.\n- **Node load:** Experts report a load alert of **1.59**. This is load, not a direct CPU-usage measurement. The observation provides no unit, baseline, duration, or node capacity, so its severity relative to available capacity cannot be assessed.\n- **Blocked processes:** The metric has **24 samples**, ranging from **0 to 1**, with a mean of **0.5833** (unit unknown). Blocking was intermittent, with at most one blocked process observed. The data does not identify the affected sessions or establish that blocking caused the load alert.\n- **Available entropy:** The metric has **24 samples**, ranging from **3,504 to 3,754**, with a mean of **3,704.2917** (unit unknown). No baseline, threshold, or capacity context is provided, so these values cannot be classified as abnormal or linked to the load alert.\n- **Workload:** Experts report **98 executions** of an INSERT generating **66 rows per execution**, with per-row `random()`, `md5()`, and `now()` computations. This is repeated write activity with per-row computation, but no query-level CPU measurements are available.\n\nAssessment\n\nThe evidence establishes a reported load alert, intermittent blocking, and repeated INSERT activity. The INSERT workload is a plausible contributor to node load, but its CPU impact is unmeasured. The available observations do not establish that it caused the load alert or the blocking. **The root cause remains unconfirmed.**",
+      "diagnosis_responses": 36,
+      "diagnosis_tokens": 54909,
+      "elapsed_seconds": 160.435,
+      "mcts_actions": 12,
+      "prefix_failures": 0,
+      "empty_actions": 0,
+      "empty_action_tokens": 0,
+      "console_parse_retries": 0,
+      "finish_reasons": {
+        "stop": 36
+      },
+      "retrieval_log_present": true,
+      "retrieval_hit_counts": [
+        0,
+        2,
+        0,
+        2,
+        0,
+        2
+      ],
+      "retrieval_thresholds": [
+        0.4
+      ],
+      "embedding_log_present": true,
+      "embedding_requests": 6,
+      "embedding_tokens": 39,
+      "probe_record_present": true,
+      "probe_tokens": 13,
+      "raw_directory": "results/private/20261130T075057093304Z"
+    },
+    {
+      "case_id": "testing_cases_5",
+      "run_id": "20261130T075339064582Z",
+      "status": "completed",
+      "reference_labels": [
+        "POOR JOIN PERFORMANCE",
+        "CPU CONTENTION"
+      ],
+      "raw_label_response": "None",
+      "label_response_lines": [
+        34
+      ],
+      "parsed_labels": [],
+      "exact_match": false,
+      "f1": 0.0,
+      "label_format_valid": true,
+      "root_cause_text": "Diagnosis Report:Root-cause analysis\n\nObserved metrics\n\n- **Load average (`node_load1`):** 21 samples; minimum **5.68**, maximum **7.14**, mean **6.4071**. The observed range indicates sustained, varying system load, with a peak of 7.14. Load can reflect runnable work and tasks waiting for resources; without CPU count, a baseline, or a time-series timeline, these values cannot establish whether the system was overloaded or show how sharply load changed.\n- **Running processes (`node_procs_running`):** 21 samples; minimum **1**, maximum **12**, mean **6.5238**. The peak of 12 indicates a substantial number of runnable processes at that observation and could contribute to contention. The unit is unspecified, and no baseline or capacity context is available to determine how abnormal the peak was.\n- **Blocked processes (`node_procs_blocked`):** 21 samples; minimum **0**, maximum **1**, mean **0.0476**. A blocked-process count of 1 was observed, but the mean is low. This provides limited evidence of blocked work and does not indicate persistent blocking.\n- **Available entropy (`node_entropy_available_bits`):** 21 samples; minimum, maximum, and mean are all **3754**. No variation was observed. The unit is unspecified, and this metric alone does not establish a cause of the reported load.\n- **CPU usage (`cpu_usage`):** No usable time series was present (**0 samples**). CPU utilization and CPU saturation therefore cannot be assessed from this case.\n\nHypotheses and attribution\n\nExperts identified a slow, multi-table query involving `company_type`, `info_type`, `movie_companies`, `movie_info_idx`, and `title`, with `LIKE` and `NOT LIKE` filters. It reportedly ran **103 times**. Repeated execution and potentially inefficient joins or filtering make it a plausible contributor to database workload. However, no execution-plan details or query-level resource measurements are available to confirm its cost or link it to the observed load.\n\nThe load average and running-process peak are consistent with system pressure, but do not identify its source. The available evidence does not establish that the query caused the pressure, that CPU was saturated, or that this query was the sole cause of the anomaly.",
+      "diagnosis_responses": 37,
+      "diagnosis_tokens": 76589,
+      "elapsed_seconds": 164.449,
+      "mcts_actions": 13,
+      "prefix_failures": 0,
+      "empty_actions": 0,
+      "empty_action_tokens": 0,
+      "console_parse_retries": 0,
+      "finish_reasons": {
+        "stop": 37
+      },
+      "retrieval_log_present": true,
+      "retrieval_hit_counts": [
+        2,
+        1,
+        2,
+        2,
+        1,
+        2,
+        2,
+        1,
+        2
+      ],
+      "retrieval_thresholds": [
+        0.4
+      ],
+      "embedding_log_present": true,
+      "embedding_requests": 9,
+      "embedding_tokens": 75,
+      "probe_record_present": true,
+      "probe_tokens": 13,
+      "raw_directory": "results/private/20261130T075339064582Z"
+    }
+  ],
+  "editorial_notes": {},
+  "workspace_changes_since_frozen_run": [],
+  "verification": "Protocol, input bytes, raw predictions, usage, and frozen scores verified offline.",
+  "independent_human_evidence_review": "Not performed by this generator.",
+  "source_artifact_sha256": {
+    "results/five_case_baseline/current-regression-01/batch.json": "62e93d77271216c6614c845c02f1a26dc935125168838a566294c85aa09432bb",
+    "results/five_case_baseline/current-regression-01/protocol.json": "96eba433d9e4f66168cb56825aadaace0115fac346224814c6ef14874fb1ded2",
+    "results/five_case_baseline/current-regression-01/predictions.json": "7830bbd8d659a543148a2877ee922b20e8ecbc0ce47f4bd7a094e71b56cb1fd4",
+    "results/five_case_baseline/current-regression-01/score.json": "ae44eb314d459d19b8a2fea96e5010eae08622b3ef6b24ef9c658ae7ad8d27df",
+    "results/five_case_baseline/current-regression-01/case-1-status.json": "54db2ba8840a42aa45532a722de91063e19c400b1856e41fd9cb78c8f23c2278",
+    "results/private/20261130T074136861374Z/manifest.json": "02e7177a2ba329adcaa4c6bf9e9f139df2b8425ac2da3c4c01d8cad6b638ed5b",
+    "results/private/20261130T074136861374Z/input.json": "37643bee298c2fab124e60d15c4d8624c6f5b512b11a4d988d80f62f6dbb3acf",
+    "results/private/20261130T074136861374Z/diagnosis.json": "c38b09b1200c64904ed431b1c7c1655de397bc210ec2c580227646859b3f08bf",
+    "results/private/20261130T074136861374Z/diagnosis.md": "9a57a9dd465d3f4e02852d740c8cfea9ee4fff55156ce10b3bf5d7a6124a0dc7",
+    "results/private/20261130T074136861374Z/api_calls.jsonl": "4d6910daf4fbb804ae9bc64757cfd3794711609a0f72856cfc874105e7ddf68d",
+    "results/private/20261130T074136861374Z/retrieval_calls.jsonl": "5e7ff2e2a2e5d6fd967a240c63db7be0917257188fe76774d78d3b9dd6de42ff",
+    "results/private/20261130T074136861374Z/embedding_api_calls.json": "043aec51886ebfb6ccf6f2b4f21a570482f2436730aa6e42eaf58535b0c145f5",
+    "results/private/20261130T074136861374Z/console.log": "9385856186fc3123984733cb1c3345f4cdc900d04748f1658ee1e2f912c45222",
+    "results/five_case_baseline/current-regression-01/case-2-status.json": "edc4d0bdf64a051d8c089b5b4fae95691c9991c309d512fe4c92c18d4a846bec",
+    "results/private/20261130T074458706245Z/manifest.json": "e445c5eec5ca5e1ddb05d520cad6d5ca0bb398d937ee8e8c48182b22315b8623",
+    "results/private/20261130T074458706245Z/input.json": "dc89ebd1f61668831918b4a05b67d40c98eaeb7aed21c5e8fe1fe2452cf5806c",
+    "results/private/20261130T074458706245Z/diagnosis.json": "fca2d10f6888c4326512b85afd88cfaca2284d0e9a9f7586f9401e34cb994668",
+    "results/private/20261130T074458706245Z/diagnosis.md": "bd997ad6bf9f348d31899f7465d58e7bf940ab808a8a0f3417eb3f577d6fa179",
+    "results/private/20261130T074458706245Z/api_calls.jsonl": "e6c6dcfe51923623e34c716310c87b5c228c837a1a2f0d67dc0a631b95d59ac6",
+    "results/private/20261130T074458706245Z/retrieval_calls.jsonl": "7dae2b91a7257f8a51874e4c24987318003ad8894e454e8463523264c76dd86d",
+    "results/private/20261130T074458706245Z/embedding_api_calls.json": "9c48ef795d8c4295acf17aa5c30ef5e423644717b105cb9610cd26c268ee5943",
+    "results/private/20261130T074458706245Z/console.log": "5f71f848c01d81cadd4d57e653cfcea211ef8fa00d416414ba1b90b3f2acedd8",
+    "results/five_case_baseline/current-regression-01/case-3-status.json": "565d08fe592d61ed1103e4cd9a4af5f14cc1218762b693a94b5316d8fd6cb218",
+    "results/private/20261130T074801602186Z/manifest.json": "7ba35323a9f2609795d066e7cb4c54c202ee78e16d570480838a8038fa7a1c99",
+    "results/private/20261130T074801602186Z/input.json": "84494e72caaaa9d4eadb2542b69cfa52e69e89c850368eeb52f872c5e8222172",
+    "results/private/20261130T074801602186Z/diagnosis.json": "097671df1ff78c79402b95e44c265fcc1bf76bd8fce82969e050236b84d9c833",
+    "results/private/20261130T074801602186Z/diagnosis.md": "0df182341e93e845a73465a7689576e0a5fdcb5204eaabf9a510a282c05c5796",
+    "results/private/20261130T074801602186Z/api_calls.jsonl": "06bd0d179c5267c7e7d94f0430138ec1e9193849aefc12c049ac677268dbac63",
+    "results/private/20261130T074801602186Z/retrieval_calls.jsonl": "6fa8ec53b8a108a881217bc83da339bc4908f93264b62db65016c02795e38b87",
+    "results/private/20261130T074801602186Z/embedding_api_calls.json": "07609698867721158db580ce68c7e3f6fc93fad4600dcab6cf5d65e8181979ee",
+    "results/private/20261130T074801602186Z/console.log": "27e0d4e5c0071e7f09e45f0c14c8e29bbc936acd940fefe990a81c2ac91912ee",
+    "results/five_case_baseline/current-regression-01/case-4-status.json": "1085b09d14db7bf542b268094fd291e448ec0e794f5d0f4f974f2676ffa7f389",
+    "results/private/20261130T075057093304Z/manifest.json": "c935d445c867e46c2b88270ae8a42c28cd352db3c07d1a5364aca6fbc943b659",
+    "results/private/20261130T075057093304Z/input.json": "a296fc458df8bb704d68f3372d82b61887543e55508e6c5592574fbecba3c5bf",
+    "results/private/20261130T075057093304Z/diagnosis.json": "43e31016fd810ab9e4ff1c989447d6508a4880c423f7661652d35f846e7f4da5",
+    "results/private/20261130T075057093304Z/diagnosis.md": "8c8dd32e7ebdef19424122515e753300286cc6b5e5b3a793099d509eaa34bcda",
+    "results/private/20261130T075057093304Z/api_calls.jsonl": "c7dde7e1b52345384eef3ce72707ce3fa1d9224cbf4603668985038df78bde3f",
+    "results/private/20261130T075057093304Z/retrieval_calls.jsonl": "cbb89cb54532afa77a340f7ba2e7927777f7c017e42f011be09102d3ee69e0c7",
+    "results/private/20261130T075057093304Z/embedding_api_calls.json": "0f0c2c3d7062bc2e136acbf4c587a5c95cbfad8208086f8271f074f1e47daa94",
+    "results/private/20261130T075057093304Z/console.log": "27915707901509046ddcda12558cc01df84da4478a311687530106b5d321875d",
+    "results/five_case_baseline/current-regression-01/case-5-status.json": "6b914cbe92724831db86cd934c1d500cbb1d80eb466c1a90fadbffb2108dd2b5",
+    "results/private/20261130T075339064582Z/manifest.json": "bf3ffa48bc00689634b282a92dfacabb2e11e81e4b96f535f28f1be6ba475a68",
+    "results/private/20261130T075339064582Z/input.json": "5f1d430e6cc733f0ec9ee46d4802fd4e0e9d0c58b8684cfe77886546e6429469",
+    "results/private/20261130T075339064582Z/diagnosis.json": "d3bfd12f9d8f0c3a326359cdebb9b4c0d7f9c8caba12961867e96fa211d0d266",
+    "results/private/20261130T075339064582Z/diagnosis.md": "593967515e69219ad69b5a521b209e16373251d2919a7caf6da6daa67ba57d74",
+    "results/private/20261130T075339064582Z/api_calls.jsonl": "2489d6b976e8de14df8fc78bfac52147977d9db3af0d84a2ee5ad866b4751f66",
+    "results/private/20261130T075339064582Z/retrieval_calls.jsonl": "0eb5d4a854dff36738d444a459728f503d3b9e87adbf97f54089f7660c401255",
+    "results/private/20261130T075339064582Z/embedding_api_calls.json": "557051b6de839220f916a385adc71ae559d5f4deed4af8f90980bdf4a57b772e",
+    "results/private/20261130T075339064582Z/console.log": "2d8c9a3a3e36e6fcfcbbf0fb76dc1473a520f9840e762af31d18dc4d5b0d13f3"
+  },
+  "generator_sha256": "4528132bf9c872fcdcbaaca47321f4cc75642c8019acae046c9a831d86df41c5",
+  "scorer_sha256": "2e2f524e194d1cbd4d0cb0ee9710357e67691d2414de77179c9cf45b2846c49f",
+  "new_model_calls": 0,
+  "new_embedding_calls": 0
+}

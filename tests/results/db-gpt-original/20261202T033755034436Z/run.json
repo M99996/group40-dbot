@@ -1,0 +1,142 @@
+{
+  "name": "db-gpt-original",
+  "purpose": "Run the five built-in DB-GPT cases through D-Bot and compare the emitted labels with the supplied references.",
+  "kind": "diagnosis",
+  "run_id": "20261202T033755034436Z",
+  "started_utc": "2026-12-02T03:37:55.034436+00:00",
+  "items": [
+    {
+      "id": "db-gpt-01",
+      "condition": "Original DB-GPT case 1",
+      "status": "failed",
+      "reference_labels": [
+        "FETCH_LARGE_DATA",
+        "CORRELATED SUBQUERY"
+      ],
+      "source_sha256": "e735555f717f9fdbc5b20fafa0a053342053a36d7312b19f7f8175240fe6851b",
+      "evidence_sha256": "6f1ae129fb0abaac936ff665e3f25d06c091dd4917bf604f40bf4c784e2a3640",
+      "exit_code": 1,
+      "note": "D-Bot exited with an error. See the console log.",
+      "seconds": 13.793,
+      "log": "private/db-gpt-01/console.log",
+      "trace_review_status": "incomplete",
+      "trace_review": "private/db-gpt-01/trace-review.json"
+    },
+    {
+      "id": "db-gpt-02",
+      "condition": "Original DB-GPT case 2",
+      "status": "failed",
+      "reference_labels": [
+        "highly deletes"
+      ],
+      "source_sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
+      "evidence_sha256": "d8bb547169f3a8564a16127b6d918cc67ecb1809a25e9c83f08c681fc79c7646",
+      "exit_code": 1,
+      "note": "D-Bot exited with an error. See the console log.",
+      "seconds": 10.335,
+      "log": "private/db-gpt-02/console.log",
+      "trace_review_status": "incomplete",
+      "trace_review": "private/db-gpt-02/trace-review.json"
+    },
+    {
+      "id": "db-gpt-03",
+      "condition": "Original DB-GPT case 3",
+      "status": "failed",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "source_sha256": "93826363849824a9a354564be8c3282b36dad22e495d00f2c5539f66dbe877f8",
+      "evidence_sha256": "ed88c58ccc6dfd957c2e09099bb7632e39159306bd472ab6f3be5d0da89f4f5f",
+      "exit_code": 1,
+      "note": "D-Bot exited with an error. See the console log.",
+      "seconds": 10.391,
+      "log": "private/db-gpt-03/console.log",
+      "trace_review_status": "incomplete",
+      "trace_review": "private/db-gpt-03/trace-review.json"
+    },
+    {
+      "id": "db-gpt-04",
+      "condition": "Original DB-GPT case 4",
+      "status": "failed",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ],
+      "source_sha256": "895ebe123c6943d7dea0b38d03178e2e30ccd058a1e5ca6d23946109386d2045",
+      "evidence_sha256": "bc53b126f38106bad5b28bef9680ad725c330718914e9b04eb3f267523f5d9f0",
+      "exit_code": 1,
+      "note": "D-Bot exited with an error. See the console log.",
+      "seconds": 10.286,
+      "log": "private/db-gpt-04/console.log",
+      "trace_review_status": "incomplete",
+      "trace_review": "private/db-gpt-04/trace-review.json"
+    },
+    {
+      "id": "db-gpt-05",
+      "condition": "Original DB-GPT case 5",
+      "status": "failed",
+      "reference_labels": [
+        "POOR JOIN PERFORMANCE",
+        "CPU CONTENTION"
+      ],
+      "source_sha256": "df7baf0169a4563b887f9877974c8ed09c1ee50c3d3b25b7b62fc1f0a4f83726",
+      "evidence_sha256": "bb634d631a55c0a5172ecd0cce0042b1cb1f1e93a395e2e401a468c4e86d9c08",
+      "exit_code": 1,
+      "note": "D-Bot exited with an error. See the console log.",
+      "seconds": 10.338,
+      "log": "private/db-gpt-05/console.log",
+      "trace_review_status": "incomplete",
+      "trace_review": "private/db-gpt-05/trace-review.json"
+    }
+  ],
+  "knowledge_corpus_sha256": "7e6ec305b921807eae5bc531d99b77f9b07e608b52ba0f31c8ae9836ae8b0c09",
+  "status": "failed",
+  "summary": "0 of 5 items finished successfully. See the results table and logs for details.",
+  "summary_source": "tool",
+  "usage": {
+    "diagnosis": {
+      "calls": 5,
+      "unknown": {
+        "input_tokens": 5,
+        "output_tokens": 5,
+        "total_tokens": 5
+      },
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "embedding": {
+      "calls": 0,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "summary": {
+      "calls": 0,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    }
+  },
+  "usage_total": {
+    "calls": 5,
+    "unknown": {
+      "input_tokens": 5,
+      "output_tokens": 5,
+      "total_tokens": 5
+    },
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "total_tokens": 0
+  },
+  "elapsed_seconds": 148.901
+}

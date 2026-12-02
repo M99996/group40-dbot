@@ -1,0 +1,35 @@
+{
+  "review": {
+    "review_id": "34850033d3cb",
+    "verdicts": [
+      {
+        "label": "too many indexes",
+        "verdict": "supported",
+        "evidence_ids": [
+          "catalog:observed",
+          "sql:observed",
+          "sql:control_before",
+          "sql:control_after"
+        ],
+        "reason": "The observed table has 16 duplicate indexes on name0 plus i_id, while the matched UPDATE changes name0 and locates rows through i_id. With 17 indexes, latency and WAL per statement were higher than in both one-index controls, and returned to near-control levels afterward. The report adopts redundant index maintenance as the incident-specific cause."
+      }
+    ]
+  },
+  "model": "gpt-6-luna",
+  "usage": {
+    "completion_tokens": 118,
+    "prompt_tokens": 3801,
+    "total_tokens": 3919,
+    "completion_tokens_details": {
+      "accepted_prediction_tokens": 0,
+      "audio_tokens": 0,
+      "reasoning_tokens": 0,
+      "rejected_prediction_tokens": 0
+    },
+    "prompt_tokens_details": {
+      "audio_tokens": 0,
+      "cached_tokens": 0,
+      "cache_write_tokens": 3798
+    }
+  }
+}

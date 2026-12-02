@@ -1,0 +1,67 @@
+{
+  "historical_sql_status": "unavailable",
+  "templates": "workload_templates.sql",
+  "notes": "Use the templates as workload provenance. Controlled executions are kept in sql_capture.",
+  "recipes": {
+    "Normal": {
+      "template": null,
+      "method": "OLTPBench background transactions",
+      "reference": "https://github.com/hjhhsy120/DBPA/blob/f7e164231d6be4e00eac322d1f2917907d046599/reproduction/config/README.md",
+      "limits": "The archive records no executed statements or transaction configuration for the window."
+    },
+    "IO_Bottleneck": {
+      "template": null,
+      "method": "OLTPBench background transactions and external I/O pressure",
+      "reference": "https://github.com/hjhhsy120/DBPA/blob/f7e164231d6be4e00eac322d1f2917907d046599/reproduction/single/io_saturation.sh#L3-L12",
+      "limits": "The I/O fault is injected outside SQL. Background statements vary by OLTPBench configuration."
+    },
+    "Missing_Indexes": {
+      "template": "dbpa_lookup",
+      "reference": "https://github.com/hjhhsy120/DBPA/blob/f7e164231d6be4e00eac322d1f2917907d046599/reproduction/utils/fault.py#L34-L40",
+      "limits": "The actual parameter values are unavailable."
+    },
+    "Too_Many_Indexes": {
+      "template": "dbpa_update",
+      "reference": "https://github.com/hjhhsy120/DBPA/blob/f7e164231d6be4e00eac322d1f2917907d046599/reproduction/utils/update_sql.py#L30-L45",
+      "limits": "The selected column and parameter values vary. The example uses name0."
+    },
+    "Concurrent_Insert": {
+      "template": "dbpa_insert",
+      "reference": "https://github.com/hjhhsy120/DBPA/blob/f7e164231d6be4e00eac322d1f2917907d046599/reproduction/utils/fault.py#L21-L31",
+      "default_timed_commit_interval": 500,
+      "limits": "The example uses one generated text column. The actual column count and binds are unavailable."
+    },
+    "Concurrent_Commit": {
+      "template": "dbpa_insert",
+      "reference": "https://github.com/hjhhsy120/DBPA/blob/f7e164231d6be4e00eac322d1f2917907d046599/reproduction/utils/fault.py#L58-L68",
+      "default_timed_commit_interval": 1,
+      "limits": "The example uses one generated text column. The actual transactions are unavailable."
+    }
+  },
+  "cases": {
+    "dbpa-32-128-003924": "Normal",
+    "dbpa-32-128-004166": "Normal",
+    "dbpa-32-128-004408": "Normal",
+    "dbpa-32-128-004462": "Normal",
+    "dbpa-32-128-003818": "Too_Many_Indexes",
+    "dbpa-32-128-003840": "Too_Many_Indexes",
+    "dbpa-32-128-003853": "Too_Many_Indexes",
+    "dbpa-32-128-003865": "Too_Many_Indexes",
+    "dbpa-32-128-004662": "IO_Bottleneck",
+    "dbpa-32-128-004681": "IO_Bottleneck",
+    "dbpa-32-128-004697": "IO_Bottleneck",
+    "dbpa-32-128-004716": "IO_Bottleneck",
+    "dbpa-32-128-001507": "Missing_Indexes",
+    "dbpa-32-128-001600": "Missing_Indexes",
+    "dbpa-32-128-001697": "Missing_Indexes",
+    "dbpa-32-128-001790": "Missing_Indexes",
+    "dbpa-32-128-003156": "Too_Many_Indexes",
+    "dbpa-32-128-003397": "Too_Many_Indexes",
+    "dbpa-32-128-003641": "Too_Many_Indexes",
+    "dbpa-32-128-003921": "Too_Many_Indexes",
+    "dbpa-32-128-000931": "Concurrent_Insert",
+    "dbpa-32-128-001502": "Concurrent_Insert",
+    "dbpa-32-128-002551": "Concurrent_Commit",
+    "dbpa-32-128-003122": "Concurrent_Commit"
+  }
+}

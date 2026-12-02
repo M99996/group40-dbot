@@ -1,0 +1,154 @@
+{
+  "name": "sql-full-evidence",
+  "purpose": "Evaluate D-Bot on the controlled missing-index and excessive-index cases with recorded SQL, execution plans, index inventories, and matched workload measurements.",
+  "kind": "diagnosis",
+  "run_id": "20261202T091532095109Z",
+  "started_utc": "2026-12-02T09:15:32.095109+00:00",
+  "items": [
+    {
+      "id": "sql-01-b",
+      "condition": "Missing indexes with full SQL evidence",
+      "status": "completed",
+      "reference_labels": [
+        "missing indexes"
+      ],
+      "source_sha256": "12d6d18406643938546f750373efe2547786f7110f18b95b03973b2da61ed072",
+      "evidence_sha256": "de3842d3c8d11d09927b01c8549b9357d31d188b9858153a19625cb74c46a52e",
+      "exit_code": 0,
+      "report": "private/sql-01-b/diagnosis.md",
+      "label_status": "match",
+      "predicted_labels": [
+        "missing indexes"
+      ],
+      "retrievals": 21,
+      "retrievals_with_hits": 21,
+      "root_cause_excerpt": "Diagnosis Report:Root-cause analysis<br><br>Observations<br><br>- In the recorded case, `SELECT * FROM aa WHERE id = 26341` on `fr_a1.aa` used a **sequential scan**. It returned 1 row after removing **119,999 rows by the filter**, scanning a 120,000-row table. The actual plan reports **5.678 ms** total execution time and **2,308 shared-hit blocks**; it read no shared blocks from disk. [1]<br>- The matched workload had **120 calls**, **0 indexes**, **5.613 ms median** and **6.817 ms p95** client latency.<br>- Both controls used an index scan via `i_id` for the same query. Their matched median client latencies were **0.182 ms** before and **0.172 ms** after, versus **5.613 ms** observed—about **31–33 times higher** in the observed case. The controls’ actual plan execution times were **0.029 ms** and **0.041 ms**.<br>- The index inventory returned **no entries** for the observed schema. The control plans show an index named `i_id`; the inventory does not establish its index definition or independently confirm control-schema index inventories.<br>- `pg_stat_database_tup_returned` was available as a **cumulative counter**, in rows, with 12 samples: minimum **53,177**, maximum **5,764,316**, mean **582,209.75**. These values vary substantially, but without timestamps, interval deltas, workload context, or a baseline they do not establish a rate or a case-specific spike and cannot be attributed to this query.<br>- CPU usage has **no usable time series** in the recorded case. CPU impact therefore cannot be assessed. No alerts were recorded. [3]<br><br>Root cause and limits<br><br>The evidence supports the absence of an index usable for `fr_a1.aa(id)` as the cause of the observed query’s sequential scan and elevated latency. The plan and control comparison align with this explan",
+      "seconds": 198.264,
+      "log": "private/sql-01-b/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/sql-01-b/trace-review.json",
+      "process_review": {
+        "review_type": "root_causes",
+        "verdict": "root_causes_reviewed",
+        "emitted_causes": 1,
+        "reviewable_causes": 1,
+        "supported_causes": 1,
+        "result": "private/process_review/verdicts/5d8eac641e1d.json",
+        "heval_style": 1.0,
+        "heval_provisional": false
+      }
+    },
+    {
+      "id": "sql-03-b",
+      "condition": "Too many indexes with full SQL evidence",
+      "status": "completed",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "source_sha256": "d826d86153a6ec2bc3d3105675d5c35fa35da398a6d351f1b813b32b2f70c71d",
+      "evidence_sha256": "3f68cf57640f1201e016faeb94de6b33db2b5ea0bad10552b5a3244dcb7fe076",
+      "exit_code": 0,
+      "report": "private/sql-03-b/diagnosis.md",
+      "label_status": "match",
+      "predicted_labels": [
+        "too many indexes"
+      ],
+      "retrievals": 18,
+      "retrievals_with_hits": 18,
+      "root_cause_excerpt": "Diagnosis Report:Root-cause analysis<br><br>Observed: higher UPDATE latency and WAL in the case window<br><br>For the recorded `UPDATE aa SET name0 = ... WHERE id = 25420` workload, the observed window had **768 calls**, with median client latency of **0.283 ms** and p95 of **0.425 ms**. The control-before window had the same call count and **0.216 ms / 0.320 ms** latency; control-after had **0.204 ms / 0.299 ms**. Thus, latency was higher in the observed window than in both controls.<br><br>Mean WAL per statement was **1,330 bytes** in the observed window, versus **about 200 bytes** in each control. This is a substantial increase in write-related WAL, consistent with added write work, though it does not by itself prove its cause.<br><br>Strongest supported cause: duplicate indexes on the updated column<br><br>The observed schema has **eight B-tree indexes on `aa(name0)`**, and the statement updates `name0`. Maintaining indexes on a changed column is consistent with the higher WAL and added write overhead. The controls report one index, while the observed workload reports nine.<br><br>This makes redundant index maintenance the strongest supported explanation for the increased write overhead and a plausible contributor to the latency difference. The evidence does not establish that it accounts for all of the latency increase. [2]<br><br>Plan evidence: lookup is not the evident cause<br><br>In all three recorded plans, the UPDATE locates the row with an index scan on **`i_id`**, using `id = 25420`; the scan returns one row. The estimated plan cost and row estimate are the same across windows (total cost **8.32**, estimated **1** row). These are planner estimates for their recorded contexts, not proof of equal runtime conditions.<br><br>The observed actual plan reports **0",
+      "seconds": 244.171,
+      "log": "private/sql-03-b/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/sql-03-b/trace-review.json",
+      "process_review": {
+        "review_type": "root_causes",
+        "verdict": "root_causes_reviewed",
+        "emitted_causes": 1,
+        "reviewable_causes": 1,
+        "supported_causes": 1,
+        "result": "private/process_review/verdicts/8a4253d3e24b.json",
+        "heval_style": 1.0,
+        "heval_provisional": false
+      }
+    }
+  ],
+  "process_review": {
+    "status": "completed",
+    "recorded_cases": 2,
+    "total_cases": 2,
+    "verdict_counts": {
+      "root_causes_reviewed": 2
+    },
+    "emitted_causes": 2,
+    "reviewable_causes": 2,
+    "supported_causes": 2,
+    "fully_supported_cases": 2,
+    "cases_with_emitted_causes": 2,
+    "mean_heval_style": 1.0,
+    "heval_cases": 2,
+    "elapsed_seconds": 3.972,
+    "protocol": "private/process_review/protocol.json"
+  },
+  "knowledge_corpus_sha256": "7e6ec305b921807eae5bc531d99b77f9b07e608b52ba0f31c8ae9836ae8b0c09",
+  "status": "completed",
+  "summary": "Both D-Bot cases completed, and both predicted labels matched the reference labels. Those matches alone do not verify how the diagnoses were reached.\n\nFor the missing-index case, the report found that the query used a sequential scan over 120,000 rows and that the observed schema’s index inventory had no entries. The recorded controls used an index scan and had much lower matched median latency. The report said CPU impact could not be assessed because there was no usable CPU time series; the cumulative row-returned counter lacked the timing and workload context needed to attribute it to this query.\n\nFor the excessive-index case, the report found eight B-tree indexes on the updated column, alongside higher latency and WAL per statement than in the controls. It treated redundant index maintenance as the strongest supported explanation for the added write overhead and a plausible contributor to latency, not as a proven cause of the entire increase.",
+  "summary_source": "gpt-6-luna",
+  "usage": {
+    "diagnosis": {
+      "calls": 105,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 320533,
+      "output_tokens": 15898,
+      "total_tokens": 336431
+    },
+    "embedding": {
+      "calls": 39,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 169,
+      "output_tokens": 0,
+      "total_tokens": 169
+    },
+    "summary": {
+      "calls": 1,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 1141,
+      "output_tokens": 180,
+      "total_tokens": 1321
+    },
+    "process_review": {
+      "calls": 2,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 10731,
+      "output_tokens": 223,
+      "total_tokens": 10954
+    }
+  },
+  "usage_total": {
+    "calls": 147,
+    "unknown": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "input_tokens": 332574,
+    "output_tokens": 16301,
+    "total_tokens": 348875
+  },
+  "elapsed_seconds": 554.989
+}

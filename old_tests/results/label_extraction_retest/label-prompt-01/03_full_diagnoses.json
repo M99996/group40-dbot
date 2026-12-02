@@ -1,0 +1,144 @@
+{
+  "protocol_sha256": "777a6a6c602e2ae01012fee14d268edb28ea83afb5eef132cf3ebfa60a59b427",
+  "cases": [
+    {
+      "case_id": "testing_cases_2",
+      "run_id": "20261129T055252500748Z",
+      "input_sha256": "dc89ebd1f61668831918b4a05b67d40c98eaeb7aed21c5e8fe1fe2452cf5806c",
+      "status_path": "results/label_extraction_retest/label-prompt-01/03_full/testing_cases_2/attempt-01-status.json",
+      "raw_directory": "results/private/20261129T055252500748Z",
+      "api_log_sha256": "1a7f70b12b26e3f67504c3b2a349fbf71c44bfd7a393ec7499ded525d0688d0b",
+      "refined_report_sha256": "60fd45a4415a1db6e2df7a07254d66a708934dd1a1c45d20011ef3f82ee10373",
+      "refine_response_line": 35,
+      "label_response_line": 36,
+      "revised_prompt_verified": true,
+      "response": "None",
+      "reference_score": {
+        "case_id": "testing_cases_2",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "highly deletes"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "highly deletes"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      },
+      "cpu_observations": [
+        {
+          "request_line": 5,
+          "observation": {
+            "metric": "cpu_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "alert_observations": [
+              {
+                "metric": "node:ins:cpu_usage",
+                "value": 0.99,
+                "unit": "ratio",
+                "percent": 99.0,
+                "source": "alert_annotation",
+                "verified_by_time_series": false
+              }
+            ],
+            "is_abnormal": null
+          }
+        }
+      ],
+      "action_responses": 15,
+      "parse_retries": 0,
+      "retrieval_queries": 8,
+      "retrievals_with_hits": 8,
+      "diagnosis_responses": 39,
+      "diagnosis_tokens": 70674,
+      "elapsed_seconds": 176.865
+    },
+    {
+      "case_id": "testing_cases_5",
+      "run_id": "20261129T055550649659Z",
+      "input_sha256": "5f1d430e6cc733f0ec9ee46d4802fd4e0e9d0c58b8684cfe77886546e6429469",
+      "status_path": "results/label_extraction_retest/label-prompt-01/03_full/testing_cases_5/attempt-01-status.json",
+      "raw_directory": "results/private/20261129T055550649659Z",
+      "api_log_sha256": "1357887cee6b98e58a5bfbff75b7e38fffdbf4f05047b7bf02209b1c1b9089fc",
+      "refined_report_sha256": "662bd27fddfe37f6f6582209f01fae8e1645a941ac9f63fc62fba5ca6e6c093a",
+      "refine_response_line": 37,
+      "label_response_line": 38,
+      "revised_prompt_verified": true,
+      "response": "None",
+      "reference_score": {
+        "case_id": "testing_cases_5",
+        "status": "completed",
+        "run_completed": true,
+        "has_root_cause": true,
+        "label_format_valid": true,
+        "format_error": null,
+        "scoreable": true,
+        "reference_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "parsed_labels": [],
+        "scored_labels": [],
+        "unknown_labels": [],
+        "duplicate_labels": 0,
+        "matched_labels": [],
+        "extra_labels": [],
+        "missed_labels": [
+          "cpu contention",
+          "poor join performance"
+        ],
+        "tp": 0,
+        "fp": 0,
+        "fn": 2,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "exact_match": false,
+        "evidence_support": "not_automatically_scored"
+      },
+      "cpu_observations": [
+        {
+          "request_line": 5,
+          "observation": {
+            "metric": "cpu_usage",
+            "status": "missing_data",
+            "sample_count": 0,
+            "source": "recorded_case",
+            "unit": "unknown",
+            "reason": "The case does not contain a usable time series for this metric.",
+            "alert_observations": [],
+            "is_abnormal": null
+          }
+        }
+      ],
+      "action_responses": 17,
+      "parse_retries": 0,
+      "retrieval_queries": 15,
+      "retrievals_with_hits": 15,
+      "diagnosis_responses": 41,
+      "diagnosis_tokens": 93297,
+      "elapsed_seconds": 167.802
+    }
+  ]
+}

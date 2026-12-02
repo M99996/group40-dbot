@@ -1,0 +1,156 @@
+[
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 1231,
+      "total_tokens": 1231
+    },
+    "request_id": "req_cc4f1d253ddc40b686882756662ebdbc",
+    "seconds": 1.594
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 16,
+    "usage": {
+      "prompt_tokens": 596,
+      "total_tokens": 596
+    },
+    "request_id": "req_1f9b80515fbb4baf9d4d3b2d4068bd14",
+    "seconds": 0.364
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 1177,
+      "total_tokens": 1177
+    },
+    "request_id": "req_913bc7687a07462f9bbcdce6fee39b62",
+    "seconds": 0.903
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 20,
+    "usage": {
+      "prompt_tokens": 806,
+      "total_tokens": 806
+    },
+    "request_id": "req_9c5287d643bf47e4893843a78af43983",
+    "seconds": 0.412
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 1436,
+      "total_tokens": 1436
+    },
+    "request_id": "req_66f1ec23c63e4977a2889e0de3e49fdc",
+    "seconds": 0.862
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 12,
+    "usage": {
+      "prompt_tokens": 404,
+      "total_tokens": 404
+    },
+    "request_id": "req_16a82cb9b7b449f5b75dbc4e92f8a772",
+    "seconds": 0.315
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 1525,
+      "total_tokens": 1525
+    },
+    "request_id": "req_155b1c2420334817891e30d1f07d4718",
+    "seconds": 1.079
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 10,
+    "usage": {
+      "prompt_tokens": 307,
+      "total_tokens": 307
+    },
+    "request_id": "req_1a7c568640a94229adca9fd398f8b063",
+    "seconds": 0.308
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 890,
+      "total_tokens": 890
+    },
+    "request_id": "req_e5a90b3129e049e8b570bac5caa8b459",
+    "seconds": 0.494
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 23,
+    "usage": {
+      "prompt_tokens": 976,
+      "total_tokens": 976
+    },
+    "request_id": "req_55c8152d9bf14c7aa60466b306a545c6",
+    "seconds": 0.843
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 10,
+    "usage": {
+      "prompt_tokens": 94,
+      "total_tokens": 94
+    },
+    "request_id": "req_70dc771a8e4046bd941a329d268798f6",
+    "seconds": 0.407
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 652,
+      "total_tokens": 652
+    },
+    "request_id": "req_bc159395e1aa4da08fc48a8086abf182",
+    "seconds": 0.995
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 50,
+    "usage": {
+      "prompt_tokens": 778,
+      "total_tokens": 778
+    },
+    "request_id": "req_7a40bd1762ee44c6aba9b6b4359cc64a",
+    "seconds": 0.653
+  },
+  {
+    "requested_model": "text-embedding-ada-002",
+    "response_model": "text-embedding-ada-002-v2",
+    "input_items": 39,
+    "usage": {
+      "prompt_tokens": 1376,
+      "total_tokens": 1376
+    },
+    "request_id": "req_e3566ef653da42a5b1880b27df613d4c",
+    "seconds": 0.467
+  }
+]

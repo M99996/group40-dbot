@@ -1,0 +1,29 @@
+{
+  "case_id": "cpu-capture-20261113T053351Z",
+  "case_path": "results/cpu_metric_verification/02_capture/cases/cpu-capture-20261113T053351Z/case.json",
+  "sample_count": 33,
+  "unit": "percent",
+  "phase_statistics": {
+    "baseline": {
+      "samples": 7,
+      "minimum": 0.083361120373382,
+      "maximum": 2.250750250083683,
+      "mean": 0.4703234907410611
+    },
+    "load": {
+      "samples": 20,
+      "minimum": 2.3765843895932703,
+      "maximum": 4.895833333333142,
+      "mean": 4.5855782728332715
+    },
+    "recovery": {
+      "samples": 6,
+      "minimum": 0.08333333333325754,
+      "maximum": 2.6467155718570106,
+      "mean": 0.6008345497839737
+    }
+  },
+  "query_latency_ratio": 4.4634615363271575,
+  "historical_case_backfilled": false,
+  "llm_calls": 0
+}

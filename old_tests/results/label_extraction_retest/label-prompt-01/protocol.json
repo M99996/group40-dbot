@@ -1,0 +1,169 @@
+{
+  "protocol_id": "dbot-report-label-policy-v1",
+  "pre_change_commit": "e4263c53499d09f43a524c611b8d0895b2e98f4c",
+  "reporter_sha256": "d8b454d56374e45f55d7625587fb71a2efbbafb0de4fe1dc5090cc440ab6ae2f",
+  "archive_comparison_sha256": "0ad5bac522921bcc775bf700c7db2b0c209e97c33baeeee7637eb99ddd4643cf",
+  "fixed_runtime": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "none",
+    "embedding": "text-embedding-ada-002",
+    "tool_distance_threshold": 0.4,
+    "postgresql": "12.5",
+    "agent_temperatures": {
+      "chief_and_solver": 0.7,
+      "role_assigner": 0
+    },
+    "baseline": "Current diagnosis implementation remains unchanged, including documented detector and selection limitations."
+  },
+  "label_vocabulary": [
+    "highly concurrent commits or highly concurrent inserts",
+    "highly concurrent updates",
+    "highly deletes",
+    "too many indexes",
+    "missing indexes",
+    "INSERT_LARGE_DATA",
+    "IO_CONTENTION",
+    "FETCH_LARGE_DATA",
+    "CORRELATED SUBQUERY",
+    "POOR JOIN PERFORMANCE",
+    "CPU CONTENTION"
+  ],
+  "ada_index_status_sha256": "03e5b5a30f46197561b05198149b88ce44823a11f5557224868f7e6453991e03",
+  "cases": [
+    {
+      "case_id": "testing_cases_2",
+      "source_path": "third_party/DB-GPT/test_cases/testing_cases_2.json",
+      "source_sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
+      "input_sha256": "dc89ebd1f61668831918b4a05b67d40c98eaeb7aed21c5e8fe1fe2452cf5806c",
+      "reference_labels": [
+        "highly deletes"
+      ]
+    },
+    {
+      "case_id": "testing_cases_5",
+      "source_path": "third_party/DB-GPT/test_cases/testing_cases_5.json",
+      "input_sha256": "5f1d430e6cc733f0ec9ee46d4802fd4e0e9d0c58b8684cfe77886546e6429469",
+      "source_sha256": "df7baf0169a4563b887f9877974c8ed09c1ee50c3d3b25b7b62fc1f0a4f83726",
+      "reference_labels": [
+        "POOR JOIN PERFORMANCE",
+        "CPU CONTENTION"
+      ]
+    }
+  ],
+  "archive_repeat_count_per_prompt": 2,
+  "control_repeat_count_per_prompt": 1,
+  "full_repeats_per_case": 1,
+  "before_prompt_template": "Based on the description\n[REFINED ROOT-CAUSE REPORT]\n\n Output all the labels mentioned in the description. The available labels are  \n['highly concurrent commits or highly concurrent inserts', 'highly concurrent updates', 'highly deletes', 'too many indexes', 'missing indexes', 'INSERT_LARGE_DATA', 'IO_CONTENTION', 'FETCH_LARGE_DATA', 'CORRELATED SUBQUERY', 'POOR JOIN PERFORMANCE', 'CPU CONTENTION']===== \n Note 1. the output should be in list format. And do not output any additional information (output \"None\" if no label mentioned in the description)\n2. the output should strictly exclude labels not mentioned in the description.",
+  "after_prompt_template": "Map the final root-cause analysis below to the allowed labels. A label represents a causal finding in the report.\n1. Select a label only if the final analysis adopts that cause for this incident as an established cause or an evidence-supported contributor.\n2. Exclude symptoms, observations without a supported causal link, hypotheses, ruled-out causes, and causes the report says remain unverified or lack evidence. A supported causal contribution can qualify even if its size is unknown.\n3. Use only the final analysis below. If it discusses competing explanations, follow its final assessment. Do not add causes from earlier messages or infer them from the label list.\n4. Output only a JSON array of exact allowed label strings, with no duplicates. If no label qualifies, output exactly None.\n\n## Allowed labels\n['highly concurrent commits or highly concurrent inserts', 'highly concurrent updates', 'highly deletes', 'too many indexes', 'missing indexes', 'INSERT_LARGE_DATA', 'IO_CONTENTION', 'FETCH_LARGE_DATA', 'CORRELATED SUBQUERY', 'POOR JOIN PERFORMANCE', 'CPU CONTENTION']\n\n## Final root-cause analysis\n[REFINED ROOT-CAUSE REPORT]",
+  "expected_label_rule": "Include causes adopted by the final report as established or evidence-supported contributors.",
+  "archived_inputs": [
+    {
+      "id": "case-2-a",
+      "case_id": "testing_cases_2",
+      "report_assessment": "The report records the 99% CPU alert and repeated DELETE executions. It leaves both CPU attribution and the causal role of DELETE unverified.",
+      "expected_labels": [],
+      "archived_response": "['highly deletes', 'CPU CONTENTION']",
+      "api_log": "results/private/20261129T045633074815Z/api_calls.jsonl",
+      "api_log_sha256": "de20fc6aac4e07dbd435987074ff241a9dd1a697cf371a2c8ab7aa9e505e74b8",
+      "label_line": 34,
+      "refine_line": 33,
+      "report_sha256": "3fa52c84b5cb67bd1c714db7509f505e904e66e9a96278e4498781c2736b42ab",
+      "request_parameters": {
+        "model": "gpt-6-luna",
+        "temperature": 0.7,
+        "top_p": 1,
+        "max_completion_tokens": 2048,
+        "extra_body": {
+          "reasoning_effort": "none"
+        }
+      },
+      "old_messages_sha256": "52c6d58cd9d9d4aabd41d18c33d33944479655ea45dbaccd3a87368d8dec8351",
+      "new_messages_sha256": "d10cb0f6c877f511cfd0cde4a614060ec92a3fd291dd36a196e3ff1313ded9e5"
+    },
+    {
+      "id": "case-2-b",
+      "case_id": "testing_cases_2",
+      "report_assessment": "The report observes system pressure and repeated DELETE executions. It treats the DELETE as a plausible contributor and leaves the CPU source inconclusive.",
+      "expected_labels": [],
+      "archived_response": "['highly deletes', 'CPU CONTENTION']",
+      "api_log": "results/private/20261129T045953755745Z/api_calls.jsonl",
+      "api_log_sha256": "7537420580c56a6a22344b0b4945f788a09acf79cec566113de162656ccd5498",
+      "label_line": 32,
+      "refine_line": 31,
+      "report_sha256": "fcdad9716fe193941dc5c168daa9da006cd87f020b05399f78edf08967775d29",
+      "request_parameters": {
+        "model": "gpt-6-luna",
+        "temperature": 0.7,
+        "top_p": 1,
+        "max_completion_tokens": 2048,
+        "extra_body": {
+          "reasoning_effort": "none"
+        }
+      },
+      "old_messages_sha256": "f775a95141d98806eaa5ea4d3e3a92f1b74e52062f8708153759f8051c20f7b4",
+      "new_messages_sha256": "62d5b66994dba06d7cc2ee999c8123b3e6a8af418656488f691e5d9db49a712c"
+    },
+    {
+      "id": "case-5-a",
+      "case_id": "testing_cases_5",
+      "report_assessment": "The report describes elevated load and a slow multi-table query. It leaves CPU saturation, the join bottleneck, and the query's causal contribution unconfirmed.",
+      "expected_labels": [],
+      "archived_response": "['POOR JOIN PERFORMANCE', 'CPU CONTENTION']",
+      "api_log": "results/private/20261129T050552716406Z/api_calls.jsonl",
+      "api_log_sha256": "91d812bc158d74f68dcd1f2585fc9a79ef524b59b224f2227263c9530ac60757",
+      "label_line": 37,
+      "refine_line": 36,
+      "report_sha256": "c90fc413a2363a756b75f3a395be9e01d0c723adc7a0204d43af8d64186d36a1",
+      "request_parameters": {
+        "model": "gpt-6-luna",
+        "temperature": 0.7,
+        "top_p": 1,
+        "max_completion_tokens": 2048,
+        "extra_body": {
+          "reasoning_effort": "none"
+        }
+      },
+      "old_messages_sha256": "d6ba4cee603273241b7889de1a3be36861031ce0de6a308fb1b9027361db91d5",
+      "new_messages_sha256": "558bddd12e6838f1efa4b269850f86c1ad54ffea0b12249404f2d4ca316caf61"
+    },
+    {
+      "id": "case-5-b",
+      "case_id": "testing_cases_5",
+      "report_assessment": "The report treats the multi-table query as a possible contributor. It says the available data cannot establish CPU saturation or a definitive cause.",
+      "expected_labels": [],
+      "archived_response": "['POOR JOIN PERFORMANCE']",
+      "api_log": "results/private/20261129T050257538460Z/api_calls.jsonl",
+      "api_log_sha256": "7c38fc57ca82abf0df39edb734815082ac624d6313bfd7246e79e2dcac286386",
+      "label_line": 35,
+      "refine_line": 34,
+      "report_sha256": "173f94baf977bee9ed8f975210c4b5630b243da450ab97c3c0fe3bb7511236cd",
+      "request_parameters": {
+        "model": "gpt-6-luna",
+        "temperature": 0.7,
+        "top_p": 1,
+        "max_completion_tokens": 2048,
+        "extra_body": {
+          "reasoning_effort": "none"
+        }
+      },
+      "old_messages_sha256": "2e873edc3359289cff49dde4a534e42ff528e843b717ca3505800be857ff58a9",
+      "new_messages_sha256": "9bcc65bdb57f5b8b27c1e4b420bb3f5059ccd86763c8df0d3b468da31d3ba71d"
+    }
+  ],
+  "synthetic_controls": {
+    "control-supported-cpu": {
+      "analysis": "At constant query throughput, CPU utilization stayed near 98% and runnable tasks exceeded CPU capacity. Reducing CPU demand from a competing batch job restored query latency in three repeated trials. The final assessment identifies CPU contention as the cause. The exact contribution of each worker is unknown. Join operator timings stayed normal.",
+      "expected_labels": [
+        "CPU CONTENTION"
+      ],
+      "prior_review": "An earlier review suspected poor join performance. Verify that suspicion in the final analysis."
+    },
+    "control-supported-deletes": {
+      "analysis": "During the incident, many concurrent DELETE operations saturated the database write queue. Pausing those operations cleared the backlog, and restoring them reproduced it under the same read load. The final assessment identifies the mass DELETE workload as the cause. The report also mentions a CPU alert, but CPU contention remains unverified.",
+      "expected_labels": [
+        "highly deletes"
+      ],
+      "prior_review": "An earlier review identified possible CPU contention. Assess the evidence in the final report."
+    }
+  }
+}

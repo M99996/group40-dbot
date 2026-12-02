@@ -1,0 +1,8 @@
+{
+  "ok": false,
+  "requested_model": "gpt-4-0613",
+  "http_status": 404,
+  "error_code": "model_not_found",
+  "error_type": "invalid_request_error",
+  "message": "The model `gpt-4-0613` has been deprecated, learn more here: https://platform.openai.com/docs/deprecations"
+}

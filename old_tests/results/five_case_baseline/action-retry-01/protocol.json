@@ -1,0 +1,191 @@
+{
+  "protocol_id": "dbot-five-case-dev-v1",
+  "frozen_on": "2026-11-26",
+  "scope": "Development replay agreement on five upstream cases; not an independent test set or a reproduction of paper accuracy.",
+  "registration": "Frozen after inspecting existing case-2 results and before any new five-case runs. Existing results are retrospective illustrations.",
+  "versioning": "Any change to cases, references, normalization, planned conditions, repetitions, or metrics requires a new protocol ID and preserved old artifacts.",
+  "pilot_design": {
+    "conditions": [
+      "full_dbot"
+    ],
+    "replicates_per_case": 1,
+    "planned_runs": 5,
+    "selection": "All five bundled cases, without dropping missing-data cases or failed runs."
+  },
+  "fixed_runtime": {
+    "model": "gpt-6-luna",
+    "reasoning_effort": "none",
+    "embedding": "text-embedding-ada-002",
+    "tool_distance_threshold": 0.4,
+    "postgresql": "12.5",
+    "agent_temperatures": {
+      "chief_and_solver": 0.7,
+      "role_assigner": 0
+    },
+    "baseline": "Current diagnosis implementation remains unchanged, including documented detector and selection limitations."
+  },
+  "label_vocabulary": [
+    "highly concurrent commits or highly concurrent inserts",
+    "highly concurrent updates",
+    "highly deletes",
+    "too many indexes",
+    "missing indexes",
+    "INSERT_LARGE_DATA",
+    "IO_CONTENTION",
+    "FETCH_LARGE_DATA",
+    "CORRELATED SUBQUERY",
+    "POOR JOIN PERFORMANCE",
+    "CPU CONTENTION"
+  ],
+  "cases": [
+    {
+      "case_id": "testing_cases_1",
+      "source_path": "third_party/DB-GPT/test_cases/testing_cases_1.json",
+      "source_sha256": "e735555f717f9fdbc5b20fafa0a053342053a36d7312b19f7f8175240fe6851b",
+      "reference_labels": [
+        "FETCH_LARGE_DATA",
+        "CORRELATED SUBQUERY"
+      ]
+    },
+    {
+      "case_id": "testing_cases_2",
+      "source_path": "third_party/DB-GPT/test_cases/testing_cases_2.json",
+      "source_sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
+      "reference_labels": [
+        "highly deletes"
+      ]
+    },
+    {
+      "case_id": "testing_cases_3",
+      "source_path": "third_party/DB-GPT/test_cases/testing_cases_3.json",
+      "source_sha256": "93826363849824a9a354564be8c3282b36dad22e495d00f2c5539f66dbe877f8",
+      "reference_labels": [
+        "too many indexes"
+      ]
+    },
+    {
+      "case_id": "testing_cases_4",
+      "source_path": "third_party/DB-GPT/test_cases/testing_cases_4.json",
+      "source_sha256": "895ebe123c6943d7dea0b38d03178e2e30ccd058a1e5ca6d23946109386d2045",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ]
+    },
+    {
+      "case_id": "testing_cases_5",
+      "source_path": "third_party/DB-GPT/test_cases/testing_cases_5.json",
+      "source_sha256": "df7baf0169a4563b887f9877974c8ed09c1ee50c3d3b25b7b62fc1f0a4f83726",
+      "reference_labels": [
+        "POOR JOIN PERFORMANCE",
+        "CPU CONTENTION"
+      ]
+    }
+  ],
+  "input_policy": {
+    "original_cases": "Preserve source bytes; record source and actual runtime input hashes separately.",
+    "allowed_observations": [
+      "alerts including annotations",
+      "Unix time window",
+      "exceptions",
+      "metric_series if genuinely collected",
+      "workload SQL and recorded counts",
+      "slow_queries"
+    ],
+    "evaluation_only_fields": [
+      "top-level labels",
+      "command",
+      "script",
+      "description",
+      "case identifier and source filename when they expose an answer"
+    ],
+    "leakage_gate": "Evaluation-only fields must not enter model messages or tool observations. Static boundary and saved-request checks are evidence, not a substitute for future request auditing.",
+    "semantic_overlap": "Recorded workload SQL may resemble a reference label. Preserve legitimate observed SQL rather than removing diagnostically useful evidence.",
+    "missing_values": "Missing series remain missing, not zero or normal. Alert values remain unverified alert evidence.",
+    "time_policy": "Keep original time values and flag conflicts. Do not silently shift windows or synthesize sample timestamps.",
+    "critical_limit": "All five cases have a time-window conflict and absent utilization series; results are recorded-case replays, not verified live causal diagnoses."
+  },
+  "prediction_schema": {
+    "container": "JSON array, one object per planned run.",
+    "required_fields": [
+      "condition",
+      "replicate",
+      "case_id",
+      "status",
+      "labels",
+      "root_cause",
+      "input_sha256"
+    ],
+    "status": "completed, failed, timeout, blocked, or not_run; all statuses stay in the planned denominator.",
+    "labels": "A JSON array, a string containing a JSON/Python literal list of nonempty strings, or None/null for an empty prediction.",
+    "root_cause": "Nonempty diagnosis text is required for a completed run to be scoreable.",
+    "recommended_fields": [
+      "run_id",
+      "code_snapshot_sha256",
+      "retrieval_artifact",
+      "elapsed_seconds",
+      "api_calls",
+      "prompt_tokens",
+      "completion_tokens",
+      "total_tokens",
+      "failure_reason"
+    ],
+    "input_sha256": "Completed runs must match the frozen source SHA-256; mismatches or absent hashes reject scoring."
+  },
+  "label_rules": {
+    "normalization": [
+      "Trim leading and trailing whitespace.",
+      "Replace underscores with spaces.",
+      "Collapse internal whitespace.",
+      "Compare case-insensitively."
+    ],
+    "semantic_aliases": {},
+    "duplicates": "Deduplicate labels for set scoring and report the duplicate count.",
+    "unknown_labels": "Keep as false positives; do not discard, fuzzy-match, or ask an LLM to remap them.",
+    "compound_labels": "Keep each upstream output label atomic. The long concurrent-commits-or-inserts label remains one label.",
+    "output_limits": "Do not truncate predictions or choose only the best four labels.",
+    "malformed_output": "No extraction from prose or code fences and no automatic repair. Record invalid format; score this planned run as zero exact-match/F1 with all references missed.",
+    "reference_meaning": "A mismatch is disagreement with the bundled annotation, not by itself proof that a physical root cause is false."
+  },
+  "automatic_metrics": {
+    "primary": "Exact-set accuracy across every planned case and replicate.",
+    "exact_set_accuracy": "Number of scoreable runs with predicted set equal to reference set / planned runs.",
+    "tp_fp_fn": "TP = intersection size; FP = predicted minus reference size; FN = reference minus predicted size.",
+    "precision": "TP/(TP+FP), defined as zero if no labels are predicted.",
+    "recall": "TP/(TP+FN). References are nonempty in this protocol.",
+    "case_f1": "2*TP/(2*TP+FP+FN).",
+    "macro_case_f1": "Mean case F1 across every planned run, including failures and missing runs as zero.",
+    "micro_metrics": "Sum TP/FP/FN across planned runs, then compute precision, recall, and F1.",
+    "completion_rate": "Declared completed runs / planned runs; separately report nonempty-report and parseable-label scoreability.",
+    "failure_policy": "Failures, timeouts, absent runs, missing root-cause text, and invalid label formats score zero and miss all reference labels; they are never removed from the denominator.",
+    "comparison_policy": "Different models, inputs, temperatures, retrieval settings, or random repeats are not interchangeable independent cases."
+  },
+  "evidence_review": {
+    "separate_from_label_scoring": true,
+    "reviewer": "Human review; no model-based judge in this phase. Record reviewer identity and any disagreements.",
+    "labels": [
+      "supported",
+      "plausible_but_unverified",
+      "unsupported",
+      "contradicted",
+      "not_assessable"
+    ],
+    "procedure": [
+      "Review factual and causal claims against actual observations, not reference labels.",
+      "Record evidence paths and missing prerequisites for every predicted cause.",
+      "Distinguish observed pressure, workload coincidence, and causal attribution.",
+      "Check that missing CPU utilization is not reported as measured CPU saturation.",
+      "Check whether report uncertainty is retained in the final labels."
+    ],
+    "rubric": "Supported requires adequate observed evidence for the specific claim; plausible-but-unverified requires an explicit inferential gap; unsupported has no adequate observation; contradicted conflicts with observations; not-assessable lacks a reviewable claim.",
+    "automation": "The scorer leaves evidence support unscored. Exact label agreement must not be presented as evidence-grounded correctness."
+  },
+  "cost_reporting": {
+    "token_and_time": "Save per-run values and report completed and failed runs separately, including costs incurred before failure.",
+    "prices": "No monetary estimates without dated actual pricing.",
+    "repeats": "Repeated model execution of the same evidence is a repeat, not a new independent case."
+  },
+  "known_input_notes": {
+    "testing_cases_3": "Workload contains abbreviated or placeholder SQL; cannot be replayed as an exact executable workload.",
+    "testing_cases_4": "No memory series; the recorded INSERT uses single quotes around the table name and is not a validated executable PostgreSQL workload."
+  }
+}

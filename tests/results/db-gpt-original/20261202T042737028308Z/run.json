@@ -1,0 +1,167 @@
+{
+  "name": "db-gpt-original",
+  "purpose": "Run the five built-in DB-GPT cases through D-Bot and compare the emitted labels with the supplied references.",
+  "kind": "diagnosis",
+  "run_id": "20261202T042737028308Z",
+  "started_utc": "2026-12-02T04:27:37.028308+00:00",
+  "items": [
+    {
+      "id": "db-gpt-01",
+      "condition": "Original DB-GPT case 1",
+      "status": "completed",
+      "reference_labels": [
+        "FETCH_LARGE_DATA",
+        "CORRELATED SUBQUERY"
+      ],
+      "source_sha256": "e735555f717f9fdbc5b20fafa0a053342053a36d7312b19f7f8175240fe6851b",
+      "evidence_sha256": "6f1ae129fb0abaac936ff665e3f25d06c091dd4917bf604f40bf4c784e2a3640",
+      "exit_code": 0,
+      "report": "private/db-gpt-01/diagnosis.md",
+      "label_status": "mismatch",
+      "predicted_labels": [],
+      "retrievals": 18,
+      "retrievals_with_hits": 18,
+      "root_cause_excerpt": "Diagnosis Report:Root-cause analysis<br><br>Observed metrics<br><br>- **System load (`node_load1`):** 50 samples ranged from **2.26 to 3.28**, averaging **2.7852**. This supports elevated host load, but its severity cannot be determined without the host’s CPU capacity, a baseline, and the corresponding time-series context. The expert-reported **1.75** conflicts with the tool observations and is not used here.<br>- **Running processes (`node_procs_running`):** 50 samples ranged from **1 to 9**, averaging **2.3**. The peak of **9** may indicate a brief increase in runnable work; without units, CPU capacity, or sample-level timing, its impact and relationship to the load cannot be established.<br>- **Blocked processes (`node_procs_blocked`):** 50 samples ranged from **0 to 4**, averaging **2.76**. A peak of **4** indicates some blocked processes were observed and may reflect waiting or contention, but the metric alone does not identify the resource or cause. The mean being close to the maximum suggests blocked processes were present across the samples, though the distribution is unavailable.<br>- **Disk writes (`irate(node_disk_writes_completed_total`):** 50 samples ranged from **0 to 2,095**, averaging **175.18**. The peak is a sharp high value relative to the mean and could represent a transient write burst. The metric name suggests a rate, but the reported unit is unknown; without latency, utilization, queue depth, or aligned timing, this does not establish storage saturation or link writes to the load.<br>- **In-flight disk I/O (`node_disk_io_now`):** all 50 samples were **0**. This provides no evidence of in-flight I/O in the sampled observations, but does not rule out brief events between samples or establish disk latency.<br>- **Filesystem usage (`1-(node_filesystem",
+      "seconds": 233.111,
+      "log": "private/db-gpt-01/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/db-gpt-01/trace-review.json"
+    },
+    {
+      "id": "db-gpt-02",
+      "condition": "Original DB-GPT case 2",
+      "status": "completed",
+      "reference_labels": [
+        "highly deletes"
+      ],
+      "source_sha256": "b24f31b8f2ef88d9dc97cc26674d3edb9d9b89e3330314e60097f2727015dca4",
+      "evidence_sha256": "d8bb547169f3a8564a16127b6d918cc67ecb1809a25e9c83f08c681fc79c7646",
+      "exit_code": 0,
+      "report": "private/db-gpt-02/diagnosis.md",
+      "label_status": "mismatch",
+      "predicted_labels": [],
+      "retrievals": 10,
+      "retrievals_with_hits": 10,
+      "root_cause_excerpt": "Root-Cause Analysis<br><br>Observed conditions<br><br>The incident coincided with substantial system pressure:<br><br>- **Load average (`node_load1`)** ranged from **1.56 to 131.02**, with a mean of **41.84** across 60 samples. The peak is a sharp extreme and is consistent with heavy system contention. However, load average is not a CPU-utilization percentage; without host capacity and baseline data, its severity relative to the machine’s resources cannot be quantified.<br>- **Running processes (`node_procs_running`)** ranged from **1 to 194**, with a mean of **83.48** across 60 samples. The peak indicates a sharp increase in runnable work and could reflect significant competition for system resources. The metric’s unit and normal baseline are not provided, and the process identities are unknown.<br>- **Blocked processes (`node_procs_blocked`)** ranged from **0 to 4**, with a mean of **0.92** across 60 samples. The peak shows that blocking occurred, but the metric does not identify the blocked processes, the cause of blocking, or whether database locks were involved.<br>- **Available entropy** ranged from **3,501 to 3,754 bits**, with a mean of **3,720.35 bits** across 60 samples. No baseline, capacity context, or abnormality assessment is available, so these values do not establish a contribution to the incident.<br><br>The metrics’ units are reported as unknown, and no normal operating baseline or host capacity is provided. Their observed extremes indicate pressure, but do not by themselves identify its source.<br><br>CPU alert<br><br>The alert annotation reported **99% CPU usage** (`0.99` ratio), but the CPU metric has **zero usable time-series samples**. Thus, the alert value cannot be independently verified, and its timing and duration cannot be established. This m",
+      "seconds": 215.609,
+      "log": "private/db-gpt-02/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/db-gpt-02/trace-review.json"
+    },
+    {
+      "id": "db-gpt-03",
+      "condition": "Original DB-GPT case 3",
+      "status": "completed",
+      "reference_labels": [
+        "too many indexes"
+      ],
+      "source_sha256": "93826363849824a9a354564be8c3282b36dad22e495d00f2c5539f66dbe877f8",
+      "evidence_sha256": "ed88c58ccc6dfd957c2e09099bb7632e39159306bd472ab6f3be5d0da89f4f5f",
+      "exit_code": 0,
+      "report": "private/db-gpt-03/diagnosis.md",
+      "label_status": "mismatch",
+      "predicted_labels": [],
+      "retrievals": 14,
+      "retrievals_with_hits": 14,
+      "root_cause_excerpt": "Root-Cause Analysis<br><br>Assessment<br><br>The evidence confirms **abnormal process activity** during the observed period, but does not establish its underlying cause. CPU pressure, I/O pressure, and a specific SQL or index issue remain unconfirmed.<br><br>Metric observations<br><br>- **Running processes:** 39 samples; values ranged from **1 to 17**, with a mean of **5.59**. The metric was flagged abnormal by the upstream detector. A peak of 17 may indicate a burst of runnable work or contention, but units, host capacity, baseline, and the timing of the peak are unavailable. It does not by itself demonstrate CPU saturation.<br>- **Blocked processes:** 39 samples; values ranged from **0 to 7**, with a mean of **0.82**. This metric was also flagged abnormal. A peak of 7 indicates a period of blocked work and is consistent with waiting or contention, but does not identify whether processes were waiting on locks, storage, or another resource.<br>- **Available entropy:** 39 samples; values ranged from **3500 to 3754 bits**, with a mean of **3699.18**. The metric was flagged abnormal, but the available evidence does not connect this change to the process activity or database behavior. No baseline or impact evidence is provided.<br>- **CPU usage:** No usable time series was recorded. CPU pressure therefore cannot be assessed from this metric.<br>- **Disk and I/O usage:** These were reported as unknown metrics; no measurements are available to confirm or rule out storage pressure.<br><br>A separate expert summary mentions a **node load of 1.50**, which later resolved. Its definition, units, threshold, timing relative to the process peaks, and host capacity are not provided. It is therefore insufficient to establish CPU pressure or explain the process abnormalities.<br><br>Dat",
+      "seconds": 215.644,
+      "log": "private/db-gpt-03/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/db-gpt-03/trace-review.json"
+    },
+    {
+      "id": "db-gpt-04",
+      "condition": "Original DB-GPT case 4",
+      "status": "completed",
+      "reference_labels": [
+        "highly concurrent commits or highly concurrent inserts"
+      ],
+      "source_sha256": "895ebe123c6943d7dea0b38d03178e2e30ccd058a1e5ca6d23946109386d2045",
+      "evidence_sha256": "bc53b126f38106bad5b28bef9680ad725c330718914e9b04eb3f267523f5d9f0",
+      "exit_code": 0,
+      "report": "private/db-gpt-04/diagnosis.md",
+      "label_status": "mismatch",
+      "predicted_labels": [],
+      "retrievals": 10,
+      "retrievals_with_hits": 9,
+      "root_cause_excerpt": "Diagnosis Report:Root-cause analysis<br><br>**No definitive root cause is established.** The clearest relevant observation is intermittent process blocking; the available evidence does not identify what was blocked or why.<br><br>Observed metrics<br><br>- **Blocked processes:** Across 24 samples, `node_procs_blocked` ranged from **0 to 1** (mean **0.5833**). This indicates intermittent blocking and is consistent with contention, but the unit and baseline are unavailable. The metric does not identify the affected processes, wait duration, or whether the cause was a database lock, I/O, or another resource.<br>- **Disk reads:** Read-completion rate ranged from **0 to 123** (mean **8.9444**); read-byte rate ranged from **0 to 3,107,498.67** (mean **273,180.44**); and read-time rate ranged from **0 to 0.1777** (mean **0.015**). These are reported with **unknown units** and no baseline or capacity context. The maxima indicate peaks, but do not by themselves establish excessive physical-read pressure or a link to the alert. [4]<br>- **Disk I/O in progress:** `node_disk_io_now` was **0 in all 24 samples**. This provides no evidence of concurrent disk I/O at the sampled points; units and sampling context are not supplied.<br>- **Filesystem size:** `node_filesystem_size_bytes` was constant at **212,300,566,528** across 24 samples. No utilization or free-space metric is available, so capacity pressure cannot be assessed.<br>- **Available entropy:** `node_entropy_available_bits` ranged from **3,504 to 3,754** (mean **3,704.2917**). Units are reported as unknown, and no baseline or capacity is provided; no causal interpretation is supported.<br>- **CPU usage:** No usable time series is present (**0 samples**). CPU pressure therefore cannot be confirmed or ruled out from this metric.",
+      "seconds": 201.342,
+      "log": "private/db-gpt-04/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/db-gpt-04/trace-review.json"
+    },
+    {
+      "id": "db-gpt-05",
+      "condition": "Original DB-GPT case 5",
+      "status": "completed",
+      "reference_labels": [
+        "POOR JOIN PERFORMANCE",
+        "CPU CONTENTION"
+      ],
+      "source_sha256": "df7baf0169a4563b887f9877974c8ed09c1ee50c3d3b25b7b62fc1f0a4f83726",
+      "evidence_sha256": "bb634d631a55c0a5172ecd0cce0042b1cb1f1e93a395e2e401a468c4e86d9c08",
+      "exit_code": 0,
+      "report": "private/db-gpt-05/diagnosis.md",
+      "label_status": "mismatch",
+      "predicted_labels": [],
+      "retrievals": 15,
+      "retrievals_with_hits": 15,
+      "root_cause_excerpt": "Diagnosis Report:Root-Cause Analysis<br><br>Findings<br><br>- **Elevated load and runnable-process activity are observed.** Across 21 samples, `node_load1` ranged from **5.68 to 7.14** (mean **6.41**), while `node_procs_running` ranged from **1 to 12** (mean **6.52**). These values indicate periods of substantial system demand and runnable work. Their severity cannot be calibrated against CPU capacity: the metric units and CPU count are not provided, and the samples do not establish whether the peaks coincided. [4]<br>- **Blocked processes were rare.** `node_procs_blocked` ranged from **0 to 1** (mean **0.048**). This does not show sustained blocking, but does not rule out other resource bottlenecks.<br>- **CPU saturation is unconfirmed.** The CPU-usage metric has no usable samples. The separate `load` metric is unsupported, so it cannot independently verify the alert. Load and runnable-process counts alone do not establish CPU saturation. [1][4]<br>- **Disk observations are mixed and limited.** `node_disk_io_now` was **0** in all 21 samples. Disk-read rate ranged from **0** to **75,826,517.33** (mean **3,647,195.43**), and read-time rate from **0** to **2.963** (mean **0.142**); units are unspecified. The peaks indicate read activity, but without units, capacity, latency context, or timing correlation, they do not establish disk contention.<br>- **Filesystem use was stable.** The reported used fraction ranged narrowly from **0.441618 to 0.441619** (mean **0.4416**), approximately **44.16%**. Filesystem size was constant at **212,300,566,528** (units reported as unknown). These observations do not indicate a sharp storage-capacity change.<br>- **Entropy was constant:** `node_entropy_available_bits` was **3754** in every sample. No impact is established by this observati",
+      "seconds": 214.53,
+      "log": "private/db-gpt-05/console.log",
+      "trace_review_status": "verified",
+      "trace_review": "private/db-gpt-05/trace-review.json"
+    }
+  ],
+  "knowledge_corpus_sha256": "7e6ec305b921807eae5bc531d99b77f9b07e608b52ba0f31c8ae9836ae8b0c09",
+  "status": "completed",
+  "summary": "All five built-in DB-GPT cases completed, and retrieval results included hits for each case. The emitted labels matched none of the supplied reference labels; the predicted label lists were empty in all five cases. That label comparison does not verify how the diagnoses were reached.\n\nThe reports generally described observations rather than establishing root causes. They noted signs such as elevated load or runnable processes in some cases, intermittent blocking in others, and disk activity with limited context. The reports did not establish the reference diagnoses: CPU time-series evidence was missing in several cases, and units, baselines, host capacity, timing, or process and query details were often unavailable. These gaps leave proposed causes uncertain.",
+  "summary_source": "gpt-6-luna",
+  "usage": {
+    "diagnosis": {
+      "calls": 274,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 546273,
+      "output_tokens": 43626,
+      "total_tokens": 589899
+    },
+    "embedding": {
+      "calls": 67,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 691,
+      "output_tokens": 0,
+      "total_tokens": 691
+    },
+    "summary": {
+      "calls": 1,
+      "unknown": {
+        "input_tokens": 0,
+        "output_tokens": 0,
+        "total_tokens": 0
+      },
+      "input_tokens": 2585,
+      "output_tokens": 139,
+      "total_tokens": 2724
+    }
+  },
+  "usage_total": {
+    "calls": 342,
+    "unknown": {
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "total_tokens": 0
+    },
+    "input_tokens": 549549,
+    "output_tokens": 43765,
+    "total_tokens": 593314
+  },
+  "elapsed_seconds": 1178.492
+}
